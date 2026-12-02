@@ -1,0 +1,3736 @@
+{
+  "schedule": "schedule_b",
+  "cases": [
+    {
+      "id": "tc_001",
+      "title": "單一 1099-INT box 1 利息直接列入 Line 1/2/4",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1234.56,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1234.56",
+          "line_4_taxable_interest": "1234.56"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1234.56",
+              "value": "1234.56",
+              "note": "只有一筆 1099-INT box 1"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\"; f1040sb--2025.pdf Line 2: \"Add the amounts on line 1\""
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1234.56 - 0",
+              "value": "1234.56",
+              "note": "沒有 Form 8815 排除額"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 4: \"Subtract line 3 from line 2.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_002",
+      "title": "1099-INT box 1 為 0、只有 box 3 儲蓄債券／國庫券利息仍要列入",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "TreasuryDirect",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 0,
+            "int_box3_savings_bond_treasury_interest": 487.19,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "487.19"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "0 + 487.19",
+              "value": "487.19",
+              "note": "box 3 不含在 box 1，要另外加入"
+            }
+          ],
+          "citation": "f1099int.pdf Box 3: \"Shows interest on U.S. Savings Bonds, Treasury bills, Treasury bonds, and Treasury notes. ... This interest is not included in box 1.\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Include interest from series EE, H, HH, and I U.S. savings bonds.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_003",
+      "title": "1099-INT box 1 加上 box 10 應計市場折價",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Summit Brokerage",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 812.4,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": 63.17,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "875.57"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "812.40 + 63.17",
+              "value": "875.57",
+              "note": "利息加上應計市場折價"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Also include any accrued market discount that is includible in income\""
+        }
+      ]
+    },
+    {
+      "id": "tc_004",
+      "title": "1099-OID box 1 OID 加上 box 2 其他定期利息",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Orion Securities",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 356.82,
+            "oid_box2_other_periodic_interest": 120.45,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "477.27"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "356.82 + 120.45",
+              "value": "477.27",
+              "note": "OID 與應稅定期利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID\"; i1099int.pdf Box 2. Other Periodic Interest: \"Enter any qualified stated interest paid or credited on this obligation\"; Box 8: \"Do not include this amount in box 1.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_005",
+      "title": "免稅 OID 債券的 box 2 利息不列入 Line 1",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Muni Partners",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 0,
+            "oid_box2_other_periodic_interest": 250.33,
+            "oid_box2_is_tax_exempt": true,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 100.11,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "100.11"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "0 + 100.11",
+              "value": "100.11",
+              "note": "免稅 OID 債券 box 2 不計，只計銀行利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Don't report on line 1 any tax-exempt interest.\"; Tax-exempt interest: \"your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID\""
+        }
+      ]
+    },
+    {
+      "id": "tc_006",
+      "title": "1099-OID box 8 國庫債 OID（正數）加 box 2 利息",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Fed Treasury Desk",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": 88.12,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": 214.66,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "302.78"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "214.66 + 88.12",
+              "value": "302.78",
+              "note": "box 8 OID 不在 box 1，另外加入"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID\"; i1099int.pdf Box 2. Other Periodic Interest: \"Enter any qualified stated interest paid or credited on this obligation\"; Box 8: \"Do not include this amount in box 1.\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf OID: \"the amount shown in box 1 or box 8 of Form 1099-OID\""
+        }
+      ]
+    },
+    {
+      "id": "tc_007",
+      "title": "1099-OID box 5 市場折價加 box 1 OID",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Orion Securities",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 318.27,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": 41.09,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "359.36"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "318.27 + 41.09",
+              "value": "359.36",
+              "note": "OID 加應計市場折價"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Also include any accrued market discount that is includible in income\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID\"; i1099int.pdf Box 2. Other Periodic Interest: \"Enter any qualified stated interest paid or credited on this obligation\"; Box 8: \"Do not include this amount in box 1.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_008",
+      "title": "同一付款人兩個不同帳號、金額相同，兩筆都要列",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Fidelity Brokerage",
+            "form_type": "1099-INT",
+            "account_number": "X-1001",
+            "int_box1_interest_income": 318.47,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "Fidelity Brokerage",
+            "form_type": "1099-INT",
+            "account_number": "X-2002",
+            "int_box1_interest_income": 318.47,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "636.94"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "318.47 + 318.47",
+              "value": "636.94",
+              "note": "不同帳號是不同的 1099，都是應稅利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_009",
+      "title": "沒有 1099 的私人借款利息與 1099-INT 相加",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 402.18,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lee Family Loan",
+            "amount": 155.55,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "557.73"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "402.18 + 155.55",
+              "value": "557.73",
+              "note": "所有應稅利息都列 Line 1，不限有 1099"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_010",
+      "title": "名義收款人利息：先列總額再減 Nominee Distribution",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Credit Union",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 2345.67,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": 678.9,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1666.77"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "2345.67",
+              "value": "2345.67",
+              "note": "小計＝表上總額"
+            },
+            {
+              "expr": "2345.67 - 678.90",
+              "value": "1666.77",
+              "note": "減去名義收款部分"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Nominees: \"report the total on line 1. ... put a subtotal of all interest listed on line 1. Below this subtotal, enter 'Nominee Distribution' and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_011",
+      "title": "債券應計利息：減 Accrued Interest",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Summit Brokerage",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 943.21,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": 57.38,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "885.83"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "943.21 - 57.38",
+              "value": "885.83",
+              "note": "買進時付給賣方的應計利息歸賣方"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Accrued interest: \"If you received a Form 1099 for interest as a purchaser of a bond with accrued interest, follow the rules earlier under Nominees ... identify the amount to be subtracted as 'Accrued Interest.'\""
+        }
+      ]
+    },
+    {
+      "id": "tc_012",
+      "title": "1099-OID box 6 收購溢價：OID Adjustment",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Orion Securities",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 612.44,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": 23.51,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "588.93"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "612.44 - 23.51",
+              "value": "588.93",
+              "note": "付款人申報總額 OID 並另列收購溢價，報少於 box 1 的 OID"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Original issue discount (OID): \"If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees ... identify the amount to be subtracted as 'OID Adjustment.'\"; i1099int.pdf Box 6/Reporting: \"if $20 of OID accrues ... and there is acquisition premium amortization of $2 ... you may report $18 of OID in box 1 and $0 in box 6, or you may report $20 of OID in box 1 and $2 in box 6.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_013",
+      "title": "納稅人自行計算的 OID 減少額（付款人未列 box 6）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Orion Securities",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 745.3,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": 31.86
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "713.44"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "745.30 - 31.86",
+              "value": "713.44",
+              "note": "OID Adjustment"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Original issue discount (OID): \"If you are reporting OID in an amount less than the amount shown in box 1 ... identify the amount to be subtracted as 'OID Adjustment.'\""
+        }
+      ]
+    },
+    {
+      "id": "tc_014",
+      "title": "1099-INT box 11 債券溢價攤銷：ABP Adjustment",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Summit Brokerage",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1108.75,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": 46.29,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1062.46"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "1108.75 - 46.29",
+              "value": "1062.46",
+              "note": "box 11 有金額表示付款人報總額且納稅人未表示不攤銷，視為選擇攤銷，扣 ABP Adjustment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_015",
+      "title": "1099-INT box 12 國庫債溢價攤銷抵減 box 3",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Summit Brokerage",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": 905.14,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": 18.62,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "886.52"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "905.14 - 18.62",
+              "value": "886.52",
+              "note": "box 12 國庫債溢價攤銷作為 ABP Adjustment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_016",
+      "title": "1099-OID box 10 債券溢價抵減 box 2 利息",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Orion Securities",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 150.25,
+            "oid_box2_other_periodic_interest": 400.37,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": 12.08,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "538.54"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "150.25 + 400.37",
+              "value": "550.62",
+              "note": "OID 加利息"
+            },
+            {
+              "expr": "550.62 - 12.08",
+              "value": "538.54",
+              "note": "box 10 溢價攤銷作為 ABP Adjustment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_017",
+      "title": "納稅人自行計算並選擇攤銷的債券溢價",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Old Mill Bonds",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 666.13,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": 22.47,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "643.66"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "666.13 - 22.47",
+              "value": "643.66",
+              "note": "ABP Adjustment"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Amortizable bond premium: \"If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium, follow the rules earlier under Nominees ... identify the amount to be subtracted as 'ABP Adjustment.'\""
+        }
+      ]
+    },
+    {
+      "id": "tc_018",
+      "title": "債券溢價攤銷大於該債券利息：扣減以利息為限並提醒",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Summit Brokerage",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 35.6,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": 48.25,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 421.09,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "421.09"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "35.60 + 421.09",
+              "value": "456.69",
+              "note": "小計"
+            },
+            {
+              "expr": "456.69 - min(48.25, 35.60)",
+              "value": "421.09",
+              "note": "溢價攤銷抵減以該債券利息為限（Reg. 1.171-2(a)(4)），超過部分不在本表扣"
+            }
+          ]
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "box 11 大於利息，需另依法規處理，應提醒"
+            }
+          ],
+          "citation": "f1099int.pdf Box 11: \"If the amount in box 11 is greater than the amount of interest paid on the covered security, see Regulations section 1.171-2(a)(4).\""
+        }
+      ]
+    },
+    {
+      "id": "tc_019",
+      "title": "TIPS 通縮調整（box 8 負數）抵減同一張的利息",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Fed Treasury Desk",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": 151.12,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": -24.31,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "126.81"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "151.12 - 24.31",
+              "value": "126.81",
+              "note": "box 8 可為負（i1099int.pdf），通縮調整先抵減同一債券當年利息"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_020",
+      "title": "TIPS 通縮調整大於同一張利息：該列不為負並提醒",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Fed Treasury Desk",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": 51.12,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": -84.27,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 500.08,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "500.08"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "max(0, 51.12 - 84.27) + 500.08",
+              "value": "500.08",
+              "note": "通縮超過利息的部分不在 Schedule B 扣（Reg. 1.1275-7(f)），該列以 0 計"
+            }
+          ]
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "通縮超額要另依法規當作損失或遞延，應提醒使用者"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_021",
+      "title": "賣方融資房貸利息，附買方 SSN 與地址",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Jordan Miller",
+            "amount": 3217.84,
+            "is_seller_financed_residence": true,
+            "buyer_ssn": "987-65-4321",
+            "buyer_address": "12 Oak St, Austin, TX 78701"
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "3217.84"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "3217.84",
+              "value": "3217.84",
+              "note": "買方支付的賣方融資利息列 Line 1 第一列"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Seller-financed mortgages: \"list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer's name, address, and SSN.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_022",
+      "title": "賣方融資利息缺買方 SSN：照算並提醒",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Jordan Miller",
+            "amount": 2876.53,
+            "is_seller_financed_residence": true,
+            "buyer_ssn": null,
+            "buyer_address": "12 Oak St, Austin, TX 78701"
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "2876.53"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "2876.53",
+              "value": "2876.53",
+              "note": "照列入 Line 1"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Seller-financed mortgages: \"list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer's name, address, and SSN.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "未列買方 SSN 可能被罰 $50，應提醒"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Seller-financed mortgages: \"If you don't show the buyer's name, address, and SSN, or let the buyer know your SSN, you may have to pay a $50 penalty.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_023",
+      "title": "Form 8815 排除額有提供：Line 3 與 Line 4",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "TreasuryDirect",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 0,
+            "int_box3_savings_bond_treasury_interest": 1820.45,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": {
+        "form_8815.line_14": 733.19
+      },
+      "expected": {
+        "result_fields": {
+          "line_3_excludable_savings_bond_interest": "733.19",
+          "line_4_taxable_interest": "1087.26"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "733.19",
+              "value": "733.19",
+              "note": "Form 8815 line 14"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 3: \"Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815\"; Line 4: \"Subtract line 3 from line 2.\""
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1820.45 - 733.19",
+              "value": "1087.26",
+              "note": "Line 2 減 Line 3"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 3: \"Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815\"; Line 4: \"Subtract line 3 from line 2.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_024",
+      "title": "Form 8815 排除額未提供：Line 3 以 0 計",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "TreasuryDirect",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 0,
+            "int_box3_savings_bond_treasury_interest": 1820.45,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_3_excludable_savings_bond_interest": "0.00",
+          "line_4_taxable_interest": "1820.45"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "0",
+              "value": "0.00",
+              "note": "沒有 Form 8815 就不主張排除"
+            }
+          ]
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1820.45 - 0",
+              "value": "1820.45",
+              "note": "Line 2 減 0"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 4: \"Subtract line 3 from line 2.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_025",
+      "title": "Form 8815 排除額大於 Line 2（可疑）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "TreasuryDirect",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": 310.42,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": {
+        "form_8815.line_14": 455.18
+      },
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "排除額只能來自已計入的儲蓄債券利息，不可能大於 Line 2，否則 Line 4 為負"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_026",
+      "title": "Form 8815 排除額為負數（無效）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "TreasuryDirect",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": 310.42,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": {
+        "form_8815.line_14": -45.18
+      },
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "排除額不可能為負數"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_027",
+      "title": "兩份 1099-DIV box 1a 相加",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "account_number": "V-77",
+            "box1a_ordinary_dividends": 1015.38,
+            "nominee_amount": null
+          },
+          {
+            "payer_name": "Schwab",
+            "account_number": "S-12",
+            "box1a_ordinary_dividends": 286.07,
+            "nominee_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "1301.45"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1015.38 + 286.07",
+              "value": "1301.45",
+              "note": "兩張 box 1a 相加"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"; f1040sb--2025.pdf Line 6: \"Add the amounts on line 5.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_028",
+      "title": "股利名義收款人：減 Nominee Distribution",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "account_number": "V-77",
+            "box1a_ordinary_dividends": 1734.92,
+            "nominee_amount": 412.56
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "1322.36"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1734.92 - 412.56",
+              "value": "1322.36",
+              "note": "小計減名義收款部分"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Part II Nominees: \"Under your last entry on line 5, put a subtotal ... enter 'Nominee Distribution' and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_029",
+      "title": "股利名義收款金額大於 box 1a（可疑）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "account_number": "V-77",
+            "box1a_ordinary_dividends": 210.35,
+            "nominee_amount": 315.8
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "名義收款部分是 box 1a 中屬於他人的部分，不可能大於 box 1a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_030",
+      "title": "利息名義收款金額大於該張利息（可疑）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Credit Union",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 210.35,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": 315.8,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "名義收款是從表上利息中扣除，不可能大於表上金額"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_031",
+      "title": "合夥 K-1 (Form 1065) box 5 利息與 box 6a 股利",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Ridge Partners LP",
+            "k1_form": "1065",
+            "entity_ein": "12-3456789",
+            "interest_income": 523.71,
+            "ordinary_dividends": 318.94,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "523.71",
+          "line_6_ordinary_dividends": "318.94"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "523.71",
+              "value": "523.71",
+              "note": "box 5 利息"
+            }
+          ],
+          "citation": "i1065sk1.pdf Box 5. Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\""
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "318.94",
+              "value": "318.94",
+              "note": "box 6a 股利"
+            }
+          ],
+          "citation": "i1065sk1.pdf Box 6a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. Some of the amounts reported in this box may be attributable to PTEP ... Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_032",
+      "title": "合夥 K-1 一般股利扣除 PTEP 後列入 Line 5",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Ridge Partners LP",
+            "k1_form": "1065",
+            "entity_ein": "12-3456789",
+            "interest_income": null,
+            "ordinary_dividends": 2118.4,
+            "ptep_dividend_amount": 307.15
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "1811.25"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "2118.40 - 307.15",
+              "value": "1811.25",
+              "note": "PTEP 部分可排除，不列入"
+            }
+          ],
+          "citation": "i1065sk1.pdf Box 6a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. Some of the amounts reported in this box may be attributable to PTEP ... Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_033",
+      "title": "S 公司 K-1 (Form 1120-S) box 4 利息與 box 5a 股利",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Maple Holdings Inc",
+            "k1_form": "1120-S",
+            "entity_ein": "12-3456789",
+            "interest_income": 207.13,
+            "ordinary_dividends": 489.36,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "207.13",
+          "line_6_ordinary_dividends": "489.36"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "207.13",
+              "value": "207.13",
+              "note": "box 4 利息"
+            }
+          ],
+          "citation": "i1120ssk.pdf Box 4. Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\"; Box 5a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b.\""
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "489.36",
+              "value": "489.36",
+              "note": "box 5a 股利"
+            }
+          ],
+          "citation": "i1120ssk.pdf Box 4. Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\"; Box 5a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_034",
+      "title": "遺產／信託 K-1 (Form 1041) box 1 利息與 box 2a 股利",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Rivera Family Trust",
+            "k1_form": "1041",
+            "entity_ein": "12-3456789",
+            "interest_income": 91.47,
+            "ordinary_dividends": 264.58,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "91.47",
+          "line_6_ordinary_dividends": "264.58"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "91.47",
+              "value": "91.47",
+              "note": "box 1 利息列 Schedule B line 1"
+            }
+          ],
+          "citation": "i1041sk1.pdf Box 1—Interest Income: \"This amount is reported on line 2b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part I, line 1, if applicable.\"; Box 2a—Ordinary Dividends"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "264.58",
+              "value": "264.58",
+              "note": "box 2a 股利列 Schedule B line 5"
+            }
+          ],
+          "citation": "i1041sk1.pdf Box 1—Interest Income: \"This amount is reported on line 2b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part I, line 1, if applicable.\"; Box 2a—Ordinary Dividends"
+        }
+      ]
+    },
+    {
+      "id": "tc_035",
+      "title": "K-1 PTEP 金額大於一般股利（可疑）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Ridge Partners LP",
+            "k1_form": "1065",
+            "entity_ein": "12-3456789",
+            "interest_income": null,
+            "ordinary_dividends": 120.4,
+            "ptep_dividend_amount": 185.75
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "PTEP 是 box 6a 股利的一部分，不可能大於股利本身"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_036",
+      "title": "K-1 母表不是 1065／1120-S／1041（無效）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Ridge Partners LP",
+            "k1_form": "K-1",
+            "entity_ein": "12-3456789",
+            "interest_income": 523.71,
+            "ordinary_dividends": null,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "只有 Form 1065、1120-S、1041 的 K-1 會流到本表，無法判斷適用哪一格"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_037",
+      "title": "利息表單類型不是 1099-INT／1099-OID（無效）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "form_type": "1099-DIV",
+            "account_number": null,
+            "int_box1_interest_income": 144.44,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "form_type 決定要用哪些 box，非 1099-INT／1099-OID 無法計算"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_038",
+      "title": "缺納稅人姓名（必填）",
+      "inputs": {
+        "taxpayer_name": null,
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1234.56,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "表頭必須填姓名，缺必填欄位無法填表"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf 表頭: \"Name(s) shown on return\" / \"Your social security number\""
+        }
+      ]
+    },
+    {
+      "id": "tc_039",
+      "title": "缺納稅人 SSN（必填）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": null,
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1234.56,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "表頭必須填 SSN，缺必填欄位無法填表"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf 表頭: \"Name(s) shown on return\" / \"Your social security number\""
+        }
+      ]
+    },
+    {
+      "id": "tc_040",
+      "title": "不支援的年度 2024",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2024,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1234.56,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "來源文件只適用 2025 年度"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf 表頭年度 \"2025\"；Instructions for Schedule B (Form 1040) (2025)"
+        }
+      ]
+    },
+    {
+      "id": "tc_041",
+      "title": "缺申報年度（必填）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": null,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1234.56,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "缺年度無法判斷適用哪一版表單"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf 表頭年度 \"2025\"；Instructions for Schedule B (Form 1040) (2025)"
+        }
+      ]
+    },
+    {
+      "id": "tc_042",
+      "title": "負數利息金額（可疑或無效）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": -125.4,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "1099-INT box 1 利息不會是負數，只有 1099-OID box 8 可以為負"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_043",
+      "title": "1099-INT 卻填了 1099-OID 的欄位（矛盾）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "Summit Brokerage",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 211.7,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 58.33,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "兩種表的格號意義不同，混填會漏算或錯算"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_044",
+      "title": "要申報 FBAR 卻說沒有境外帳戶（矛盾）",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "第 2 題以第 1 題回答 Yes 為前提，兩個答案矛盾"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 7a: \"If 'Yes,' are you required to file FinCEN Form 114 ... to report that financial interest or signature authority?\""
+        }
+      ]
+    },
+    {
+      "id": "tc_045",
+      "title": "要申報 FBAR 但沒列國家",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": []
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "需申報 FinCEN Form 114 就必須在 7b 列國家"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7b: \"If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_046",
+      "title": "Part III 全部為是：有境外帳戶、需申報 FBAR、外國信託，完全正常",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1612.93,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada",
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1650.18",
+          "line_7a_q1_foreign_account": "Yes",
+          "line_7a_q2_fbar_required": "Yes",
+          "line_7b_fbar_countries": [
+            "Canada",
+            "Japan"
+          ],
+          "line_8_foreign_trust": "Yes"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1612.93 + 37.25",
+              "value": "1650.18",
+              "note": "銀行利息加私人借款利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\""
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "有境外帳戶勾 Yes"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "需申報 FBAR 勾 Yes"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 2: \"Check the 'Yes' box if you are required to file the form. Check the 'No' box if you aren't required to file the form.\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": [
+                "Canada",
+                "Japan"
+              ],
+              "note": "需申報時列國家"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7b: \"If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b.\""
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "有外國信託分配勾 Yes"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 8: \"During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "所有問題都有明確回答、沒有矛盾，不應警告"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_047",
+      "title": "有境外帳戶但不需申報 FBAR：7a 第 1 題 Yes、第 2 題 No、7b 空白",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": false,
+        "fbar_foreign_countries": [],
+        "foreign_trust_distribution_or_grantor_or_transferor": false
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7a_q1_foreign_account": "Yes",
+          "line_7a_q2_fbar_required": "No",
+          "line_7b_fbar_countries": [],
+          "line_8_foreign_trust": "No"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "即使不需申報 FBAR，第 1 題仍勾 Yes"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "不需申報勾 No"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 2: \"Check the 'Yes' box if you are required to file the form. Check the 'No' box if you aren't required to file the form.\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": [],
+              "note": "只有需申報時才列國家"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7b: \"If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b.\""
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "沒有外國信託勾 No"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 8: \"During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?\""
+        }
+      ]
+    },
+    {
+      "id": "tc_048",
+      "title": "沒有境外帳戶：7a 第 1 題 No，第 2 題不作答",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "foreign_trust_distribution_or_grantor_or_transferor": false
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7a_q1_foreign_account": "No",
+          "line_7a_q2_fbar_required": null,
+          "line_7b_fbar_countries": []
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "沒有境外帳戶勾 No"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "第 2 題只在第 1 題為 Yes 時回答，第 1 題 No 時留空"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 7a: \"If 'Yes,' are you required to file FinCEN Form 114 ... to report that financial interest or signature authority?\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": [],
+              "note": "不需申報不列國家"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7b: \"If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_049",
+      "title": "只有外國信託分配：Line 8 Yes，7a 第 1 題 No",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_8_foreign_trust": "Yes",
+          "line_7a_q1_foreign_account": "No"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_8_foreign_trust",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "收到外國信託分配勾 Yes"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 8: \"During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 8: \"a loan of cash or marketable securities is generally considered to be a distribution\""
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "沒有境外帳戶"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_050",
+      "title": "不需申報 FBAR 卻列了國家：7b 不列",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": false,
+        "fbar_foreign_countries": [
+          "Germany"
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7b_fbar_countries": [],
+          "line_7a_q2_fbar_required": "No"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": [],
+              "note": "只有需申報 FinCEN Form 114 才在 7b 列國家"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7b: \"If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b.\""
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "納稅人回答不需申報"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 2: \"Check the 'Yes' box if you are required to file the form. Check the 'No' box if you aren't required to file the form.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_051",
+      "title": "什麼都沒提供：全部用預設值並請納稅人確認",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "0.00",
+          "line_6_ordinary_dividends": "0.00",
+          "line_7a_q1_foreign_account": "No",
+          "line_8_foreign_trust": "No"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "0",
+              "value": "0.00",
+              "note": "沒有任何利息"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 2: \"Add the amounts on line 1\""
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "0",
+              "value": "0.00",
+              "note": "沒有任何股利"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"; f1040sb--2025.pdf Line 6: \"Add the amounts on line 5.\""
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "預設沒有境外帳戶"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "預設沒有外國信託"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 8: \"During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": true,
+              "note": "Part III 與無 1099 利息都是納稅人自答，沒回答時系統假設為否，要請納稅人確認"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_052",
+      "title": "Line 4 剛好低於 $1,500 Part III 門檻（1499.99），Part III 已完整回答",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1462.74,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_4_taxable_interest": "1499.99",
+          "line_7a_q1_foreign_account": "Yes"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1462.74 + 37.25",
+              "value": "1499.99",
+              "note": "銀行利息加私人借款利息"
+            },
+            {
+              "expr": "1499.99 - 0",
+              "value": "1499.99",
+              "note": "沒有 Line 3"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\"; f1040sb--2025.pdf Line 4: \"Subtract line 3 from line 2.\""
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "有境外帳戶"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "不論是否超過 $1,500，Part III 都已完整回答，沒有可疑處"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_053",
+      "title": "Line 4 剛好等於 $1,500 Part III 門檻（1500.00），Part III 已完整回答",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1462.75,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_4_taxable_interest": "1500.00",
+          "line_7a_q1_foreign_account": "Yes"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1462.75 + 37.25",
+              "value": "1500.00",
+              "note": "銀行利息加私人借款利息"
+            },
+            {
+              "expr": "1500.00 - 0",
+              "value": "1500.00",
+              "note": "沒有 Line 3"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\"; f1040sb--2025.pdf Line 4: \"Subtract line 3 from line 2.\""
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "有境外帳戶"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "不論是否超過 $1,500，Part III 都已完整回答，沒有可疑處"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_054",
+      "title": "Line 4 剛好高於 $1,500 Part III 門檻（1500.01），Part III 已完整回答",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 1462.76,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_4_taxable_interest": "1500.01",
+          "line_7a_q1_foreign_account": "Yes"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1462.76 + 37.25",
+              "value": "1500.01",
+              "note": "銀行利息加私人借款利息"
+            },
+            {
+              "expr": "1500.01 - 0",
+              "value": "1500.01",
+              "note": "沒有 Line 3"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\"; f1040sb--2025.pdf Line 4: \"Subtract line 3 from line 2.\""
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "有境外帳戶"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7a—Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. ... Check the 'Yes' box even if you aren't required to file FinCEN Form 114.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "不論是否超過 $1,500，Part III 都已完整回答，沒有可疑處"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_055",
+      "title": "Line 6 剛好低於 $1,500 Part III 門檻（1499.99），Part III 已完整回答",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "account_number": "V-77",
+            "box1a_ordinary_dividends": 887.61,
+            "nominee_amount": null
+          },
+          {
+            "payer_name": "Schwab",
+            "account_number": "S-12",
+            "box1a_ordinary_dividends": 612.38,
+            "nominee_amount": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1499.99",
+          "line_2_interest_total": "37.25"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "887.61 + 612.38",
+              "value": "1499.99",
+              "note": "兩張 1099-DIV box 1a"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"; f1040sb--2025.pdf Line 6: \"Add the amounts on line 5.\""
+        },
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "37.25",
+              "value": "37.25",
+              "note": "私人借款利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "Part III 已完整回答，沒有可疑處"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_056",
+      "title": "Line 6 剛好等於 $1,500 Part III 門檻（1500.00），Part III 已完整回答",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "account_number": "V-77",
+            "box1a_ordinary_dividends": 887.62,
+            "nominee_amount": null
+          },
+          {
+            "payer_name": "Schwab",
+            "account_number": "S-12",
+            "box1a_ordinary_dividends": 612.38,
+            "nominee_amount": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1500.00",
+          "line_2_interest_total": "37.25"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "887.62 + 612.38",
+              "value": "1500.00",
+              "note": "兩張 1099-DIV box 1a"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"; f1040sb--2025.pdf Line 6: \"Add the amounts on line 5.\""
+        },
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "37.25",
+              "value": "37.25",
+              "note": "私人借款利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "Part III 已完整回答，沒有可疑處"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_057",
+      "title": "Line 6 剛好高於 $1,500 Part III 門檻（1500.01），Part III 已完整回答",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "account_number": "V-77",
+            "box1a_ordinary_dividends": 887.63,
+            "nominee_amount": null
+          },
+          {
+            "payer_name": "Schwab",
+            "account_number": "S-12",
+            "box1a_ordinary_dividends": 612.38,
+            "nominee_amount": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1500.01",
+          "line_2_interest_total": "37.25"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "887.63 + 612.38",
+              "value": "1500.01",
+              "note": "兩張 1099-DIV box 1a"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"; f1040sb--2025.pdf Line 6: \"Add the amounts on line 5.\""
+        },
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "37.25",
+              "value": "37.25",
+              "note": "私人借款利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "Part III 已完整回答，沒有可疑處"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_058",
+      "title": "組合：賣方融資＋名義收款＋應計利息＋OID 收購溢價＋Form 8815＋股利名義收款＋K-1＋Part III 完整",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Jordan Miller",
+            "amount": 1288.19,
+            "is_seller_financed_residence": true,
+            "buyer_ssn": "987-65-4321",
+            "buyer_address": "12 Oak St, Austin, TX 78701"
+          },
+          {
+            "payer_name": "Wang Private Loan",
+            "amount": 37.25,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Credit Union",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 904.36,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": 211.07,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "Summit Brokerage",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 533.82,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": 41.95,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "Orion Securities",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 276.54,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": 19.83,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "TreasuryDirect",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": 642.11,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Ridge Partners LP",
+            "k1_form": "1065",
+            "entity_ein": "12-3456789",
+            "interest_income": 133.48,
+            "ordinary_dividends": 702.29,
+            "ptep_dividend_amount": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Vanguard Brokerage",
+            "account_number": "V-77",
+            "box1a_ordinary_dividends": 1849.63,
+            "nominee_amount": 506.12
+          },
+          {
+            "payer_name": "Schwab",
+            "account_number": "S-12",
+            "box1a_ordinary_dividends": 93.47,
+            "nominee_amount": null
+          }
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "United Kingdom"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": {
+        "form_8815.line_14": 388.74
+      },
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "3542.90",
+          "line_3_excludable_savings_bond_interest": "388.74",
+          "line_4_taxable_interest": "3154.16",
+          "line_6_ordinary_dividends": "2139.27",
+          "line_7b_fbar_countries": [
+            "United Kingdom"
+          ],
+          "line_8_foreign_trust": "Yes"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1288.19 + 904.36 + 533.82 + 276.54 + 642.11 + 133.48 + 37.25",
+              "value": "3815.75",
+              "note": "Line 1 小計：賣方融資、四張 1099、K-1、私人借款"
+            },
+            {
+              "expr": "3815.75 - 211.07 - 41.95 - 19.83",
+              "value": "3542.90",
+              "note": "減名義收款、應計利息、OID Adjustment"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Seller-financed mortgages: \"list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer's name, address, and SSN.\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Nominees: \"report the total on line 1. ... put a subtotal of all interest listed on line 1. Below this subtotal, enter 'Nominee Distribution' and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Accrued interest: \"If you received a Form 1099 for interest as a purchaser of a bond with accrued interest, follow the rules earlier under Nominees ... identify the amount to be subtracted as 'Accrued Interest.'\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Original issue discount (OID): \"If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees ... identify the amount to be subtracted as 'OID Adjustment.'\"; i1099int.pdf Box 6/Reporting: \"if $20 of OID accrues ... and there is acquisition premium amortization of $2 ... you may report $18 of OID in box 1 and $0 in box 6, or you may report $20 of OID in box 1 and $2 in box 6.\"; i1065sk1.pdf Box 5. Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\""
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "388.74",
+              "value": "388.74",
+              "note": "Form 8815 line 14"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 3: \"Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815\"; Line 4: \"Subtract line 3 from line 2.\""
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "3542.90 - 388.74",
+              "value": "3154.16",
+              "note": "Line 2 減 Line 3"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 4: \"Subtract line 3 from line 2.\""
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1849.63 + 93.47 + 702.29",
+              "value": "2645.39",
+              "note": "小計"
+            },
+            {
+              "expr": "2645.39 - 506.12",
+              "value": "2139.27",
+              "note": "減名義收款"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"; f1040sb--2025.pdf Line 6: \"Add the amounts on line 5.\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Part II Nominees: \"Under your last entry on line 5, put a subtotal ... enter 'Nominee Distribution' and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.\"; i1065sk1.pdf Box 6a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. Some of the amounts reported in this box may be attributable to PTEP ... Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": [
+                "United Kingdom"
+              ],
+              "note": "需申報 FBAR，列國家"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 7b: \"If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b.\""
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "外國信託 Yes"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf Line 8: \"During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": false,
+              "note": "買方資料齊全、Part III 完整，沒有可疑處"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Seller-financed mortgages: \"list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer's name, address, and SSN.\"; f1040sb--2025.pdf Part III: \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from ... a foreign trust.\"; Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_059",
+      "title": "組合：1099-INT 多格＋1099-OID 多格＋三種 K-1（含 PTEP）＋私人利息",
+      "inputs": {
+        "taxpayer_name": "Alex Chen",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": null,
+            "int_box1_interest_income": 318.06,
+            "int_box3_savings_bond_treasury_interest": 72.19,
+            "int_box10_market_discount": 15.43,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "Orion Securities",
+            "form_type": "1099-OID",
+            "account_number": null,
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 97.61,
+            "oid_box2_other_periodic_interest": 204.38,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": 8.27,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lee Family Loan",
+            "amount": 155.55,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Ridge Partners LP",
+            "k1_form": "1065",
+            "entity_ein": "12-3456789",
+            "interest_income": 61.24,
+            "ordinary_dividends": 418.77,
+            "ptep_dividend_amount": 52.3
+          },
+          {
+            "entity_name": "Maple Holdings Inc",
+            "k1_form": "1120-S",
+            "entity_ein": "12-3456789",
+            "interest_income": 29.08,
+            "ordinary_dividends": 133.91,
+            "ptep_dividend_amount": null
+          },
+          {
+            "entity_name": "Rivera Family Trust",
+            "k1_form": "1041",
+            "entity_ein": "12-3456789",
+            "interest_income": 44.12,
+            "ordinary_dividends": 87.65,
+            "ptep_dividend_amount": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Schwab",
+            "account_number": "S-12",
+            "box1a_ordinary_dividends": 377.18,
+            "nominee_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1005.93",
+          "line_6_ordinary_dividends": "965.21"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "318.06 + 72.19 + 15.43",
+              "value": "405.68",
+              "note": "1099-INT box 1＋3＋10"
+            },
+            {
+              "expr": "97.61 + 204.38 + 8.27",
+              "value": "310.26",
+              "note": "1099-OID box 1＋2＋5"
+            },
+            {
+              "expr": "405.68 + 310.26 + 155.55 + 61.24 + 29.08 + 44.12",
+              "value": "1005.93",
+              "note": "加私人借款與三張 K-1 利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. ... List each payer's name and the amount.\"; f1099int.pdf Box 3: \"Shows interest on U.S. Savings Bonds, Treasury bills, Treasury bonds, and Treasury notes. ... This interest is not included in box 1.\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Include interest from series EE, H, HH, and I U.S. savings bonds.\"; Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 1: \"Also include any accrued market discount that is includible in income\"; i1065sk1.pdf Box 5. Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\"; i1120ssk.pdf Box 4. Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\"; Box 5a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b.\"; i1041sk1.pdf Box 1—Interest Income: \"This amount is reported on line 2b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part I, line 1, if applicable.\"; Box 2a—Ordinary Dividends"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "418.77 - 52.30",
+              "value": "366.47",
+              "note": "合夥 K-1 扣 PTEP"
+            },
+            {
+              "expr": "377.18 + 366.47 + 133.91 + 87.65",
+              "value": "965.21",
+              "note": "1099-DIV 加三張 K-1 股利"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"; f1040sb--2025.pdf Line 6: \"Add the amounts on line 5.\"; i1065sk1.pdf Box 6a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. Some of the amounts reported in this box may be attributable to PTEP ... Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.\"; i1120ssk.pdf Box 4. Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\"; Box 5a. Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b.\"; i1041sk1.pdf Box 1—Interest Income: \"This amount is reported on line 2b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part I, line 1, if applicable.\"; Box 2a—Ordinary Dividends"
+        }
+      ]
+    }
+  ]
+}

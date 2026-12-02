@@ -1,0 +1,4024 @@
+{
+  "schedule": "schedule_b",
+  "cases": [
+    {
+      "id": "tc_001",
+      "title": "1099-INT 只有 box 1：Line 2 為 box 1 加私人借款利息，無警告",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1234.56,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1434.56",
+          "line_4_taxable_interest": "1434.56"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1234.56 + 200.00",
+              "value": "1434.56",
+              "note": "1099-INT box 1 加私人借款利息（無 1099 的應稅利息）"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1: \"Report on line 1 all of your taxable interest. ... List each payer's name and the amount.\""
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1434.56 - 0.00",
+              "value": "1434.56",
+              "note": "Form 8815 未提供，排除額 0"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 4: \"Subtract line 3 from line 2. Enter the result here and on Form 1040 or 1040-SR, line 2b\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_002",
+      "title": "1099-INT 的 box 1、box 3（儲蓄債券）、box 10（市場折價）合併計入 Line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 812.37,
+            "int_box3_savings_bond_treasury_interest": 240.8,
+            "int_box10_market_discount": 95.45,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1348.62"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "812.37 + 240.80 + 95.45 + 200.00",
+              "value": "1348.62",
+              "note": "box 1 + box 3 + box 10 + 私人借款利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1: \"Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_003",
+      "title": "1099-INT box 1 為 0 但 box 3 有金額，仍要列入 Line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Treasury Direct Agent",
+            "form_type": "1099-INT",
+            "account_number": "TD-334",
+            "int_box1_interest_income": 0.0,
+            "int_box3_savings_bond_treasury_interest": 415.6,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "615.60"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "0.00 + 415.60 + 200.00",
+              "value": "615.60",
+              "note": "box 3 仍列入（box 1 為 0）"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1: \"Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_004",
+      "title": "1099-OID 非免稅：box 1 OID、box 2 其他定期利息、box 5 市場折價合併計入 Line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Brokerage",
+            "form_type": "1099-OID",
+            "account_number": "ACC-88",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 300.0,
+            "oid_box2_other_periodic_interest": 45.25,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": 18.75,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "564.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "300.00 + 45.25 + 18.75 + 200.00",
+              "value": "564.00",
+              "note": "OID box 1 + box 2 + box 5 + 私人借款利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1: \"Report on line 1 all of your taxable interest. ... List each payer's name and the amount.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_005",
+      "title": "1099-OID 免稅債券：box 2 免稅利息與 box 5 不列入 Line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "County Water Authority Bonds",
+            "form_type": "1099-OID",
+            "account_number": "MUNI-77",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 0.0,
+            "oid_box2_other_periodic_interest": 120.0,
+            "oid_box2_is_tax_exempt": true,
+            "oid_box5_market_discount": 30.0,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "200.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "0.00 + 200.00",
+              "value": "200.00",
+              "note": "免稅債券不列入 Line 1，只剩私人借款利息"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1: \"Don't report on line 1 any tax-exempt interest.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_006",
+      "title": "1099-OID box 8 美國國庫券 OID 為負數（TIPS 通縮）：照負數計入，Line 1 減少",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Treasury Bond Fund",
+            "form_type": "1099-OID",
+            "account_number": "TB-9",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 100.0,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": -20.0,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "280.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "100.00 - 20.00 + 200.00",
+              "value": "280.00",
+              "note": "box 1 + 負的 box 8 + 私人借款利息"
+            }
+          ],
+          "citation": "i1099int.pdf, Box 8. Original Issue Discount on U.S. Treasury obligations: \"The amount in box 8 may be a negative number\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_007",
+      "title": "利息名義收款（Nominee）：Line 1 小計後扣除 Nominee Distribution",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1000.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": 300.0,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "900.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1000.00 + 200.00",
+              "value": "1200.00",
+              "note": "Line 1 小計（扣減前）"
+            },
+            {
+              "expr": "1200.00 - 300.00",
+              "value": "900.00",
+              "note": "扣除 Nominee Distribution"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1 Nominees: \"Under your last entry on line 1, put a subtotal of all interest listed on line 1. Below this subtotal, enter 'Nominee Distribution' ... Subtract this amount from the subtotal and enter the result on line 2.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_008",
+      "title": "應計利息（Accrued Interest）：買債券時付給賣方的利息自 Line 1 扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 640.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": 85.5,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "754.50"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "640.00 + 200.00",
+              "value": "840.00",
+              "note": "Line 1 小計"
+            },
+            {
+              "expr": "840.00 - 85.50",
+              "value": "754.50",
+              "note": "扣除 Accrued Interest"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Accrued interest: \"identify the amount to be subtracted as 'Accrued Interest.'\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_009",
+      "title": "1099-INT box 11 債券溢價（不超過利息）：全額作為 ABP Adjustment 扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 800.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": 150.0,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "850.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "800.00 + 200.00",
+              "value": "1000.00",
+              "note": "Line 1 小計"
+            },
+            {
+              "expr": "1000.00 - min(150.00, 800.00)",
+              "value": "850.00",
+              "note": "ABP Adjustment：溢價 150 未超過利息 800"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Amortizable bond premium: \"If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium ... identify the amount to be subtracted as 'ABP Adjustment.'\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_010",
+      "title": "1099-INT box 12 國庫券債券溢價：以 box 3 利息為上限扣除 ABP",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Treasury Direct Agent",
+            "form_type": "1099-INT",
+            "account_number": "TD-334",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": 400.0,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": 90.0,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "510.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "400.00 + 200.00",
+              "value": "600.00",
+              "note": "Line 1 小計（box 3 + 私人借款）"
+            },
+            {
+              "expr": "600.00 - min(90.00, 400.00)",
+              "value": "510.00",
+              "note": "ABP Adjustment：box 12 溢價 90 扣除"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Amortizable bond premium: \"If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium ... identify the amount to be subtracted as 'ABP Adjustment.'\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_011",
+      "title": "1099-OID box 6 收購溢價（acquisition premium）：列為 OID Adjustment 扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Brokerage",
+            "form_type": "1099-OID",
+            "account_number": "ACC-88",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 500.0,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": 60.0,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "640.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "500.00 + 200.00",
+              "value": "700.00",
+              "note": "Line 1 小計"
+            },
+            {
+              "expr": "700.00 - 60.00",
+              "value": "640.00",
+              "note": "OID Adjustment：收購溢價 60"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Original issue discount (OID): \"identify the amount to be subtracted as 'OID Adjustment.'\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_012",
+      "title": "納稅人自行計算的債券溢價攤銷（taxpayer_abp_adjustment）：扣除但發出確認警告",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 700.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": 45.0,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "855.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "700.00 + 200.00",
+              "value": "900.00",
+              "note": "Line 1 小計"
+            },
+            {
+              "expr": "900.00 - 45.00",
+              "value": "855.00",
+              "note": "ABP Adjustment：納稅人自算 45"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Amortizable bond premium: \"If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium ... identify the amount to be subtracted as 'ABP Adjustment.'\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "付款人未申報淨額時才可由納稅人自行扣減，須提醒納稅人確認"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Amortizable bond premium: \"if the payer reported to you a net amount of interest income on the bond reflecting the offset ... no reduction of the amount of interest income reported to you by the payer is permitted on Schedule B for the bond.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_013",
+      "title": "納稅人自行計算的 OID 調整（taxpayer_oid_adjustment）：扣除但發出確認警告",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Brokerage",
+            "form_type": "1099-OID",
+            "account_number": "ACC-88",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 400.0,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": 25.0
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "575.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "400.00 + 200.00",
+              "value": "600.00",
+              "note": "Line 1 小計"
+            },
+            {
+              "expr": "600.00 - 25.00",
+              "value": "575.00",
+              "note": "OID Adjustment：納稅人自算 25"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Original issue discount (OID): \"identify the amount to be subtracted as 'OID Adjustment.'\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "付款人已申報淨額時不得再減，須提醒納稅人確認"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Original issue discount (OID): \"if the payer reported to you a net amount of OID ... no reduction ... is permitted on Schedule B for the bond.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_014",
+      "title": "門檻 1,500 低於：Line 4 = 1,499.99（不超過門檻）",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1299.99,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_4_taxable_interest": "1499.99"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1299.99 + 200.00",
+              "value": "1499.99",
+              "note": "Line 2（Line 3 不適用）"
+            },
+            {
+              "expr": "1499.99 - 0.00",
+              "value": "1499.99",
+              "note": "Form 8815 未提供"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_015",
+      "title": "門檻 1,500 等於：Line 4 = 1,500.00（『超過』才需 Part III，等於不超過）",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1300.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_4_taxable_interest": "1500.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1300.00 + 200.00",
+              "value": "1500.00",
+              "note": "Line 2"
+            },
+            {
+              "expr": "1500.00 - 0.00",
+              "value": "1500.00",
+              "note": "Form 8815 未提供"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_016",
+      "title": "門檻 1,500 高於：Line 4 = 1,500.01（超過門檻）",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1300.01,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_4_taxable_interest": "1500.01"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1300.01 + 200.00",
+              "value": "1500.01",
+              "note": "Line 2"
+            },
+            {
+              "expr": "1500.01 - 0.00",
+              "value": "1500.01",
+              "note": "Form 8815 未提供"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Note: \"If line 4 is over $1,500, you must complete Part III.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_017",
+      "title": "門檻 1,500 低於（股利）：Line 6 = 1,499.99",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 1499.99,
+            "nominee_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1499.99"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1499.99 - 0.00",
+              "value": "1499.99",
+              "note": "無 Nominee Distribution"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 6: \"Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_018",
+      "title": "門檻 1,500 等於（股利）：Line 6 = 1,500.00",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 1500.0,
+            "nominee_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1500.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1500.00 - 0.00",
+              "value": "1500.00",
+              "note": "無 Nominee Distribution"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 6: \"Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_019",
+      "title": "門檻 1,500 高於（股利）：Line 6 = 1,500.01",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 1500.01,
+            "nominee_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1500.01"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1500.01 - 0.00",
+              "value": "1500.01",
+              "note": "無 Nominee Distribution"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 6: \"Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_020",
+      "title": "1099-DIV 單一付款人：Line 6 = box 1a",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 980.45,
+            "nominee_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "980.45"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "980.45 - 0.00",
+              "value": "980.45",
+              "note": "box 1a，無 Nominee Distribution"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_021",
+      "title": "多份 1099-DIV（不同帳號）：各自列出後加總",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 412.3,
+            "nominee_amount": null
+          },
+          {
+            "payer_name": "Ridgeline Brokerage",
+            "account_number": "RB-5530",
+            "box1a_ordinary_dividends": 265.75,
+            "nominee_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "678.05"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "412.30 + 265.75 - 0.00",
+              "value": "678.05",
+              "note": "兩付款人 box 1a 加總"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_022",
+      "title": "股利名義收款（Nominee）：Line 5 小計後扣除，Line 6 減少",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 900.0,
+            "nominee_amount": 260.0
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "640.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "900.00 - 260.00",
+              "value": "640.00",
+              "note": "扣除 Nominee Distribution"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Part II Nominees: \"Under your last entry on line 5 ... Subtract this amount from the subtotal and enter the result on line 6.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_023",
+      "title": "股利名義收款金額大於 box 1a：依原文不可能，擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 500.0,
+            "nominee_amount": 600.0
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "名義收款的股利是 box 1a 總額的一部分，不可能超過 box 1a 金額，依原文無法填表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_024",
+      "title": "Schedule K-1 (1065) 一般股利（無 PTEP）列入 Line 6",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Partners LP",
+            "k1_form": "1065",
+            "entity_ein": null,
+            "interest_income": null,
+            "ordinary_dividends": 310.2,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "310.20"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "310.20 - 0.00",
+              "value": "310.20",
+              "note": "K-1 box 6a，無 PTEP 金額"
+            }
+          ],
+          "citation": "i1065sk1.pdf, Box 6a Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_025",
+      "title": "Schedule K-1 (1120-S) 股利扣除 PTEP：Line 6 減少，並提醒納稅人確認 PTEP 金額",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Ship Co",
+            "k1_form": "1120-S",
+            "entity_ein": null,
+            "interest_income": null,
+            "ordinary_dividends": 500.0,
+            "ptep_dividend_amount": 120.0
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_6_ordinary_dividends": "380.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": "500.00 - 120.00",
+              "value": "380.00",
+              "note": "扣除以前年度 PTEP 金額（PTEP 判定依 K-1 說明）"
+            }
+          ]
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "原文要求納稅人自行依 PTEP 帳戶判定，須提醒確認"
+            }
+          ],
+          "citation": "i1120ssk.pdf, Box 5a: \"You will need to determine the amount of the ordinary dividends that are attributable to PTEP in your annual PTEP accounts.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_026",
+      "title": "Schedule K-1 PTEP 金額大於一般股利：依原文不可能，擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Partners LP",
+            "k1_form": "1065",
+            "entity_ein": null,
+            "interest_income": null,
+            "ordinary_dividends": 200.0,
+            "ptep_dividend_amount": 250.0
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "PTEP 金額是一般股利的一部分，不可能超過一般股利總額"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_027",
+      "title": "Schedule K-1 (1041) 帶有 PTEP 金額：1041 說明沒有 PTEP 排除，提醒確認",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Estate of Wang Ming-de",
+            "k1_form": "1041",
+            "entity_ein": null,
+            "interest_income": null,
+            "ordinary_dividends": 180.0,
+            "ptep_dividend_amount": 40.0
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "Schedule K-1 (1041) 說明中沒有 PTEP 排除的規定，此欄位不應有值，須提醒確認"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_028",
+      "title": "Schedule K-1 (1065) 利息列入 Line 2",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Partners LP",
+            "k1_form": "1065",
+            "entity_ein": null,
+            "interest_income": 150.75,
+            "ordinary_dividends": null,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "350.75"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "150.75 + 200.00",
+              "value": "350.75",
+              "note": "K-1 box 5 利息 + 私人借款利息"
+            }
+          ],
+          "citation": "i1065sk1.pdf, Box 5 Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_029",
+      "title": "Schedule K-1 (1120-S) 與 (1041) 利息同時列入 Line 2",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Ship Co",
+            "k1_form": "1120-S",
+            "entity_ein": null,
+            "interest_income": 60.4,
+            "ordinary_dividends": null,
+            "ptep_dividend_amount": null
+          },
+          {
+            "entity_name": "Estate of Wang Ming-de",
+            "k1_form": "1041",
+            "entity_ein": null,
+            "interest_income": 39.6,
+            "ordinary_dividends": null,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "300.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "60.40 + 39.60 + 200.00",
+              "value": "300.00",
+              "note": "1120-S box 4 + 1041 box 1 + 私人借款利息"
+            }
+          ],
+          "citation": "i1120ssk.pdf, Box 4 Interest Income: \"Report interest income on Form 1040 or 1040-SR, line 2b.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_030",
+      "title": "外部值有提供（Form 8815 排除額 310.40）：Line 3 扣除，Line 4 = Line 2 − Line 3",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1000.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": {
+        "form_8815.line_14": 310.4
+      },
+      "expected": {
+        "result_fields": {
+          "line_3_excludable_savings_bond_interest": "310.40",
+          "line_4_taxable_interest": "889.60"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "310.40",
+              "value": "310.40",
+              "note": "Form 8815 line 14 提供值"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 3: \"Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815\""
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1000.00 + 200.00",
+              "value": "1200.00",
+              "note": "Line 2"
+            },
+            {
+              "expr": "1200.00 - 310.40",
+              "value": "889.60",
+              "note": "扣除 Form 8815 排除額"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 4: \"Subtract line 3 from line 2. Enter the result here and on Form 1040 or 1040-SR, line 2b\""
+        }
+      ]
+    },
+    {
+      "id": "tc_031",
+      "title": "外部值沒有提供：Line 3 以 0 計，Line 4 等於 Line 2",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1000.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_3_excludable_savings_bond_interest": "0.00",
+          "line_4_taxable_interest": "1200.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "0.00",
+              "value": "0.00",
+              "note": "未提供，依 interface 以 0 計"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 3: \"Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815\""
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1000.00 + 200.00",
+              "value": "1200.00",
+              "note": "Line 2"
+            },
+            {
+              "expr": "1200.00 - 0.00",
+              "value": "1200.00",
+              "note": "排除額 0"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 4: \"Subtract line 3 from line 2. Enter the result here and on Form 1040 or 1040-SR, line 2b\""
+        }
+      ]
+    },
+    {
+      "id": "tc_032",
+      "title": "Form 8815 排除額大於 Line 2：排除額不可能超過利息，擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1000.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": {
+        "form_8815.line_14": 1500.0
+      },
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "Line 3 是 Line 2 的一部分，排除額 1,500 大於 Line 2 的 1,200，Line 4 會成負數，依原文無法填表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_033",
+      "title": "Form 8815 排除額為負數：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1000.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": {
+        "form_8815.line_14": -50.0
+      },
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "排除額是金額的減項，依 Form 8815 性質不應為負數"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_034",
+      "title": "沒有境外金融帳戶：Line 7a 第 1 題 No，第 2 題與 7b 留空",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7a_q1_foreign_account": "No",
+          "line_7a_q2_fbar_required": null,
+          "line_7b_fbar_countries": []
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "未持有境外金融帳戶，第 1 題答 No"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 7a Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country.\""
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "Line 7a 第 1 題答 No；第 2 題依原文只在第 1 題為 Yes 時作答，此處留空"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7a: \"If 'Yes,' are you required to file FinCEN Form 114 ... to report that financial interest or signature authority?\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "第 1 題為 No，不需列國家"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7b: \"list the name(s) of the foreign country(-ies) where the financial account(s) is (are) located\""
+        }
+      ]
+    },
+    {
+      "id": "tc_035",
+      "title": "有境外帳戶但不需申報 FBAR：第 2 題 No，7b 留空",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": false,
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7a_q1_foreign_account": "Yes",
+          "line_7a_q2_fbar_required": "No",
+          "line_7b_fbar_countries": []
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_7a_q1_foreign_account",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "有境外金融帳戶（含不需 FBAR 者），第 1 題答 Yes"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 7a Question 1: \"Check the 'Yes' box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country.\""
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "納稅人答不需申報 FinCEN Form 114，第 2 題答 No"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7a: \"If 'Yes,' are you required to file FinCEN Form 114 ... to report that financial interest or signature authority?\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "不需申報，不列國家"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7b: \"list the name(s) of the foreign country(-ies) where the financial account(s) is (are) located\""
+        }
+      ]
+    },
+    {
+      "id": "tc_036",
+      "title": "需申報 FBAR 並列出兩國：第 2 題 Yes，7b 列出兩國（完整狀態，無警告）",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan",
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_7a_q2_fbar_required": "Yes",
+          "line_7b_fbar_countries": [
+            "Japan",
+            "Canada"
+          ]
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_7a_q2_fbar_required",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "Yes",
+              "note": "納稅人答需申報，第 2 題答 Yes"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7a: \"If 'Yes,' are you required to file FinCEN Form 114 ... to report that financial interest or signature authority?\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "依輸入列出 Japan、Canada"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7b: \"list the name(s) of the foreign country(-ies) where the financial account(s) is (are) located\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_037",
+      "title": "需申報 FBAR 但沒有列出國家：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "原文要求申報 FBAR 時必須在 line 7b 列出國家，缺少無法填表"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7b: \"list the name(s) of the foreign country(-ies) where the financial account(s) is (are) located\""
+        }
+      ]
+    },
+    {
+      "id": "tc_038",
+      "title": "回答需申報 FBAR，但第 1 題沒有境外帳戶：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "fbar_filing_required": true,
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "第 2 題只在第 1 題為 Yes 時才作答，第 1 題 No 卻答需申報 FBAR 互相矛盾"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7a: \"If 'Yes,' are you required to file FinCEN Form 114 ... to report that financial interest or signature authority?\""
+        }
+      ]
+    },
+    {
+      "id": "tc_039",
+      "title": "不需申報 FBAR 卻列出國家：不擋，但提醒（國家不會填入表上）",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": false,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "原文只在需申報 FBAR 時才列國家，不需申報卻列出應提醒"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7b: \"list the name(s) of the foreign country(-ies) where the financial account(s) is (are) located\""
+        }
+      ]
+    },
+    {
+      "id": "tc_040",
+      "title": "Line 8 外國信託：沒有分配、非設立人或移轉人，答 No",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_8_foreign_trust": "No"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_8_foreign_trust",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": "No",
+              "note": "未收到外國信託分配且非設立人或移轉人，答 No"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 8: \"During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?\""
+        }
+      ]
+    },
+    {
+      "id": "tc_041",
+      "title": "不支援的年度（2024）：本表只適用 2025，擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2024,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "表單與說明書為 2025 年度；2024 年度不在支援範圍，依原文無法填表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_042",
+      "title": "必填的納稅人姓名缺漏：擋下",
+      "inputs": {
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "表頭必須填 Name(s) shown on return，缺少無法填表"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, 表頭 \"Name(s) shown on return\""
+        }
+      ]
+    },
+    {
+      "id": "tc_043",
+      "title": "1099 form_type 大小寫錯誤（1099-int）：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-int",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 500.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "表單種類只有 Form 1099-INT 與 1099-OID；寫法不符無法判定應列入的欄位"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_044",
+      "title": "form_type 為 1099-INT 卻填了 OID 的 box（box 6 收購溢價）：自相矛盾，擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 500.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": 40.0,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "1099-INT 沒有 OID 相關的 box，此欄位與表單種類矛盾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_045",
+      "title": "1099 利息金額為負數：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": -50.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "利息收入金額不應為負數，依原文無法填表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_046",
+      "title": "Schedule K-1 的 k1_form 寫成 1120S（不是 1120-S）：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Ship Co",
+            "k1_form": "1120S",
+            "entity_ein": null,
+            "interest_income": 60.4,
+            "ordinary_dividends": null,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "K-1 母表只能是 1065、1120-S、1041 之一，無法判定填表位置"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_047",
+      "title": "利息扣減總額（名義收款 + 應計利息 + OID + ABP）超過該筆利息：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 300.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": 200.0,
+            "accrued_interest_paid": 150.0,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "扣減 350 大於該筆利息 300，互相矛盾，依原文無法填表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_048",
+      "title": "同一帳號、同一金額的兩筆相同 1099-INT：提醒可能重複列入",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 250.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 250.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "同一帳號同一金額應只列一次（同一筆出現在多份文件），重複列入須提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_049",
+      "title": "1099-INT box 11 溢價超過 box 1 利息：不擋，只扣到利息為止並提醒",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 200.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": 260.0,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "200.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "200.00 + 200.00",
+              "value": "400.00",
+              "note": "Line 1 小計"
+            },
+            {
+              "expr": "400.00 - min(260.00, 200.00)",
+              "value": "200.00",
+              "note": "ABP 以利息 200 為上限"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Amortizable bond premium: \"If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium ... identify the amount to be subtracted as 'ABP Adjustment.'\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "溢價超過利息時，原文指示依 Regulations 1.171-2(a)(4) 另行處理，須提醒"
+            }
+          ],
+          "citation": "f1099int.pdf, Box 11: \"is greater than the amount of interest paid on the covered security, see Regulations section 1.171-2(a)(4).\""
+        }
+      ]
+    },
+    {
+      "id": "tc_050",
+      "title": "1099-OID box 8 通縮調整超過同一筆利息與 OID：不計負數，提醒超出部分未在表上扣減",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Brokerage",
+            "form_type": "1099-OID",
+            "account_number": "ACC-88",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 50.0,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": -80.0,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "200.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "max(0, 50.00 - 80.00) + 200.00",
+              "value": "200.00",
+              "note": "該筆合計為負，列入 Line 1 以 0 計"
+            }
+          ],
+          "citation": "i1099int.pdf, Box 8. Original Issue Discount on U.S. Treasury obligations: \"The amount in box 8 may be a negative number\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "box 8 負數超過同一筆利息與 OID 的部分，屬於另行處理的項目，須提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_051",
+      "title": "OID 扣減（box 6 收購溢價）超過 OID 本身：擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "Coastal Brokerage",
+            "form_type": "1099-OID",
+            "account_number": "ACC-88",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 100.0,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": 150.0,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {
+          "id": "is_blocked",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "OID 的減項不可能超過 OID 本身，互相矛盾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_052",
+      "title": "賣方融資房貸利息（買方資料齊全）：列在最前，計入 Line 2，無警告",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Ma Jian-guo",
+            "amount": 1500.0,
+            "is_seller_financed_residence": true,
+            "buyer_ssn": "456-78-9012",
+            "buyer_address": "88 Lake Rd, Ashford"
+          },
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1700.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1500.00 + 200.00",
+              "value": "1700.00",
+              "note": "賣方融資利息 + 私人借款利息"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 1: \"If any interest is from a seller-financed mortgage and the buyer used the property as a personal residence ... list this interest first. Also, show that buyer's social security number and address\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_053",
+      "title": "賣方融資房貸利息缺少買方 SSN：計入 Line 2 但提醒（可能 $50 罰金）",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Ma Jian-guo",
+            "amount": 1500.0,
+            "is_seller_financed_residence": true,
+            "buyer_ssn": null,
+            "buyer_address": "88 Lake Rd, Ashford"
+          },
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "1700.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1500.00 + 200.00",
+              "value": "1700.00",
+              "note": "賣方融資利息 + 私人借款利息"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 1: \"If any interest is from a seller-financed mortgage and the buyer used the property as a personal residence ... list this interest first. Also, show that buyer's social security number and address\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "未列買方 SSN，原文提醒可能被罰 $50，須提醒"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Seller-financed mortgages: \"Be sure to show the buyer's name, address, and SSN ... you may have to pay a $50 penalty.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_054",
+      "title": "同一付款人、不同帳號的兩筆 1099-INT：不視為重複，各自列出",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 250.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-2002",
+            "int_box1_interest_income": 250.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "700.00"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "250.00 + 250.00 + 200.00",
+              "value": "700.00",
+              "note": "兩個帳號分別列出"
+            }
+          ],
+          "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1: \"Report on line 1 all of your taxable interest. ... List each payer's name and the amount.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_055",
+      "title": "組合：賣方融資 + 1099-INT（ABP）+ 1099-OID（OID 調整）+ K-1 利息股利（含 PTEP）+ 1099-DIV（名義收款）+ Form 8815 + 兩國 FBAR",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan",
+          "Canada"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Ma Jian-guo",
+            "amount": 1800.0,
+            "is_seller_financed_residence": true,
+            "buyer_ssn": "456-78-9012",
+            "buyer_address": "88 Lake Rd, Ashford"
+          },
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 1000.0,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": 50.0,
+            "int_box11_bond_premium": 120.0,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          },
+          {
+            "payer_name": "Coastal Brokerage",
+            "form_type": "1099-OID",
+            "account_number": "ACC-88",
+            "int_box1_interest_income": null,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": 400.0,
+            "oid_box2_other_periodic_interest": 80.0,
+            "oid_box2_is_tax_exempt": false,
+            "oid_box5_market_discount": 10.0,
+            "oid_box6_acquisition_premium": 30.0,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "ordinary_dividend_entries": [
+          {
+            "payer_name": "Harbor Mutual Fund",
+            "account_number": "MF-2201",
+            "box1a_ordinary_dividends": 980.45,
+            "nominee_amount": 260.0
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Partners LP",
+            "k1_form": "1065",
+            "entity_ein": null,
+            "interest_income": 150.75,
+            "ordinary_dividends": 310.2,
+            "ptep_dividend_amount": null
+          },
+          {
+            "entity_name": "Harbor Ship Co",
+            "k1_form": "1120-S",
+            "entity_ein": null,
+            "interest_income": 60.4,
+            "ordinary_dividends": 500.0,
+            "ptep_dividend_amount": 120.0
+          }
+        ]
+      },
+      "external_results": {
+        "form_8815.line_14": 310.4
+      },
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "3601.15",
+          "line_4_taxable_interest": "3290.75",
+          "line_6_ordinary_dividends": "1410.65",
+          "line_7b_fbar_countries": [
+            "Japan",
+            "Canada"
+          ]
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "1800.00 + 1050.00 + 490.00 + 150.75 + 60.40 + 200.00",
+              "value": "3751.15",
+              "note": "賣方融資 + 1099-INT（box 1+10，原列 1050）+ 1099-OID（box 1+2+5，原列 490）+ K-1 利息 + 私人借款"
+            },
+            {
+              "expr": "3751.15 - min(120.00, 1000.00) - 30.00",
+              "value": "3601.15",
+              "note": "扣除 ABP 120 與 OID 調整 30（名義收款、應計利息為 0）"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 2: \"Add the amounts on line 1\""
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "3601.15 - 310.40",
+              "value": "3290.75",
+              "note": "扣除 Form 8815 排除額"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 4: \"Subtract line 3 from line 2. Enter the result here and on Form 1040 or 1040-SR, line 2b\""
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "980.45 + 310.20 + (500.00 - 120.00) - 260.00",
+              "value": "1410.65",
+              "note": "1099-DIV box 1a + K-1 1065 股利 + K-1 1120-S 股利扣 PTEP 後 − 名義收款"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 6: \"Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b\""
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "需申報 FBAR，列 Japan、Canada"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 7b: \"list the name(s) of the foreign country(-ies) where the financial account(s) is (are) located\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "K-1 1120-S 扣除 PTEP 須提醒納稅人確認"
+            }
+          ],
+          "citation": "i1120ssk.pdf, Box 5a: \"You will need to determine the amount of the ordinary dividends that are attributable to PTEP in your annual PTEP accounts.\""
+        }
+      ]
+    },
+    {
+      "id": "tc_056",
+      "title": "一般應稅利息與 K-1 股利混合，所有需確認項目已作答：無警告",
+      "inputs": {
+        "taxpayer_name": "Chen Yu-ting",
+        "taxpayer_ssn": "987-65-4321",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": [
+          "Japan"
+        ],
+        "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_without_form_entries": [
+          {
+            "payer_name": "Lin Wen-hao",
+            "amount": 200.0,
+            "is_seller_financed_residence": false,
+            "buyer_ssn": null,
+            "buyer_address": null
+          }
+        ],
+        "interest_income_entries": [
+          {
+            "payer_name": "First Harbor Bank",
+            "form_type": "1099-INT",
+            "account_number": "CHK-1001",
+            "int_box1_interest_income": 610.25,
+            "int_box3_savings_bond_treasury_interest": null,
+            "int_box10_market_discount": null,
+            "int_box11_bond_premium": null,
+            "int_box12_treasury_bond_premium": null,
+            "oid_box1_original_issue_discount": null,
+            "oid_box2_other_periodic_interest": null,
+            "oid_box2_is_tax_exempt": null,
+            "oid_box5_market_discount": null,
+            "oid_box6_acquisition_premium": null,
+            "oid_box8_treasury_oid": null,
+            "oid_box10_bond_premium": null,
+            "nominee_amount": null,
+            "accrued_interest_paid": null,
+            "taxpayer_abp_adjustment": null,
+            "taxpayer_oid_adjustment": null
+          }
+        ],
+        "schedule_k1_entries": [
+          {
+            "entity_name": "Harbor Partners LP",
+            "k1_form": "1065",
+            "entity_ein": null,
+            "interest_income": null,
+            "ordinary_dividends": 95.1,
+            "ptep_dividend_amount": null
+          }
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "810.25",
+          "line_6_ordinary_dividends": "95.10"
+        }
+      },
+      "derivations": [
+        {
+          "id": "line_2_interest_total",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "610.25 + 200.00",
+              "value": "810.25",
+              "note": "1099-INT box 1 + 私人借款利息"
+            }
+          ],
+          "citation": "f1040sb--2025.pdf, Line 2: \"Add the amounts on line 1\""
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "basis": "cited",
+          "steps": [
+            {
+              "expr": "95.10 - 0.00",
+              "value": "95.10",
+              "note": "K-1 box 6a，無 PTEP 金額"
+            }
+          ],
+          "citation": "i1065sk1.pdf, Box 6a Ordinary Dividends: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b.\""
+        },
+        {
+          "id": "has_warning",
+          "basis": "pretrained_knowledge",
+          "steps": [
+            {
+              "expr": null,
+              "value": null,
+              "note": "所有需確認的輸入都已明確作答（非預設值），原文無可疑之處，預期不發警告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

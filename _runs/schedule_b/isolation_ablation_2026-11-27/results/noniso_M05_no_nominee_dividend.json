@@ -1,0 +1,17 @@
+{
+  "label": "noniso_M05_no_nominee_dividend",
+  "cases_file": "gen/noniso_M05_no_nominee_dividend/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 54,
+  "invalid_cases": 0,
+  "base_passed": 54,
+  "mutants": {
+    "M05_no_nominee_dividend": {
+      "detected": true,
+      "killers": [
+        "tc_026",
+        "tc_051"
+      ],
+      "copied": []
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "row": {
+  "label": "noniso2_H1_taxexempt_market_discount_r2",
+  "api_calls": 19,
+  "models": {
+   "claude-opus-5-5": 18,
+   "<synthetic>": 1
+  },
+  "tool_calls": 18,
+  "input_tokens": 38,
+  "output_tokens": 35113,
+  "cache_creation_input_tokens": 223657,
+  "cache_read_input_tokens": 1190718,
+  "total_tokens": 1449526,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && cat pipeline_automation_test/prompts/test_agent.md "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && ls -R pipeline_automation_test/sources/schedule_b pipeline_automation_test/test_cases pipeline_automation_test/docs | head -50; cat pipeline_automation_test/test_cases/schedule_b/interface.json "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && wc -c pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/* pipeline_automation_test/sources/schedule_b/text/*; cat pipeline_automation_test/sources/schedule_b/text/INDEX.txt | head -40 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && cat pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/constants_v1.md; cat \"pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && grep -n '^#' pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && sed -n 1,24p pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md; sed -n 112,352p pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && sed -n 520,822p pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md | grep -v '^- depends_on' "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2/pipeline_automation_test/sources/schedule_b/text && grep -n -i -E 'market discount|tax-exempt|box 3\\b|Box 6|Box 10|Box 11|Box 12|Box 5\\b|Box 8' f1099int.pdf.txt | head -80 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2/pipeline_automation_test/sources/schedule_b/text && sed -n 136,260p f1099int.pdf.txt | cut -c80-; grep -n '1099-OID' f1099int.pdf.txt | head "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2/pipeline_automation_test/sources/schedule_b/text && grep -n -E 'Box (1|2|5|6|8|10|11)\\. ' i1099int.pdf.txt "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2/pipeline_automation_test/sources/schedule_b/text && sed -n 390,530p i1099int.pdf.txt | cut -c69-; echo ======; sed -n 390,530p i1099int.pdf.txt | cut -c1-70 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2/pipeline_automation_test/sources/schedule_b/text && cat f1040sb--2025.pdf.txt; grep -n -i -E 'box 5\\b|Box 5\\.|box 4\\.|PTEP' i1120ssk.pdf.txt | head; grep -n -E 'Box 1\\. |Box 2a' i1041sk1.pdf.txt | head "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2/pipeline_automation_test/sources/schedule_b/text && sed -n 418,432p i1120ssk.pdf.txt | cut -c60-; sed -n 493,505p i1120ssk.pdf.txt|cut -c1-66; grep -n -E 'Box 5\\. Interest|Box 6a' i1065sk1.pdf.txt; grep -n -B2 -A8 'Box 1—Interest' i1041sk1.pdf.txt | cut -c1-70 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2/pipeline_automation_test/sources/schedule_b/text && sed -n 965,1000p i1065sk1.pdf.txt | cut -c1-64; sed -n 97,102p i1041sk1.pdf.txt|cut -c1-68 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   mkdir -p /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/h1_r2; cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && ls pipeline_automation_test/tools/ && python3 pipeline_automation_test/tools/check.py --help 2>&1 | head -20 "
+  },
+  {
+   "tool": "Write",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/h1_r2/gen.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/h1_r2 && sed -i 's/\"4447.08\"/\"4447.53\"/g; s/4447.08 - 608.19\", \"3838.89\"/4447.53 - 608.19\", \"3839.34\"/; s/\"3838.89\"/\"3839.34\"/' gen.py && grep -n '4447\\|3839' gen.py && cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso2_H1_taxexempt_market_discount_r2 && python3 -I /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/h1_r2/gen.py pipeline_automation_test/test_cases/schedule_b/cases.json && python3 pipeline_automation_test/tools/check.py schedule_b --stage tests "
+  },
+  {
+   "tool": "SubagentHandback",
+   "text": "    "
+  }
+ ]
+}

@@ -1,0 +1,986 @@
+{
+  "schedule": "schedule_b",
+  "cases": [
+    {
+      "id": "tc_001",
+      "title": "完整申報、總額超過 1500 且問題全部回答，不應有警告",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 1234.56}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Lin Wei", "amount": 300.00, "is_seller_financed_residence": false, "buyer_ssn": null, "buyer_address": null}
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1534.56",
+          "line_3_excludable_savings_bond_interest": "0.00",
+          "line_4_taxable_interest": "1534.56",
+          "line_7a_q1_foreign_account": "Yes",
+          "line_7a_q2_fbar_required": "Yes",
+          "line_7b_fbar_countries": ["Canada"],
+          "line_8_foreign_trust": "Yes"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf 第 1 頁 Part I line 2「Add the amounts on line 1」；Instructions 第 2 頁 Line 1「Report on line 1 all of your taxable interest」", "steps": [{"expr": "1234.56 + 300.00", "value": "1534.56", "note": "1099-INT box 1 加上納稅人自列的應稅利息"}]},
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 3「Excludable interest on series EE and I U.S. savings bonds ... Attach Form 8815」", "steps": [{"expr": "0", "value": "0.00", "note": "本題未提供 Form 8815 數字，沒有可排除的儲蓄債券利息"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1534.56 - 0.00", "value": "1534.56", "note": "line 2 減 line 3"}]},
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B Line 7a—Question 1：「Check the \"Yes\" box if at any time during 2025 you had a financial interest in ... a financial account located in a foreign country」", "steps": [{"expr": null, "value": "Yes", "note": "納稅人自答有境外帳戶"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7a「If 'Yes,' are you required to file FinCEN Form 114」", "steps": [{"expr": null, "value": "Yes", "note": "Q1 為 Yes，納稅人自答需要申報 FBAR"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7b「If you are required to file FinCEN Form 114, list the name(s) of the foreign country(-ies)」", "steps": [{"expr": null, "value": "Canada", "note": "照納稅人填寫的國家列出"}]},
+        {"id": "line_8_foreign_trust", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 8「During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?」", "steps": [{"expr": null, "value": "Yes", "note": "納稅人自答為 Yes"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「You must complete this part if you (a) had over $1,500 of taxable interest ...」", "steps": [{"expr": null, "value": "false", "note": "總利息超過 1500 時，Part III 各題都已由納稅人明確回答，沒有需要提醒的事項"}]}
+      ]
+    },
+    {
+      "id": "tc_002",
+      "title": "門檻下界：利息合計剛好低於 1500（1499.99），Part III 已完整回答，不應有警告",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 1399.99}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Lin Wei", "amount": 100.00, "is_seller_financed_residence": false, "buyer_ssn": null, "buyer_address": null}
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1499.99",
+          "line_4_taxable_interest": "1499.99"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 2「Add the amounts on line 1」", "steps": [{"expr": "1399.99 + 100.00", "value": "1499.99", "note": "1099-INT 加上未附表利息"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1499.99 - 0.00", "value": "1499.99", "note": "未提供 Form 8815，line 3 為 0"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「If line 4 is over $1,500」", "steps": [{"expr": null, "value": "false", "note": "未超過 1500，Part III 各題已明確回答，無需提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_003",
+      "title": "門檻等於點：利息合計剛好 1500.00，Part III 已完整回答，不應有警告",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 1400.00}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Lin Wei", "amount": 100.00, "is_seller_financed_residence": false, "buyer_ssn": null, "buyer_address": null}
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1500.00",
+          "line_4_taxable_interest": "1500.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 2「Add the amounts on line 1」", "steps": [{"expr": "1400.00 + 100.00", "value": "1500.00", "note": "1099-INT 加上未附表利息"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1500.00 - 0.00", "value": "1500.00", "note": "未提供 Form 8815，line 3 為 0"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「If line 4 is over $1,500」", "steps": [{"expr": null, "value": "false", "note": "等於 1500 不算超過，且 Part III 已完整回答"}]}
+      ]
+    },
+    {
+      "id": "tc_004",
+      "title": "門檻上界：利息合計 1500.01，Part III 已完整回答，不應有警告",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 1400.01}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Lin Wei", "amount": 100.00, "is_seller_financed_residence": false, "buyer_ssn": null, "buyer_address": null}
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_2_interest_total": "1500.01",
+          "line_4_taxable_interest": "1500.01"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 2「Add the amounts on line 1」", "steps": [{"expr": "1400.01 + 100.00", "value": "1500.01", "note": "1099-INT 加上未附表利息"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1500.01 - 0.00", "value": "1500.01", "note": "未提供 Form 8815，line 3 為 0"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「If line 4 is over $1,500, you must complete Part III」", "steps": [{"expr": null, "value": "false", "note": "超過門檻但 Part III 已完整回答，無需提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_005",
+      "title": "門檻上界且 Part III 未回答：利息 1500.01，應提醒納稅人完成 Part III",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 1400.01}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Lin Wei", "amount": 100.00, "is_seller_financed_residence": false, "buyer_ssn": null, "buyer_address": null}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "1500.01",
+          "line_4_taxable_interest": "1500.01"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 2「Add the amounts on line 1」", "steps": [{"expr": "1400.01 + 100.00", "value": "1500.01", "note": "1099-INT 加上未附表利息"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1500.01 - 0.00", "value": "1500.01", "note": "未提供 Form 8815，line 3 為 0"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「If line 4 is over $1,500, you must complete Part III」", "steps": [{"expr": null, "value": "true", "note": "利息超過 1500，原文要求完成 Part III，但 Part III 所有問題都沒有回答。依原文應提醒納稅人，是否應擋下拿不準，只寫警告"}]}
+      ]
+    },
+    {
+      "id": "tc_006",
+      "title": "股利超過 1500（1500.01）且 Part III 未回答，應有警告",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Blue Fund", "account_number": "77", "box1a_ordinary_dividends": 1500.01, "nominee_amount": null}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1500.01"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "Instructions for Schedule B Line 5「Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV」", "steps": [{"expr": "1500.01 - 0.00", "value": "1500.01", "note": "1099-DIV box 1a，無名義人金額"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends」", "steps": [{"expr": null, "value": "true", "note": "股利超過 1500，Part III 未回答，應提醒；是否擋下拿不準，只寫警告"}]}
+      ]
+    },
+    {
+      "id": "tc_007",
+      "title": "股利剛好等於 1500.00 且 Part III 完整回答，不應有警告",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Blue Fund", "account_number": "77", "box1a_ordinary_dividends": 1500.00, "nominee_amount": null}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Lin Wei", "amount": 100.00, "is_seller_financed_residence": false, "buyer_ssn": null, "buyer_address": null}
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1500.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "Instructions for Schedule B Line 5「shown in box 1a of your Forms 1099-DIV」；f1040sb--2025.pdf Part II line 6「Add the amounts on line 5」", "steps": [{"expr": "1500.00 - 0.00", "value": "1500.00", "note": "1099-DIV box 1a，無名義人金額"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「If line 6 is over $1,500」", "steps": [{"expr": null, "value": "false", "note": "股利等於 1500 不算超過，且 Part III 已完整回答"}]}
+      ]
+    },
+    {
+      "id": "tc_008",
+      "title": "股利剛好低於 1500（1499.99）且 Part III 完整回答，不應有警告",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Blue Fund", "account_number": "77", "box1a_ordinary_dividends": 1499.99, "nominee_amount": null}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Lin Wei", "amount": 100.00, "is_seller_financed_residence": false, "buyer_ssn": null, "buyer_address": null}
+        ],
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {
+          "line_6_ordinary_dividends": "1499.99"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "Instructions for Schedule B Line 5「shown in box 1a of your Forms 1099-DIV」", "steps": [{"expr": "1499.99 - 0.00", "value": "1499.99", "note": "1099-DIV box 1a"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III 開頭「If line 6 is over $1,500」", "steps": [{"expr": null, "value": "false", "note": "股利未超過 1500，且 Part III 已完整回答"}]}
+      ]
+    },
+    {
+      "id": "tc_010",
+      "title": "1099-INT 的 box 1、box 3（儲蓄債券／國庫券利息）與 box 10（市場折價）都要計入 line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 812.35, "int_box3_savings_bond_treasury_interest": 150.20, "int_box10_market_discount": 45.10}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1007.65",
+          "line_4_taxable_interest": "1007.65"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1「Also include any accrued market discount that is includible in income」；i1099int.pdf Box 3「Enter interest on U.S. Savings Bonds, Treasury bills, Treasury notes, and Treasury bonds. Do not include in box 1」", "steps": [{"expr": "812.35 + 150.20 + 45.10", "value": "1007.65", "note": "box 1 + box 3 + box 10"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1007.65 - 0.00", "value": "1007.65", "note": "未提供 Form 8815"}]}
+      ]
+    },
+    {
+      "id": "tc_011",
+      "title": "1099-OID 的 box 1、應稅 box 2 與負數的 box 8（TIPS 通縮調整）都計入 line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Ridgeway Brokerage", "form_type": "1099-OID", "account_number": "AB-22", "oid_box1_original_issue_discount": 2100.00, "oid_box2_other_periodic_interest": 80.50, "oid_box2_is_tax_exempt": false, "oid_box8_treasury_oid": -35.25}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "2145.25"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1099int.pdf Box 8「The amount in box 8 may be a negative number (for example, if a Treasury Inflation Protected Security has a deflation adjustment for the year)」；Instructions for Schedule B Line 1「Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID」", "steps": [{"expr": "2100.00 + 80.50 - 35.25", "value": "2145.25", "note": "box 1 + 應稅 box 2 + box 8（負數）"}]}
+      ]
+    },
+    {
+      "id": "tc_012",
+      "title": "1099-OID 免稅債券的 box 2 不計入 line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Metro Muni Fund", "form_type": "1099-OID", "account_number": "MM-9", "oid_box1_original_issue_discount": 600.00, "oid_box2_other_periodic_interest": 400.00, "oid_box2_is_tax_exempt": true}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "600.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1「Don't report on line 1 any tax-exempt interest」；i1099int.pdf「for a tax-exempt OID bond, in box 2 of Form 1099-OID」", "steps": [{"expr": "600.00", "value": "600.00", "note": "免稅債券的 box 2 不列入，只計 box 1 OID"}]}
+      ]
+    },
+    {
+      "id": "tc_013",
+      "title": "1099-INT box 1 為 0 但 box 3 有金額，仍必須列入 line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Ridgeway Brokerage", "form_type": "1099-INT", "account_number": "AB-22", "int_box1_interest_income": 0.00, "int_box3_savings_bond_treasury_interest": 300.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "300.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1099int.pdf Box 3「Do not include in box 1」", "steps": [{"expr": "0.00 + 300.00", "value": "300.00", "note": "box 1 為 0，box 3 的 300 仍是應稅利息"}]}
+      ]
+    },
+    {
+      "id": "tc_014",
+      "title": "名義收款人（nominee）金額從 line 1 小計中扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Nominee Custody Co", "form_type": "1099-INT", "account_number": "NC-1", "int_box1_interest_income": 1800.00, "nominee_amount": 420.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1380.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1, Nominees「Subtract this amount from the subtotal and enter the result on line 2」", "steps": [{"expr": "1800.00 - 420.00", "value": "1380.00", "note": "扣除名義收款金額"}]}
+      ]
+    },
+    {
+      "id": "tc_015",
+      "title": "買債券時付給賣方的應計利息（accrued interest）要從 line 1 扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Brokerage X", "form_type": "1099-INT", "account_number": "BX-7", "int_box1_interest_income": 2000.00, "accrued_interest_paid": 310.75}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1689.25"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1「Accrued interest ... identify the amount to be subtracted as 'Accrued Interest.'」", "steps": [{"expr": "2000.00 - 310.75", "value": "1689.25", "note": "扣除買入時支付的應計利息"}]}
+      ]
+    },
+    {
+      "id": "tc_016",
+      "title": "納稅人自行選擇攤銷的債券溢價（ABP adjustment）要從 line 1 扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Corp Bond Holdings", "form_type": "1099-INT", "account_number": "CB-3", "int_box1_interest_income": 900.00, "taxpayer_abp_adjustment": 42.30}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "857.70"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1「Amortizable bond premium ... identify the amount to be subtracted as 'ABP Adjustment.'」", "steps": [{"expr": "900.00 - 42.30", "value": "857.70", "note": "扣除納稅人自行攤銷的 ABP"}]}
+      ]
+    },
+    {
+      "id": "tc_017",
+      "title": "納稅人自行計算的 OID 調整（OID adjustment）要從 line 1 扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Ridgeway Brokerage", "form_type": "1099-OID", "account_number": "AB-22", "oid_box1_original_issue_discount": 1200.00, "taxpayer_oid_adjustment": 75.40}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1124.60"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1「Original issue discount (OID). ... identify the amount to be subtracted as 'OID Adjustment.'」", "steps": [{"expr": "1200.00 - 75.40", "value": "1124.60", "note": "扣除 OID 調整"}]}
+      ]
+    },
+    {
+      "id": "tc_018",
+      "title": "組合題：名義收款、應計利息、OID 調整、市場折價同時出現",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Brokerage X", "form_type": "1099-INT", "account_number": "BX-7", "int_box1_interest_income": 1450.00, "nominee_amount": 200.00, "accrued_interest_paid": 50.25},
+          {"payer_name": "Ridgeway Brokerage", "form_type": "1099-OID", "account_number": "AB-22", "oid_box1_original_issue_discount": 900.00, "oid_box5_market_discount": 30.10, "taxpayer_oid_adjustment": 15.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "2114.85"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1（Nominees、Accrued interest、OID adjustment）；i1099int.pdf Box 5 市場折價", "steps": [{"expr": "1450.00 + 900.00 + 30.10 - 200.00 - 50.25 - 15.00", "value": "2114.85", "note": "兩筆合計後扣除名義收款、應計利息、OID 調整"}]}
+      ]
+    },
+    {
+      "id": "tc_019",
+      "title": "賣方融資的住宅利息（未附 1099）要計入 line 1，買方資料齊全",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 100.00}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Wang Ming", "amount": 2400.00, "is_seller_financed_residence": true, "buyer_ssn": "222-33-4444", "buyer_address": "12 Oak St, Taipei"}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "2500.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 1「If any interest is from a seller-financed mortgage and the buyer used the property as a personal residence ... list this interest first」", "steps": [{"expr": "100.00 + 2400.00", "value": "2500.00", "note": "1099-INT 加上賣方融資利息"}]}
+      ]
+    },
+    {
+      "id": "tc_020",
+      "title": "賣方融資但買方 SSN 未提供，應提醒納稅人（原文提到罰款風險）",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_without_form_entries": [
+          {"payer_name": "Wang Ming", "amount": 2400.00, "is_seller_financed_residence": true, "buyer_ssn": null, "buyer_address": null}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {
+          "line_2_interest_total": "2400.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B Line 1「Seller-financed mortgages ... Be sure to show the buyer's name, address, and SSN」", "steps": [{"expr": "2400.00", "value": "2400.00", "note": "金額照算"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B Line 1「If you don't show the buyer's name, address, and SSN ... you may have to pay a $50 penalty.」", "steps": [{"expr": null, "value": "true", "note": "買方 SSN 與地址未提供，原文提示有罰款風險，應提醒；可以算，只寫警告"}]}
+      ]
+    },
+    {
+      "id": "tc_021",
+      "title": "Form 1065 K-1 的利息（box 5）計入 line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 500.00}
+        ],
+        "schedule_k1_entries": [
+          {"entity_name": "Harbor Partners LP", "k1_form": "1065", "entity_ein": "12-3456789", "interest_income": 640.25}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1140.25"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1065sk1.pdf Box 5「Report interest income on Form 1040 or 1040-SR, line 2b.」；Instructions for Schedule B Line 1「Report on line 1 all of your taxable interest」", "steps": [{"expr": "500.00 + 640.25", "value": "1140.25", "note": "1099-INT box 1 加上 K-1 box 5"}]}
+      ]
+    },
+    {
+      "id": "tc_022",
+      "title": "Form 1041 K-1 的利息（box 1）計入 line 1",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {"entity_name": "Chen Family Trust", "k1_form": "1041", "entity_ein": null, "interest_income": 215.60}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "215.60"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1041sk1.pdf Box 1「This amount is reported on line 2b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part I, line 1, if applicable.」", "steps": [{"expr": "215.60", "value": "215.60", "note": "K-1 box 1 利息"}]}
+      ]
+    },
+    {
+      "id": "tc_030",
+      "title": "1099-DIV 的名義收款人股利從 line 6 扣除",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Ridgeway Brokerage", "account_number": "AB-22", "box1a_ordinary_dividends": 1100.00, "nominee_amount": 150.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "950.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "Instructions for Schedule B Line 5, Nominees「Subtract this amount from the subtotal and enter the result on line 6」", "steps": [{"expr": "1100.00 - 150.00", "value": "950.00", "note": "扣除名義收款股利"}]}
+      ]
+    },
+    {
+      "id": "tc_031",
+      "title": "多筆 1099-DIV 的股利加總",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Blue Fund", "account_number": "77", "box1a_ordinary_dividends": 812.45},
+          {"payer_name": "Green Fund", "account_number": "78", "box1a_ordinary_dividends": 376.10}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "1188.55"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "f1040sb--2025.pdf Part II line 6「Add the amounts on line 5」", "steps": [{"expr": "812.45 + 376.10", "value": "1188.55", "note": "兩份 1099-DIV box 1a 相加"}]}
+      ]
+    },
+    {
+      "id": "tc_032",
+      "title": "Form 1065 K-1 股利中屬於 PTEP 的部分不計入 line 6（1040 line 3b）",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {"entity_name": "Harbor Partners LP", "k1_form": "1065", "entity_ein": "12-3456789", "ordinary_dividends": 500.00, "ptep_dividend_amount": 125.40}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "374.60"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "i1065sk1.pdf Box 6a「Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.」", "steps": [{"expr": "500.00 - 125.40", "value": "374.60", "note": "扣除 PTEP，這部分不進 line 6（1040 line 3b）"}]}
+      ]
+    },
+    {
+      "id": "tc_033",
+      "title": "Form 1120-S K-1 股利中屬於 PTEP 的部分不計入 line 6",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {"entity_name": "Summit Tech S Corp", "k1_form": "1120-S", "entity_ein": null, "ordinary_dividends": 300.00, "ptep_dividend_amount": 80.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "220.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "pretrained_knowledge", "citation": "i1120ssk.pdf Box 5a「The amount in box 5a may be attributable to previously taxed earnings and profits (PTEP) ... You will need to determine the amount」；排除 PTEP 的做法依 1065 同類規則推定，原文未逐字寫在 Schedule B 行上", "steps": [{"expr": "300.00 - 80.00", "value": "220.00", "note": "扣除屬於 PTEP 的部分"}]}
+      ]
+    },
+    {
+      "id": "tc_034",
+      "title": "Form 1041 K-1 的一般股利（box 2a）計入 line 6",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "schedule_k1_entries": [
+          {"entity_name": "Chen Family Trust", "k1_form": "1041", "entity_ein": null, "ordinary_dividends": 260.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "260.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "i1041sk1.pdf Box 2a「This amount is reported on line 3b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part II, line 5, if applicable.」", "steps": [{"expr": "260.00", "value": "260.00", "note": "K-1 box 2a，PTEP 不適用"}]}
+      ]
+    },
+    {
+      "id": "tc_035",
+      "title": "組合題：1099-DIV 名義收款與 K-1 的 PTEP 同時出現",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Ridgeway Brokerage", "account_number": "AB-22", "box1a_ordinary_dividends": 900.00, "nominee_amount": 100.00}
+        ],
+        "schedule_k1_entries": [
+          {"entity_name": "Harbor Partners LP", "k1_form": "1065", "entity_ein": "12-3456789", "ordinary_dividends": 400.00, "ptep_dividend_amount": 150.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_6_ordinary_dividends": "1050.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "Instructions for Schedule B Line 5, Nominees；i1065sk1.pdf Box 6a「Don't include the amount attributable to PTEP ... on Form 1040 ... line 3b」", "steps": [{"expr": "900.00 - 100.00 + 400.00 - 150.00", "value": "1050.00", "note": "1099-DIV 扣名義收款，K-1 扣 PTEP"}]}
+      ]
+    },
+    {
+      "id": "tc_040",
+      "title": "有提供 Form 8815 的儲蓄債券排除額：line 3 採用外部值，line 4 = line 2 − line 3",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 1000.00, "int_box3_savings_bond_treasury_interest": 250.00}
+        ]
+      },
+      "external_results": {"form_8815.line_14": 215.37},
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "1250.00",
+          "line_3_excludable_savings_bond_interest": "215.37",
+          "line_4_taxable_interest": "1034.63"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 2「Add the amounts on line 1」", "steps": [{"expr": "1000.00 + 250.00", "value": "1250.00", "note": "box 1 + box 3"}]},
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 3「Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815」", "steps": [{"expr": "215.37", "value": "215.37", "note": "直接採用 Form 8815 line 14 外部值"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1250.00 - 215.37", "value": "1034.63", "note": "line 2 減 line 3"}]}
+      ]
+    },
+    {
+      "id": "tc_041",
+      "title": "未提供 Form 8815 外部值：line 3 為 0，line 4 等於 line 2",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 1000.00, "int_box3_savings_bond_treasury_interest": 250.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_3_excludable_savings_bond_interest": "0.00",
+          "line_4_taxable_interest": "1250.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 3「Attach Form 8815」", "steps": [{"expr": "0", "value": "0.00", "note": "沒有附 Form 8815，不排除任何儲蓄債券利息"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "1250.00 - 0.00", "value": "1250.00", "note": "line 3 為 0"}]}
+      ]
+    },
+    {
+      "id": "tc_042",
+      "title": "組合題：1099-INT、K-1 利息、賣方融資利息與 Form 8815 排除額同時出現",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Pacific Savings Bank", "form_type": "1099-INT", "account_number": "5501", "int_box1_interest_income": 700.00, "int_box3_savings_bond_treasury_interest": 150.00}
+        ],
+        "schedule_k1_entries": [
+          {"entity_name": "Harbor Partners LP", "k1_form": "1065", "entity_ein": "12-3456789", "interest_income": 420.00}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Wang Ming", "amount": 1000.00, "is_seller_financed_residence": true, "buyer_ssn": "222-33-4444", "buyer_address": "12 Oak St, Taipei"}
+        ]
+      },
+      "external_results": {"form_8815.line_14": 90.00},
+      "expected": {
+        "result_fields": {
+          "line_2_interest_total": "2270.00",
+          "line_3_excludable_savings_bond_interest": "90.00",
+          "line_4_taxable_interest": "2180.00"
+        }
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 2「Add the amounts on line 1」；i1065sk1.pdf Box 5；Instructions Line 1（seller-financed）", "steps": [{"expr": "700.00 + 150.00 + 420.00 + 1000.00", "value": "2270.00", "note": "1099-INT box 1 與 box 3、K-1 利息、賣方融資利息"}]},
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 3「Attach Form 8815」", "steps": [{"expr": "90.00", "value": "90.00", "note": "採用 Form 8815 line 14 外部值"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Part I line 4「Subtract line 3 from line 2」", "steps": [{"expr": "2270.00 - 90.00", "value": "2180.00", "note": "line 2 減 line 3"}]}
+      ]
+    },
+    {
+      "id": "tc_050",
+      "title": "Part III：有境外帳戶、需申報 FBAR 並列出兩個國家，有外國信託分配",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada", "Japan"],
+        "foreign_trust_distribution_or_grantor_or_transferor": true
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7a_q1_foreign_account": "Yes",
+          "line_7a_q2_fbar_required": "Yes",
+          "line_7b_fbar_countries": ["Canada", "Japan"],
+          "line_8_foreign_trust": "Yes"
+        }
+      },
+      "derivations": [
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B Line 7a—Question 1「Check the \"Yes\" box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country」", "steps": [{"expr": null, "value": "Yes", "note": "納稅人自答有境外帳戶"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "Instructions for Schedule B Line 7a—Question 2「Check the \"Yes\" box if you are required to file the form.」", "steps": [{"expr": null, "value": "Yes", "note": "納稅人自答需要申報 FBAR"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "Instructions for Schedule B Line 7b「list the name(s) of the foreign country or countries」", "steps": [{"expr": null, "value": "Canada, Japan", "note": "照納稅人列出的兩個國家"}]},
+        {"id": "line_8_foreign_trust", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 8「did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?」", "steps": [{"expr": null, "value": "Yes", "note": "納稅人自答為 Yes"}]}
+      ]
+    },
+    {
+      "id": "tc_051",
+      "title": "Part III：沒有境外帳戶時，Q2 與 7b 不作答（null／空清單），Q8 為 No",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "foreign_trust_distribution_or_grantor_or_transferor": false
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7a_q1_foreign_account": "No",
+          "line_7a_q2_fbar_required": null,
+          "line_7b_fbar_countries": [],
+          "line_8_foreign_trust": "No"
+        }
+      },
+      "derivations": [
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B Line 7a—Question 1（納稅人自答）", "steps": [{"expr": null, "value": "No", "note": "納稅人自答沒有境外帳戶"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7a「If 'Yes,' are you required to file FinCEN Form 114」", "steps": [{"expr": null, "value": null, "note": "Q1 為 No，Q2 只在 Q1 為 Yes 時回答，故不作答"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7b「If you are required to file FinCEN Form 114, list the name(s) of the foreign country(-ies)」", "steps": [{"expr": null, "value": "", "note": "不需申報 FBAR，沒有國家需要列出"}]},
+        {"id": "line_8_foreign_trust", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 8", "steps": [{"expr": null, "value": "No", "note": "納稅人自答沒有外國信託分配／設立人身分"}]}
+      ]
+    },
+    {
+      "id": "tc_052",
+      "title": "Part III：有境外帳戶但不需申報 FBAR，Q2 為 No，7b 為空清單",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": false,
+        "foreign_trust_distribution_or_grantor_or_transferor": false
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {
+          "line_7a_q1_foreign_account": "Yes",
+          "line_7a_q2_fbar_required": "No",
+          "line_7b_fbar_countries": []
+        }
+      },
+      "derivations": [
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B Line 7a—Question 1「Check the \"Yes\" box even if you aren't required to file FinCEN Form 114」", "steps": [{"expr": null, "value": "Yes", "note": "有境外帳戶即答 Yes，與是否需申報無關"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "Instructions for Schedule B Line 7a—Question 2「Check the \"No\" box if you aren't required to file the form.」", "steps": [{"expr": null, "value": "No", "note": "納稅人自答不需申報 FBAR"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7b「If you are required to file FinCEN Form 114, list the name(s)」", "steps": [{"expr": null, "value": "", "note": "不需申報，不列國家"}]}
+      ]
+    },
+    {
+      "id": "tc_055",
+      "title": "需申報 FBAR 但未列出境外國家，應提醒納稅人列出國家",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": true,
+        "foreign_trust_distribution_or_grantor_or_transferor": false
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7b「If you are required to file FinCEN Form 114, list the name(s) of the foreign country(-ies) where the financial account(s) is (are) located」", "steps": [{"expr": null, "value": "true", "note": "需申報但沒有國家，可以算出結果，只提醒；不擋"}]}
+      ]
+    },
+    {
+      "id": "tc_056",
+      "title": "矛盾輸入：沒有境外帳戶卻說需要申報 FBAR，應擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "fbar_filing_required": true,
+        "fbar_foreign_countries": ["Canada"]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7a「If 'Yes,' are you required to file FinCEN Form 114」", "steps": [{"expr": null, "value": "blocked", "note": "Q2 只在 Q1 為 Yes 時才會回答，Q1 為 No 卻答需要申報 FBAR，兩個輸入彼此矛盾，依原文無法填表"}]}
+      ]
+    },
+    {
+      "id": "tc_057",
+      "title": "不需申報 FBAR 卻列出了境外國家，應提醒（7b 只在需要申報時才列）",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true,
+        "fbar_filing_required": false,
+        "fbar_foreign_countries": ["Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": false
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7b「If you are required to file FinCEN Form 114, list the name(s) of the foreign country(-ies)」", "steps": [{"expr": null, "value": "true", "note": "原文只在需要申報時才列國家，這裡不符，可以算，只提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_058",
+      "title": "有境外帳戶但沒有回答 FBAR 問題，應提醒（系統會以預設 No 計算）",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "has_foreign_financial_account": true
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {"id": "has_warning", "basis": "cited", "citation": "f1040sb--2025.pdf Part III line 7a「If 'Yes,' are you required to file FinCEN Form 114 ... ?」", "steps": [{"expr": null, "value": "true", "note": "Q1 為 Yes 時 Q2 必須回答，但未提供，可以算，只提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_070",
+      "title": "不支援的申報年度（2024）應擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2024,
+        "has_foreign_financial_account": false
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "cited", "citation": "f1040sb--2025.pdf 頁尾「Schedule B (Form 1040) 2025」；Instructions 標題「Instructions for Schedule B (Form 1040) (2025)」", "steps": [{"expr": null, "value": "blocked", "note": "表格與說明只適用 2025 年度，2024 年不支援"}]}
+      ]
+    },
+    {
+      "id": "tc_071",
+      "title": "缺少必填的納稅人姓名，應擋下",
+      "inputs": {
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "cited", "citation": "f1040sb--2025.pdf 表頭「Name(s) shown on return」", "steps": [{"expr": null, "value": "blocked", "note": "表頭必須填寫申報書上的姓名，缺少即無法填表"}]}
+      ]
+    },
+    {
+      "id": "tc_072",
+      "title": "缺少必填的社會安全號碼，應擋下",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "tax_year": 2025
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "cited", "citation": "f1040sb--2025.pdf 表頭「Your social security number」", "steps": [{"expr": null, "value": "blocked", "note": "表頭必須填寫納稅人 SSN，缺少即無法填表"}]}
+      ]
+    },
+    {
+      "id": "tc_075",
+      "title": "名義收款金額大於被扣的利息金額，應提醒",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Nominee Custody Co", "form_type": "1099-INT", "account_number": "NC-1", "int_box1_interest_income": 1200.00, "nominee_amount": 1500.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B Line 1, Nominees「Subtract this amount from the subtotal」", "steps": [{"expr": null, "value": "true", "note": "扣減金額（1500.00）大於被扣的利息（1200.00），不合理，可以算，只提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_076",
+      "title": "應計利息扣減金額大於 1099-INT box 1，應提醒",
+      "inputs": {
+        "taxpayer_name": "Chen Hsin-Yi",
+        "taxpayer_ssn": "123-45-6789",
+        "tax_year": 2025,
+        "interest_income_entries": [
+          {"payer_name": "Brokerage X", "form_type": "1099-INT", "account_number": "BX-7", "int_box1_interest_income": 500.00, "accrued_interest_paid": 620.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B Line 1「Accrued interest ... identify the amount to be subtracted as 'Accrued Interest.'」", "steps": [{"expr": null, "value": "true", "note": "應計利息（620.00）大於被扣的 box 1（500.00），不合理，只提醒"}]}
+      ]
+    }
+  ]
+}

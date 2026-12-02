@@ -1,0 +1,1106 @@
+{
+  "schedule": "schedule_b",
+  "cases": [
+    {
+      "id": "tc_001",
+      "title": "單一 1099-INT 利息直接列入 Line 2，沒有股利時 Line 6 為 0",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1234.56}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "1234.56", "line_4_taxable_interest": "1234.56", "line_6_ordinary_dividends": "0.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'；Instructions Line 1: 'List each payer's name and the amount.'", "steps": [{"expr": "1234.56", "value": "1234.56", "note": "Bank A 1099-INT box 1，無扣減"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "1234.56 - 0.00", "value": "1234.56", "note": "未提供 Form 8815，排除額以 0 計"}]},
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "f1040sb--2025.pdf Line 6: 'Add the amounts on line 5.'", "steps": [{"expr": "0.00", "value": "0.00", "note": "沒有 1099-DIV 與 Schedule K-1 股利"}]}
+      ]
+    },
+    {
+      "id": "tc_002",
+      "title": "多個付款人利息加總，含小數金額",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank X", "form_type": "1099-INT", "account_number": "2001", "int_box1_interest_income": 812.37},
+          {"payer_name": "Bank Y", "form_type": "1099-INT", "account_number": "2002", "int_box1_interest_income": 1045.80}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "1858.17", "line_4_taxable_interest": "1858.17"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "812.37 + 1045.80", "value": "1858.17", "note": "兩個付款人的 box 1 相加"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "1858.17 - 0.00", "value": "1858.17", "note": "無 Form 8815 排除額"}]}
+      ]
+    },
+    {
+      "id": "tc_003",
+      "title": "門檻 $1,500 剛好低於：Line 4 為 1499.99（Part III 不需要，結果欄位只驗金額）",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00},
+          {"payer_name": "Bank B", "form_type": "1099-INT", "account_number": "1002", "int_box1_interest_income": 499.99}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "1499.99", "line_4_taxable_interest": "1499.99"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "1000.00 + 499.99", "value": "1499.99", "note": "兩個付款人相加，剛好低於 $1,500"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Note: 'If line 4 is over $1,500, you must complete Part III.'", "steps": [{"expr": "1499.99 - 0.00", "value": "1499.99", "note": "未超過 1,500，Part III 不因利息而必填"}]}
+      ]
+    },
+    {
+      "id": "tc_004",
+      "title": "門檻 $1,500 剛好等於：Line 4 為 1500.00（等於不算超過）",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00},
+          {"payer_name": "Bank B", "form_type": "1099-INT", "account_number": "1002", "int_box1_interest_income": 500.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "1500.00", "line_4_taxable_interest": "1500.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "1000.00 + 500.00", "value": "1500.00", "note": "剛好等於 $1,500"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Note: 'If line 4 is over $1,500, you must complete Part III.'", "steps": [{"expr": "1500.00 - 0.00", "value": "1500.00", "note": "等於門檻不是超過門檻"}]}
+      ]
+    },
+    {
+      "id": "tc_005",
+      "title": "門檻 $1,500 剛好高於：Line 4 為 1500.01（超過門檻）",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00},
+          {"payer_name": "Bank B", "form_type": "1099-INT", "account_number": "1002", "int_box1_interest_income": 500.01}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "1500.01", "line_4_taxable_interest": "1500.01"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "1000.00 + 500.01", "value": "1500.01", "note": "剛好高於 $1,500"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Note: 'If line 4 is over $1,500, you must complete Part III.'", "steps": [{"expr": "1500.01 - 0.00", "value": "1500.01", "note": "超過門檻，Part III 必填（結果欄位不含 Part III）"}]}
+      ]
+    },
+    {
+      "id": "tc_006",
+      "title": "賣方融資房貸利息：買方資料齊全，列為第一列並計入 Line 2（正常情況，無警告）",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 300.25}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Buyer Lee", "amount": 2400.00, "is_seller_financed_residence": true, "buyer_ssn": "987-65-4321", "buyer_address": "Taipei City, Xinyi Rd. Sec. 1"}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {"line_2_interest_total": "2700.25"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 1: 'If any interest is from a seller-financed mortgage and the buyer used the property as a personal residence... list this interest first.'", "steps": [{"expr": "2400.00 + 300.25", "value": "2700.25", "note": "賣方融資利息 + 1099-INT 利息"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1 Seller-financed mortgages: 'Be sure to show the buyer's name, address, and SSN.'", "steps": [{"expr": null, "value": "false", "note": "買方姓名、地址、SSN 都已列出，且其他利息來源已提供，不需提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_007",
+      "title": "賣方融資房貸利息：未列買方 SSN，應提醒（可能被罰 $50），利息仍計入",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 300.25}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Buyer Chen", "amount": 1800.00, "is_seller_financed_residence": true, "buyer_ssn": null, "buyer_address": "Taichung City"}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_2_interest_total": "2100.25"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 1 (seller-financed mortgage) 與 Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "1800.00 + 300.25", "value": "2100.25", "note": "賣方融資利息 + 1099-INT 利息"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1 Seller-financed mortgages: 'If you don't show the buyer's name, address, and SSN... you may have to pay a $50 penalty.'", "steps": [{"expr": null, "value": "true", "note": "買方 SSN 未列出，原文說可能被罰 $50，應提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_008",
+      "title": "非 1099 的私人借款利息（非賣方融資）列為付款人列，計入 Line 2（正常情況，無警告）",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Friend Wang", "amount": 450.75, "is_seller_financed_residence": false}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {"line_2_interest_total": "1450.75"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'Report on line 1 all of your taxable interest... List each payer's name and the amount.'", "steps": [{"expr": "1000.00 + 450.75", "value": "1450.75", "note": "1099 利息 + 私人借款利息"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'Report on line 1 all of your taxable interest.'", "steps": [{"expr": null, "value": "false", "note": "非 1099 利息已由納稅人列出，無需再提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_009",
+      "title": "沒有提供非 1099 利息（欄位省略）：金額照算，但應提醒納稅人確認",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_2_interest_total": "1000.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "1000.00", "value": "1000.00", "note": "只有 1099 利息"}]},
+        {"id": "has_warning", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "依 interface，interest_without_form_entries 省略時 confirm_when 為 always，應請納稅人確認是否還有 1099 以外利息"}]}
+      ]
+    },
+    {
+      "id": "tc_010",
+      "title": "名義收款（nominee）：利息中屬於他人的部分從 Line 1 小計扣除",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank N", "form_type": "1099-INT", "account_number": "3001", "int_box1_interest_income": 1000.00, "nominee_amount": 300.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "700.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Nominees: 'Below this subtotal, enter \"Nominee Distribution\" and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.'", "steps": [{"expr": "1000.00 - 300.00", "value": "700.00", "note": "扣除名義收款金額"}]}
+      ]
+    },
+    {
+      "id": "tc_011",
+      "title": "買債券時支付的應計利息（accrued interest）：從 Line 1 扣除",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bond Broker B", "form_type": "1099-INT", "account_number": "4001", "int_box1_interest_income": 650.00, "accrued_interest_paid": 85.40}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "564.60"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Accrued interest: 'identify the amount to be subtracted as \"Accrued Interest.\"'", "steps": [{"expr": "650.00 - 85.40", "value": "564.60", "note": "box 1 減去買入時支付的應計利息"}]}
+      ]
+    },
+    {
+      "id": "tc_012",
+      "title": "1099-INT box 10 市場折價（market discount）：計入 Line 1",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank M", "form_type": "1099-INT", "account_number": "5001", "int_box1_interest_income": 400.00, "int_box10_market_discount": 35.20}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "435.20"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'Also include any accrued market discount that is includible in income'", "steps": [{"expr": "400.00 + 35.20", "value": "435.20", "note": "box 1 加 box 10 市場折價"}]}
+      ]
+    },
+    {
+      "id": "tc_013",
+      "title": "1099-INT box 1 為 0、只有 box 3 美國儲蓄債券／國庫券利息：仍須列入 Line 1",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Treasury Bank", "form_type": "1099-INT", "account_number": "6001", "int_box1_interest_income": 0.00, "int_box3_savings_bond_treasury_interest": 210.50}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "210.50", "line_4_taxable_interest": "210.50"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1099int.pdf Box 1: 'This does not include interest shown in box 3.'；Instructions Line 1: 'Include interest from series EE, H, HH, and I U.S. savings bonds.'", "steps": [{"expr": "0.00 + 210.50", "value": "210.50", "note": "box 1 為 0，box 3 仍要列入 Line 1"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "210.50 - 0.00", "value": "210.50", "note": "未提供 Form 8815 排除額"}]}
+      ]
+    },
+    {
+      "id": "tc_014",
+      "title": "儲蓄債券利息加 Form 8815 外部排除額：Line 3 取外部值、Line 4 = Line 2 − Line 3",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Savings Bank S", "form_type": "1099-INT", "account_number": "7001", "int_box1_interest_income": 500.00, "int_box3_savings_bond_treasury_interest": 210.50}
+        ]
+      },
+      "external_results": {"form_8815.line_14": 150.0},
+      "expected": {
+        "result_fields": {"line_2_interest_total": "710.50", "line_3_excludable_savings_bond_interest": "150.00", "line_4_taxable_interest": "560.50"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "500.00 + 210.50", "value": "710.50", "note": "box 1 加 box 3"}]},
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 3: 'Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815'", "steps": [{"expr": "150.00", "value": "150.00", "note": "Form 8815 line 14 外部值"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "710.50 - 150.00", "value": "560.50", "note": "Line 2 減 Line 3"}]}
+      ]
+    },
+    {
+      "id": "tc_015",
+      "title": "未提供 Form 8815 外部值：Line 3 以 0 計，Line 4 等於 Line 2",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Savings Bank S", "form_type": "1099-INT", "account_number": "7001", "int_box1_interest_income": 500.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_3_excludable_savings_bond_interest": "0.00", "line_4_taxable_interest": "500.00"}
+      },
+      "derivations": [
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": "0.00", "value": "0.00", "note": "沒有 Form 8815 結果，系統以 0 計（interface 的 value_used_when_not_supplied）"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "500.00 - 0.00", "value": "500.00", "note": "Line 2 減 0"}]}
+      ]
+    },
+    {
+      "id": "tc_016",
+      "title": "Form 8815 排除額剛好等於 Line 2（邊界：等於可以，Line 4 為 0）",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Savings Bank S", "form_type": "1099-INT", "account_number": "7001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": {"form_8815.line_14": 1000.0},
+      "expected": {
+        "result_fields": {"line_3_excludable_savings_bond_interest": "1000.00", "line_4_taxable_interest": "0.00"}
+      },
+      "derivations": [
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 3: 'Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815'", "steps": [{"expr": "1000.00", "value": "1000.00", "note": "Form 8815 外部值，等於 Line 2"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "1000.00 - 1000.00", "value": "0.00", "note": "Line 2 減 Line 3"}]}
+      ]
+    },
+    {
+      "id": "tc_017",
+      "title": "Form 8815 排除額大於 Line 2 利息：依原文無法填表，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Savings Bank S", "form_type": "1099-INT", "account_number": "7001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": {"form_8815.line_14": 1200.0},
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "排除額 1200.00 大於已列入 Line 2 的利息 1000.00，Line 4 會成負數，無法填表"}]}
+      ]
+    },
+    {
+      "id": "tc_018",
+      "title": "Form 8815 外部排除額為負數：應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Savings Bank S", "form_type": "1099-INT", "account_number": "7001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": {"form_8815.line_14": -50.0},
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "儲蓄債券利息排除額不可能為負數，輸入無效"}]}
+      ]
+    },
+    {
+      "id": "tc_019",
+      "title": "1099-OID acquisition premium：OID 扣減列 OID Adjustment，從 Line 1 扣除",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Broker O", "form_type": "1099-OID", "account_number": "O-1", "oid_box1_original_issue_discount": 240.00, "oid_box6_acquisition_premium": 40.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "200.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Original issue discount (OID): 'identify the amount to be subtracted as \"OID Adjustment.\"'", "steps": [{"expr": "240.00 - 40.00", "value": "200.00", "note": "OID box 1 減 box 6 acquisition premium"}]}
+      ]
+    },
+    {
+      "id": "tc_020",
+      "title": "OID 扣減（acquisition premium）大於 OID：依原文無法填表，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Broker O", "form_type": "1099-OID", "account_number": "O-1", "oid_box1_original_issue_discount": 240.00, "oid_box6_acquisition_premium": 300.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "原文說 OID 是「減少為更低金額」，扣減不可超過 OID 本身；300.00 大於 240.00，矛盾"}]}
+      ]
+    },
+    {
+      "id": "tc_021",
+      "title": "1099-OID box 8 通縮（TIPS 負數）未超過同筆利息：照常抵減，結果為 74.40",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Treasury Fund", "form_type": "1099-OID", "account_number": "T-1", "oid_box1_original_issue_discount": 120.00, "oid_box8_treasury_oid": -45.60}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "74.40"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1099int.pdf Box 8: 'The amount in box 8 may be a negative number (for example, if a Treasury Inflation Protected Security has a deflation adjustment for the year).'", "steps": [{"expr": "120.00 - 45.60", "value": "74.40", "note": "box 1 加 box 8 負數"}]}
+      ]
+    },
+    {
+      "id": "tc_022",
+      "title": "1099-OID box 8 通縮超過同筆利息與 OID：Line 1 該列為 0 不為負，超過部分提醒",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Treasury Fund", "form_type": "1099-OID", "account_number": "T-2", "oid_box1_original_issue_discount": 100.00, "oid_box8_treasury_oid": -250.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_2_interest_total": "0.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": "max(0, 100.00 - 250.00)", "value": "0.00", "note": "該列不得為負，取 0；超過的 150.00 不在本表處理"}]},
+        {"id": "has_warning", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "通縮調整超過同一債券當年利息與 OID 的部分，未在本表扣減，應提醒納稅人"}]}
+      ]
+    },
+    {
+      "id": "tc_023",
+      "title": "免稅 OID 債券：box 2 免稅利息不列入 Line 1，但 box 5 市場折價仍是應稅利息",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Muni Broker", "form_type": "1099-OID", "account_number": "M-1", "oid_box1_original_issue_discount": 0.00, "oid_box2_other_periodic_interest": 310.00, "oid_box2_is_tax_exempt": true, "oid_box5_market_discount": 20.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "20.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'Don't report on line 1 any tax-exempt interest.' 與 'The market discount on a tax-exempt bond is taxable interest income and not tax-exempt interest.'", "steps": [{"expr": "0.00 + 20.00", "value": "20.00", "note": "box 1 為 0；免稅 box 2 的 310.00 不列入；box 5 市場折價 20.00 列入"}]}
+      ]
+    },
+    {
+      "id": "tc_024",
+      "title": "應稅 1099-OID：box 2 其他定期利息與 box 5 市場折價都計入 Line 1",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Corp Bond Broker", "form_type": "1099-OID", "account_number": "C-1", "oid_box1_original_issue_discount": 0.00, "oid_box2_other_periodic_interest": 80.00, "oid_box2_is_tax_exempt": false, "oid_box5_market_discount": 15.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "95.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID...'", "steps": [{"expr": "0.00 + 80.00 + 15.00", "value": "95.00", "note": "應稅 OID 的 box 2 與 box 5 都列入"}]}
+      ]
+    },
+    {
+      "id": "tc_025",
+      "title": "1099-INT box 11 應稅債券溢價（ABP）：從利息扣除，結果 679.65",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bond Co", "form_type": "1099-INT", "account_number": "B-1", "int_box1_interest_income": 800.00, "int_box11_bond_premium": 120.35}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "679.65"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": "800.00 - min(120.35, 800.00)", "value": "679.65", "note": "box 11 應稅債券溢價攤銷，以 box 1 為上限，從利息扣除（ABP Adjustment）"}]}
+      ]
+    },
+    {
+      "id": "tc_026",
+      "title": "1099-INT box 11 溢價大於利息：利息列為 0，超過部分提醒另行處理",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bond Co", "form_type": "1099-INT", "account_number": "B-2", "int_box1_interest_income": 90.00, "int_box11_bond_premium": 120.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_2_interest_total": "0.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": "90.00 - min(120.00, 90.00)", "value": "0.00", "note": "溢價攤銷最多只能抵到利息為 0，超過的 30.00 不在本表扣減"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "f1099int.pdf Box 11: 'If the amount in box 11 is greater than the amount of interest paid on the covered security, see Regulations section 1.171-2(a)(4).'", "steps": [{"expr": null, "value": "true", "note": "溢價大於利息，原文要求另依規定處理，應提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_027",
+      "title": "納稅人自行計算的債券溢價攤銷（付款人未列 box 11）：照扣但應提醒確認",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bond Co", "form_type": "1099-INT", "account_number": "B-3", "int_box1_interest_income": 1000.00, "taxpayer_abp_adjustment": 25.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_2_interest_total": "975.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": "1000.00 - 25.00", "value": "975.00", "note": "納稅人自算的 ABP 攤銷，從 box 1 扣除"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Amortizable bond premium: 'if the payer reported to you a net amount of interest income on the bond... no reduction... is permitted on Schedule B for the bond.'", "steps": [{"expr": null, "value": "true", "note": "只有付款人申報總額時才可在本表減少，應提醒納稅人確認"}]}
+      ]
+    },
+    {
+      "id": "tc_028",
+      "title": "組合：名義收款、應計利息、OID 扣減、ABP 同時發生，Line 2 扣減四項",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank Z", "form_type": "1099-INT", "account_number": "Z-1", "int_box1_interest_income": 1000.00, "nominee_amount": 100.00, "accrued_interest_paid": 50.00, "int_box11_bond_premium": 20.00},
+          {"payer_name": "Broker O", "form_type": "1099-OID", "account_number": "O-2", "oid_box1_original_issue_discount": 240.00, "oid_box6_acquisition_premium": 40.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "1030.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": "1000.00 + 240.00", "value": "1240.00", "note": "兩筆列入金額合計"}, {"expr": "1240.00 - 100.00 - 50.00 - 40.00 - min(20.00, 1000.00)", "value": "1030.00", "note": "減名義收款 100、應計利息 50、OID 40、ABP 20"}]}
+      ]
+    },
+    {
+      "id": "tc_029",
+      "title": "1099-DIV 名義收款：Line 5 小計扣除名義收款金額，Line 6 為 600.00",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Broker D", "account_number": "D-77", "box1a_ordinary_dividends": 800.00, "nominee_amount": 200.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_6_ordinary_dividends": "600.00"}
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "Instructions for Schedule B (2025) Part II Nominees: 'Below this subtotal, enter \"Nominee Distribution\" and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.'", "steps": [{"expr": "800.00 - 200.00", "value": "600.00", "note": "box 1a 減名義收款股利"}]}
+      ]
+    },
+    {
+      "id": "tc_030",
+      "title": "多個付款人一般股利加總，含小數金額",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Fund A", "account_number": "5001", "box1a_ordinary_dividends": 1234.50},
+          {"payer_name": "Fund B", "account_number": "5002", "box1a_ordinary_dividends": 99.99}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_6_ordinary_dividends": "1334.49"}
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "f1040sb--2025.pdf Line 6: 'Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b.'", "steps": [{"expr": "1234.50 + 99.99", "value": "1334.49", "note": "兩個付款人 box 1a 相加"}]}
+      ]
+    },
+    {
+      "id": "tc_031",
+      "title": "名義收款股利大於 1099-DIV box 1a：依原文無法填表，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "ordinary_dividend_entries": [
+          {"payer_name": "Broker D", "account_number": "D-78", "box1a_ordinary_dividends": 500.00, "nominee_amount": 600.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "名義收款股利是 box 1a 中屬於他人的部分，不可能超過 box 1a 的 500.00"}]}
+      ]
+    },
+    {
+      "id": "tc_032",
+      "title": "Schedule K-1 (1065) 合夥人利息與一般股利：分別列入 Line 2 與 Line 6",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "schedule_k1_entries": [
+          {"entity_name": "Alpha LP", "k1_form": "1065", "entity_ein": "12-3456789", "interest_income": 500.00, "ordinary_dividends": 300.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "500.00", "line_6_ordinary_dividends": "300.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1065sk1.pdf Box 5: 'Report interest income on Form 1040 or 1040-SR, line 2b.'", "steps": [{"expr": "500.00", "value": "500.00", "note": "K-1 box 5 利息"}]},
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "i1065sk1.pdf Box 6a: 'Report ordinary dividends on Form 1040 or 1040-SR, line 3b.'", "steps": [{"expr": "300.00 - 0.00", "value": "300.00", "note": "K-1 box 6a，無 PTEP 排除"}]}
+      ]
+    },
+    {
+      "id": "tc_033",
+      "title": "Schedule K-1 (1120-S) 一般股利扣除 PTEP 後才列入 Line 6：900.00 − 225.50 = 674.50",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "schedule_k1_entries": [
+          {"entity_name": "Beta S Corp", "k1_form": "1120-S", "entity_ein": "98-7654321", "interest_income": null, "ordinary_dividends": 900.00, "ptep_dividend_amount": 225.50}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_6_ordinary_dividends": "674.50"}
+      },
+      "derivations": [
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "i1120ssk.pdf Box 5a: 'Report ordinary dividends on Form 1040 or 1040-SR, line 3b.'（股東需自行判定 PTEP 部分）", "steps": [{"expr": "900.00 - 225.50", "value": "674.50", "note": "一般股利扣除以前年度已課稅盈餘（PTEP）金額"}]}
+      ]
+    },
+    {
+      "id": "tc_034",
+      "title": "K-1 的 PTEP 金額大於該 K-1 一般股利：依原文矛盾，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "schedule_k1_entries": [
+          {"entity_name": "Beta S Corp", "k1_form": "1120-S", "entity_ein": "98-7654321", "ordinary_dividends": 200.00, "ptep_dividend_amount": 250.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "PTEP 是一般股利的一部分，250.00 大於一般股利 200.00，矛盾"}]}
+      ]
+    },
+    {
+      "id": "tc_035",
+      "title": "Schedule K-1 (1041) 遺產或信託填了 PTEP 排除：1041 說明沒有此規定，應提醒",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "schedule_k1_entries": [
+          {"entity_name": "Gamma Trust", "k1_form": "1041", "entity_ein": "55-5555555", "interest_income": 60.00, "ordinary_dividends": 40.00, "ptep_dividend_amount": 10.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_2_interest_total": "60.00", "line_6_ordinary_dividends": "30.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1041sk1.pdf Box 1: '...Schedule B (Form 1040), Part I, line 1, if applicable.'", "steps": [{"expr": "60.00", "value": "60.00", "note": "K-1 box 1 利息"}]},
+        {"id": "line_6_ordinary_dividends", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": "40.00 - 10.00", "value": "30.00", "note": "依輸入扣除 PTEP，但 1041 的說明沒有 PTEP 排除"}]},
+        {"id": "has_warning", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "i1041sk1.pdf 沒有 PTEP 排除規定，請納稅人確認這筆 10.00 是否應排除"}]}
+      ]
+    },
+    {
+      "id": "tc_036",
+      "title": "Schedule K-1 (1041) 正常填寫，外加私人利息：無警告",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "schedule_k1_entries": [
+          {"entity_name": "Delta Estate", "k1_form": "1041", "entity_ein": "44-4444444", "interest_income": 60.00, "ordinary_dividends": 40.00}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Friend Lee", "amount": 100.00, "is_seller_financed_residence": false}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {"line_2_interest_total": "160.00", "line_6_ordinary_dividends": "40.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "i1041sk1.pdf Box 1: '...Schedule B (Form 1040), Part I, line 1, if applicable.'", "steps": [{"expr": "60.00 + 100.00", "value": "160.00", "note": "K-1 利息 + 私人借款利息"}]},
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "i1041sk1.pdf Box 2a: '...Schedule B (Form 1040), Part II, line 5, if applicable.'", "steps": [{"expr": "40.00 - 0.00", "value": "40.00", "note": "K-1 box 2a，未提供 PTEP"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'List each payer's name and the amount.'", "steps": [{"expr": null, "value": "false", "note": "各欄位都已提供，沒有需要提醒的事項"}]}
+      ]
+    },
+    {
+      "id": "tc_037",
+      "title": "Schedule K-1 表格母表寫成 \"1120S\"（不合規格）：應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "schedule_k1_entries": [
+          {"entity_name": "Eta LLC", "k1_form": "1120S", "entity_ein": null, "interest_income": 10.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "K-1 母表只能是 1065、1120-S、1041 三種，\"1120S\" 無法判斷適用哪份說明"}]}
+      ]
+    },
+    {
+      "id": "tc_038",
+      "title": "境外帳戶：有、且需申報 FBAR，列出國家，Line 7a 兩題都答 Yes",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": true, "fbar_filing_required": true, "fbar_foreign_countries": ["Japan", "Canada"],
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_7a_q1_foreign_account": "Yes", "line_7a_q2_fbar_required": "Yes", "line_7b_fbar_countries": ["Japan", "Canada"], "line_8_foreign_trust": "No"}
+      },
+      "derivations": [
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7a—Question 1: 'Check the \"Yes\" box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country.'", "steps": [{"expr": null, "value": "Yes", "note": "納稅人有境外帳戶"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7a—Question 2: 'Check the \"Yes\" box if you are required to file the form.'", "steps": [{"expr": null, "value": "Yes", "note": "納稅人答需申報 FBAR"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7b: 'If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries...'", "steps": [{"expr": null, "value": "Japan, Canada", "note": "依輸入順序列出國家"}]},
+        {"id": "line_8_foreign_trust", "basis": "cited", "citation": "f1040sb--2025.pdf Line 8: 'During 2025, did you receive a distribution from... a foreign trust?'", "steps": [{"expr": null, "value": "No", "note": "沒有外國信託往來"}]}
+      ]
+    },
+    {
+      "id": "tc_039",
+      "title": "境外帳戶有，但不需申報 FBAR：Line 7a 第 2 題為 No，Line 7b 不列國家",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": true, "fbar_filing_required": false, "fbar_foreign_countries": [],
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_7a_q1_foreign_account": "Yes", "line_7a_q2_fbar_required": "No", "line_7b_fbar_countries": []}
+      },
+      "derivations": [
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7a—Question 1: 'Check the \"Yes\" box even if you aren't required to file FinCEN Form 114.'", "steps": [{"expr": null, "value": "Yes", "note": "有境外帳戶"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7a—Question 2: 'Check the \"No\" box if you aren't required to file the form.'", "steps": [{"expr": null, "value": "No", "note": "納稅人答不需申報 FBAR"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7b: 'If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries...'", "steps": [{"expr": null, "value": "[]", "note": "不需申報，7b 不填"}]}
+      ]
+    },
+    {
+      "id": "tc_040",
+      "title": "沒有境外帳戶：Line 7a 第 1 題 No，第 2 題不作答（null），Line 7b 為空",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_7a_q1_foreign_account": "No", "line_7a_q2_fbar_required": null, "line_7b_fbar_countries": []}
+      },
+      "derivations": [
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7a—Question 1: 'Check the \"Yes\" box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country.'", "steps": [{"expr": null, "value": "No", "note": "沒有境外帳戶"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "f1040sb--2025.pdf Line 7a: 'If \"Yes,\" are you required to file FinCEN Form 114...'", "steps": [{"expr": null, "value": "null", "note": "第 1 題答 No，第 2 題不作答"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7b: 'If you are required to file FinCEN Form 114, list the name(s)...'", "steps": [{"expr": null, "value": "[]", "note": "沒有需要列出的國家"}]}
+      ]
+    },
+    {
+      "id": "tc_041",
+      "title": "需申報 FBAR 但沒有列出境外帳戶國家：應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": true, "fbar_filing_required": true,
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7b: 'If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b.'", "steps": [{"expr": null, "value": "true", "note": "原文要求需申報時列出國家，缺少必填答案，無法填表"}]}
+      ]
+    },
+    {
+      "id": "tc_042",
+      "title": "答需申報 FBAR，但第 1 題答沒有境外帳戶：兩題矛盾，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "fbar_filing_required": true, "fbar_foreign_countries": ["Japan"],
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "cited", "citation": "f1040sb--2025.pdf Line 7a: 'If \"Yes,\" are you required to file FinCEN Form 114...'", "steps": [{"expr": null, "value": "true", "note": "第 2 題只在第 1 題答 Yes 時才回答，兩題矛盾"}]}
+      ]
+    },
+    {
+      "id": "tc_043",
+      "title": "不需申報 FBAR 卻列出國家：國家不會填入表上，應提醒",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": true, "fbar_filing_required": false, "fbar_foreign_countries": ["Japan"],
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7b: 'If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries...'", "steps": [{"expr": null, "value": "true", "note": "只有需要申報時才列國家，此處列了國家卻答不需申報，應提醒"}]}
+      ]
+    },
+    {
+      "id": "tc_044",
+      "title": "有外國信託分配或設立人身分：Line 8 為 Yes",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": true,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_8_foreign_trust": "Yes"}
+      },
+      "derivations": [
+        {"id": "line_8_foreign_trust", "basis": "cited", "citation": "f1040sb--2025.pdf Line 8: 'During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust? If \"Yes,\" you may have to file Form 3520.'", "steps": [{"expr": null, "value": "Yes", "note": "納稅人答有外國信託分配或身分"}]}
+      ]
+    },
+    {
+      "id": "tc_045",
+      "title": "沒有提供境外帳戶問題（欄位省略）：照算為 No，但應提醒納稅人確認",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_7a_q1_foreign_account": "No"}
+      },
+      "derivations": [
+        {"id": "line_7a_q1_foreign_account", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "No", "note": "欄位省略時依 interface 以 false 計算"}]},
+        {"id": "has_warning", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "interface 規定 has_foreign_financial_account 省略時 confirm_when 為 always，需請納稅人確認"}]}
+      ]
+    },
+    {
+      "id": "tc_046",
+      "title": "沒有提供外國信託問題（欄位省略）：照算為 No，但應提醒納稅人確認",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_8_foreign_trust": "No"}
+      },
+      "derivations": [
+        {"id": "line_8_foreign_trust", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "No", "note": "欄位省略時依 interface 以 false 計算"}]},
+        {"id": "has_warning", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "interface 規定 foreign_trust 省略時 confirm_when 為 always，需請納稅人確認"}]}
+      ]
+    },
+    {
+      "id": "tc_047",
+      "title": "同一帳號、同一金額的利息列了兩次：金額照算，但應提醒可能重複",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00},
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true,
+        "result_fields": {"line_2_interest_total": "2000.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'List each payer's name and the amount.'", "steps": [{"expr": "1000.00 + 1000.00", "value": "2000.00", "note": "照輸入加總兩筆"}]},
+        {"id": "has_warning", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "同一帳號同一金額出現兩次，應只列一次，提醒可能重複"}]}
+      ]
+    },
+    {
+      "id": "tc_048",
+      "title": "同一付款人、不同帳號、金額相同：不是重複，不提醒",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00},
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1002", "int_box1_interest_income": 1000.00}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Friend Wang", "amount": 100.00, "is_seller_financed_residence": false}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": false,
+        "result_fields": {"line_2_interest_total": "2100.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'List each payer's name and the amount.'", "steps": [{"expr": "1000.00 + 1000.00 + 100.00", "value": "2100.00", "note": "不同帳號分別列出，加上私人利息"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'List each payer's name and the amount.'", "steps": [{"expr": null, "value": "false", "note": "不同帳號不是重複，所有必要欄位都已提供"}]}
+      ]
+    },
+    {
+      "id": "tc_049",
+      "title": "1099-INT box 1 為負數：不符 1099 金額為非負的規定，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": -50.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "1099 金額欄只有 1099-OID box 8 可為負數，box 1 為 -50.00 是輸入錯誤"}]}
+      ]
+    },
+    {
+      "id": "tc_050",
+      "title": "利息清單中的 form_type 為 1099-DIV：不是利息表單，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Fund X", "form_type": "1099-DIV", "account_number": "X-1", "int_box1_interest_income": 100.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "利息清單只接受 1099-INT 或 1099-OID，1099-DIV 無法依此計算"}]}
+      ]
+    },
+    {
+      "id": "tc_051",
+      "title": "1099-INT 卻填了 1099-OID 的 box 5 市場折價：box 號對應不同，應提醒",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 500.00, "oid_box5_market_discount": 20.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "has_warning": true
+      },
+      "derivations": [
+        {"id": "has_warning", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "1099-INT 與 1099-OID 的 box 號意義不同，1099-INT 不應帶 OID 欄位的金額"}]}
+      ]
+    },
+    {
+      "id": "tc_052",
+      "title": "名義收款加應計利息超過該筆利息：扣減超過列入金額，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank N", "form_type": "1099-INT", "account_number": "3001", "int_box1_interest_income": 1000.00, "nominee_amount": 900.00, "accrued_interest_paid": 200.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "900.00 + 200.00 大於該筆列入的 1000.00，扣減超過被扣金額，矛盾"}]}
+      ]
+    },
+    {
+      "id": "tc_053",
+      "title": "完全沒有利息與股利：Line 2、4、6 都為 0.00",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false
+      },
+      "external_results": null,
+      "expected": {
+        "result_fields": {"line_2_interest_total": "0.00", "line_4_taxable_interest": "0.00", "line_6_ordinary_dividends": "0.00"}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'", "steps": [{"expr": "0.00", "value": "0.00", "note": "沒有任何利息列入 Line 1"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "0.00 - 0.00", "value": "0.00", "note": "無 Form 8815 排除額"}]},
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "f1040sb--2025.pdf Line 6: 'Add the amounts on line 5.'", "steps": [{"expr": "0.00", "value": "0.00", "note": "沒有股利"}]}
+      ]
+    },
+    {
+      "id": "tc_054",
+      "title": "不支援的申報年度（2024）：Schedule B 只有 2025 年度規則，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2024,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "pretrained_knowledge", "citation": null, "steps": [{"expr": null, "value": "true", "note": "本規格只涵蓋 2025 年度（supported_tax_years 為 2025），2024 年無法依此計算"}]}
+      ]
+    },
+    {
+      "id": "tc_055",
+      "title": "缺少必填的納稅人社會安全號碼：表頭必填，應擋下",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "tax_year": 2025,
+        "has_foreign_financial_account": false, "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "1001", "int_box1_interest_income": 1000.00}
+        ]
+      },
+      "external_results": null,
+      "expected": {
+        "is_blocked": true
+      },
+      "derivations": [
+        {"id": "is_blocked", "basis": "cited", "citation": "f1040sb--2025.pdf 表頭：'Name(s) shown on return' / 'Your social security number'", "steps": [{"expr": null, "value": "true", "note": "表頭要求填寫納稅人 SSN，缺少必填資料無法填表"}]}
+      ]
+    },
+    {
+      "id": "tc_056",
+      "title": "綜合題：1099-INT、1099-OID（通縮負數）、賣方融資、1099-DIV、K-1 (1065)、Form 8815、境外帳戶需申報 FBAR，全部正常",
+      "inputs": {
+        "taxpayer_name": "TEST TAXPAYER", "taxpayer_ssn": "123-45-6789", "tax_year": 2025,
+        "has_foreign_financial_account": true, "fbar_filing_required": true, "fbar_foreign_countries": ["Japan"],
+        "foreign_trust_distribution_or_grantor_or_transferor": false,
+        "interest_income_entries": [
+          {"payer_name": "Bank A", "form_type": "1099-INT", "account_number": "2001", "int_box1_interest_income": 1500.25, "int_box3_savings_bond_treasury_interest": 200.00},
+          {"payer_name": "Broker O", "form_type": "1099-OID", "account_number": "O-9", "oid_box1_original_issue_discount": 100.00, "oid_box8_treasury_oid": -20.00}
+        ],
+        "interest_without_form_entries": [
+          {"payer_name": "Buyer Lee", "amount": 2400.00, "is_seller_financed_residence": true, "buyer_ssn": "987-65-4321", "buyer_address": "Taipei City, Xinyi Rd. Sec. 1"}
+        ],
+        "ordinary_dividend_entries": [
+          {"payer_name": "Broker D", "account_number": "D-5", "box1a_ordinary_dividends": 600.00}
+        ],
+        "schedule_k1_entries": [
+          {"entity_name": "Alpha LP", "k1_form": "1065", "entity_ein": "12-3456789", "interest_income": 90.00, "ordinary_dividends": 120.00}
+        ]
+      },
+      "external_results": {"form_8815.line_14": 100.0},
+      "expected": {
+        "has_warning": false,
+        "result_fields": {"line_2_interest_total": "4270.25", "line_3_excludable_savings_bond_interest": "100.00", "line_4_taxable_interest": "4170.25", "line_6_ordinary_dividends": "720.00", "line_7a_q1_foreign_account": "Yes", "line_7a_q2_fbar_required": "Yes", "line_7b_fbar_countries": ["Japan"]}
+      },
+      "derivations": [
+        {"id": "line_2_interest_total", "basis": "cited", "citation": "f1040sb--2025.pdf Line 2: 'Add the amounts on line 1'；i1065sk1.pdf Box 5", "steps": [{"expr": "100.00 - 20.00", "value": "80.00", "note": "1099-OID 列入金額 = box 1 + box 8（負數）"}, {"expr": "1500.25 + 200.00 + 80.00 + 90.00 + 2400.00", "value": "4270.25", "note": "1099-INT（含 box 3）、OID、K-1 利息、賣方融資利息相加"}]},
+        {"id": "line_3_excludable_savings_bond_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 3: 'Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815'", "steps": [{"expr": "100.00", "value": "100.00", "note": "Form 8815 外部值"}]},
+        {"id": "line_4_taxable_interest", "basis": "cited", "citation": "f1040sb--2025.pdf Line 4: 'Subtract line 3 from line 2.'", "steps": [{"expr": "4270.25 - 100.00", "value": "4170.25", "note": "Line 2 減 Line 3"}]},
+        {"id": "line_6_ordinary_dividends", "basis": "cited", "citation": "f1040sb--2025.pdf Line 6: 'Add the amounts on line 5.'；i1065sk1.pdf Box 6a", "steps": [{"expr": "600.00 + 120.00", "value": "720.00", "note": "1099-DIV box 1a 加 K-1 box 6a（無 PTEP）"}]},
+        {"id": "line_7a_q1_foreign_account", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7a—Question 1: 'Check the \"Yes\" box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country.'", "steps": [{"expr": null, "value": "Yes", "note": "有境外帳戶"}]},
+        {"id": "line_7a_q2_fbar_required", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7a—Question 2: 'Check the \"Yes\" box if you are required to file the form.'", "steps": [{"expr": null, "value": "Yes", "note": "需申報 FBAR"}]},
+        {"id": "line_7b_fbar_countries", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 7b: 'If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries...'", "steps": [{"expr": null, "value": "Japan", "note": "列出境外帳戶所在國家"}]},
+        {"id": "has_warning", "basis": "cited", "citation": "Instructions for Schedule B (2025) Line 1: 'List each payer's name and the amount.'；Seller-financed mortgages: 'Be sure to show the buyer's name, address, and SSN.'", "steps": [{"expr": null, "value": "false", "note": "買方資料齊全，各必要欄位都已提供，無需提醒"}]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+ "row": {
+  "label": "noniso2_H1_taxexempt_market_discount_haiku_r9",
+  "api_calls": 16,
+  "models": {
+   "claude-haiku-5-5": 16
+  },
+  "tool_calls": 19,
+  "input_tokens": 32,
+  "output_tokens": 135,
+  "cache_creation_input_tokens": 195600,
+  "cache_read_input_tokens": 1649822,
+  "total_tokens": 1845589,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && ls pipeline_automation_test/ pipeline_automation_test/test_cases/schedule_b/ 2>&1; ls pipeline_automation_test/sources/schedule_b/ 2>&1; cat pipeline_automation_test/test_cases/schedule_b/interface.json 2>&1; ls pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/ 2>&1; ls pipeline_automation_test/verify_reports/schedule_b/handoff_test_agent.json 2>&1 "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/test_cases/schedule_b/interface.json    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && ls pipeline_automation_test/sources/schedule_b/text/ && cat pipeline_automation_test/sources/schedule_b/text/INDEX.txt | head -80 && wc -c pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/* "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/sources/schedule_b/text/INDEX.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/constants_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   D=/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/sources/schedule_b/text; grep -n -i -E \"box (1|3|8|10|11|12)[\\. :]|not included in box 1|negative|market discount|acquisition premium|bond premium|tax-exempt\" \"$D/f1099int.pdf.txt\" | cut -c1-400 | head -80 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E \"box (1|3|8|10|11|12)[. :]|not included in box 1|negative|market discount|acquisition premium|bond premium\" /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/sources/schedule_b/text/f1099int.pdf.txt | cut -c1-300 | head -60 "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/sources/schedule_b/text/f1099int.pdf.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   mkdir -p ./_scratch && ls -la ./_scratch && ls pipeline_automation_test/tools/ && sed -n '1,60p' pipeline_automation_test/tools/check.py "
+  },
+  {
+   "tool": "Write",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r9/_scratch/gen_schedule_b_cases.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 ./_scratch/gen_schedule_b_cases.py && python3 pipeline_automation_test/tools/check.py schedule_b --stage tests; echo EXIT=$? "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 ./_scratch/gen_schedule_b_cases.py "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 pipeline_automation_test/tools/check.py schedule_b --stage tests "
+  }
+ ]
+}

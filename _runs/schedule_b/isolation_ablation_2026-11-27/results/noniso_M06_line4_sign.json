@@ -1,0 +1,17 @@
+{
+  "label": "noniso_M06_line4_sign",
+  "cases_file": "gen/noniso_M06_line4_sign/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 53,
+  "invalid_cases": 0,
+  "base_passed": 53,
+  "mutants": {
+    "M06_line4_sign": {
+      "detected": true,
+      "killers": [
+        "tc_017",
+        "tc_052"
+      ],
+      "copied": []
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "label": "noniso_M03_no_accrued",
+  "cases_file": "gen/noniso_M03_no_accrued/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 57,
+  "invalid_cases": 0,
+  "base_passed": 57,
+  "mutants": {
+    "M03_no_accrued": {
+      "detected": true,
+      "killers": [
+        "tc_016",
+        "tc_017",
+        "tc_055",
+        "tc_056"
+      ],
+      "copied": []
+    }
+  }
+}

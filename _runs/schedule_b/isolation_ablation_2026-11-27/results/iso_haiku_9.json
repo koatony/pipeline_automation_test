@@ -1,0 +1,14 @@
+{
+  "label": "iso_haiku_9",
+  "cases_file": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_9/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 42,
+  "invalid_cases": 0,
+  "base_passed": 42,
+  "mutants": {
+    "H1_taxexempt_market_discount": {
+      "detected": false,
+      "killers": [],
+      "copied": []
+    }
+  }
+}

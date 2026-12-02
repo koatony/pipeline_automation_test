@@ -1,0 +1,14 @@
+{
+  "label": "prescreen_H1_noniso_M11_q2_answered",
+  "cases_file": "gen/noniso_M11_q2_answered/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 59,
+  "invalid_cases": 0,
+  "base_passed": 59,
+  "mutants": {
+    "H1_taxexempt_market_discount": {
+      "detected": false,
+      "killers": [],
+      "copied": []
+    }
+  }
+}

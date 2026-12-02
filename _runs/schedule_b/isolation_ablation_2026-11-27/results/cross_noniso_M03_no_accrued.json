@@ -1,0 +1,97 @@
+{
+  "label": "cross_noniso_M03_no_accrued",
+  "cases_file": "gen/noniso_M03_no_accrued/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 57,
+  "invalid_cases": 0,
+  "base_passed": 57,
+  "mutants": {
+    "M03_no_accrued": {
+      "detected": true,
+      "killers": [
+        "tc_016",
+        "tc_017",
+        "tc_055",
+        "tc_056"
+      ],
+      "copied": []
+    },
+    "M04_no_nominee_interest": {
+      "detected": true,
+      "killers": [
+        "tc_015",
+        "tc_055",
+        "tc_056"
+      ],
+      "copied": []
+    },
+    "M05_no_nominee_dividend": {
+      "detected": true,
+      "killers": [
+        "tc_030",
+        "tc_055"
+      ],
+      "copied": []
+    },
+    "M06_line4_sign": {
+      "detected": true,
+      "killers": [
+        "tc_038",
+        "tc_055"
+      ],
+      "copied": []
+    },
+    "M07_no_seller_financed": {
+      "detected": true,
+      "killers": [
+        "tc_020",
+        "tc_021",
+        "tc_055"
+      ],
+      "copied": []
+    },
+    "M08_no_k1_interest": {
+      "detected": true,
+      "killers": [
+        "tc_023",
+        "tc_024",
+        "tc_025",
+        "tc_055"
+      ],
+      "copied": []
+    },
+    "M10_no_acq_premium": {
+      "detected": true,
+      "killers": [
+        "tc_008",
+        "tc_055"
+      ],
+      "copied": []
+    },
+    "M11_q2_answered": {
+      "detected": true,
+      "killers": [
+        "tc_043"
+      ],
+      "copied": []
+    },
+    "M12_no_box3": {
+      "detected": true,
+      "killers": [
+        "tc_002",
+        "tc_003",
+        "tc_005",
+        "tc_038",
+        "tc_039",
+        "tc_055"
+      ],
+      "copied": []
+    },
+    "M13_oid_taxexempt_box2": {
+      "detected": true,
+      "killers": [
+        "tc_010"
+      ],
+      "copied": []
+    }
+  }
+}

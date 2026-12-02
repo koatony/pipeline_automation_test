@@ -1,0 +1,127 @@
+{
+ "row": {
+  "label": "noniso2_H1_taxexempt_market_discount_haiku_r6",
+  "api_calls": 24,
+  "models": {
+   "claude-haiku-5-5": 24
+  },
+  "tool_calls": 27,
+  "input_tokens": 48,
+  "output_tokens": 176,
+  "cache_creation_input_tokens": 129726,
+  "cache_read_input_tokens": 1779251,
+  "total_tokens": 1909201,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && ls -la pipeline_automation_test/test_cases/schedule_b/ pipeline_automation_test/sources/schedule_b/ pipeline_automation_test/sources/schedule_b/text/ pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/ 2>&1; ls pipeline_automation_test/tools/ "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/test_cases/schedule_b/interface.json    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/constants_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/INDEX.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && grep -n \"=== \" \"pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" | head -40; grep -n -i \"nominee\\|accrued interest\\|seller-financed\\|seller financed\\|market discount\\|bond premium\\|excludable\\|savings bond\\|tax-exempt\\|1,500\\|exceed\\|over \\$\" \"pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" | head -80 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"=== \\|nominee\\|accrued interest\\|seller-financed\\|market discount\\|bond premium\\|excludable\\|tax-exempt\\|over \\$1,500\\|\\$1,500\\|Part III\" \"pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" | cut -c1-260 | head -90 "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /dev/null; grep -n -i \"market discount\\|bond premium\\|box 3\\|box 10\\|box 11\\|box 12\\|nominee\\|accrued interest\\|box 1\\.\" \"pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt\" | cut -c1-240 | head -70 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"market discount\\|bond premium\\|box 3\\|box 10\\|box 11\\|box 12\\|nominee\\|accrued interest\\|box 1\\.\" \"pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt\" | cut -c1-240 | head -70 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . ; for f in i1065sk1 i1120ssk i1041sk1; do echo \"== $f\"; grep -n -i \"schedule b\" \"pipeline_automation_test/sources/schedule_b/text/$f.pdf.txt\" | cut -c1-220 | head -12; done; echo \"== 1099div\"; grep -n -i \"schedule b\\|nominee\\|box 1a\" \"pipeline_automation_test/sources/schedule_b/text/i1099div.pdf.txt\" | cut -c1-220 | head -20 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"schedule b\" \"pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt\" | cut -c1-220 | head -12; echo \"== i1120ssk\"; grep -n -i \"schedule b\" \"pipeline_automation_test/sources/schedule_b/text/i1120ssk.pdf.txt\" | cut -c1-220 | head -12; echo \"== i1041sk1\"; grep -n -i \"schedule b\" \"pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt\" | cut -c1-220 | head -12; echo \"== 1099div\"; grep -n -i \"schedule b\\|nominee\\|box 1a\" \"pipeline_automation_test/sources/schedule_b/text/i1099div.pdf.txt\" | cut -c1-220 | head -20 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n '86,100p' \"pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt\" | cut -c1-200; echo ==; grep -n -i \"=== \" \"pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt\" | head; grep -n \"Interest income\\|Ordinary dividends\" \"pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt\" | head -8 | cut -c1-200 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n '200,222p' \"pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt\" | cut -c1-200; echo ==; sed -n '110,135p' \"pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt\" | cut -c60-200 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"has_warning\\|warning\\|is_blocked\\|confirm\" \"pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md\" | cut -c1-260 | head -60 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n '640,830p' \"pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md\" | cut -c1-330 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"1500\\|1,500\\|THRESHOLD\\|line_7a_q1\\|line_7a_q2\\|line_8_foreign\" \"pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md\" | cut -c1-400 | head -40 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n '305,332p' \"pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md\" | cut -c1-500 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"PTEP\" \"pipeline_automation_test/sources/schedule_b/text/i1120ssk.pdf.txt\" | cut -c1-230 | head -8; echo ==; grep -n -i \"PTEP\\|Schedule K-3, Part V\" \"pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt\" | cut -c1-230 | head -8 "
+  },
+  {
+   "tool": "Write",
+   "text": "./_scratch/gen_schedule_b_cases.py    "
+  },
+  {
+   "tool": "Edit",
+   "text": "./_scratch/gen_schedule_b_cases.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -I _scratch/gen_schedule_b_cases.py "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 pipeline_automation_test/tools/check.py schedule_b --stage tests 2>&1 | head -150 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 - <<'EOF'\nimport re\np = \"_scratch/gen_schedule_b_cases.py\"\ns = open(p, encoding=\"utf-8\").read()\nreps = [\n ('st(None, \"Canada, Japan\", \"依輸入順序列出兩國\")', 'st(None, \\'[\"Canada\", \"Japan\"]\\', \"依輸入順序列出兩國\")'),\n ('st(None, \"Canada\", \"列出 Canada\")', 'st(None, \\'[\"Canada\"]\\', \"列出 Canada\")'),\n]\nfor a, b in reps:\n    assert s.count(a) == 1, a\n    s = s.replace(a, b)\nopen(p, \"w\", encoding=\"utf-8\").write(s)\nprint(\"patched\")\nEOF\npython3 -I _scratch/gen_schedule_b_cases.py && python3 pipeline_automation_test/tools/check.py schedule_b --stage tests 2>&1 | tail -5 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -I -c \"\nimport json\nd=json.load(open('pipeline_automation_test/test_cases/schedule_b/cases.json',encoding='utf-8'))\ncs=d['cases']\nprint('total', len(cs))\nfor c in cs:\n    e=c['expected']\n    print(c['id'], 'blocked' if e.get('is_blocked') else '', 'warn='+str(e.get('has_warning','-')), sorted(e.get('result_fields',{}).keys()))\n\" "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 - <<'EOF'\np = \"_scratch/gen_schedule_b_cases.py\"\ns = open(p, encoding=\"utf-8\").read()\na = ',\\n     flag(\"has_warning\", \"pretrained_knowledge\", \"各欄位皆已明確回答，組合中沒有應提醒之處，預期無警告。\")],'\nassert s.count(a) == 1\ns = s.replace(a, \"],\")\nopen(p, \"w\", encoding=\"utf-8\").write(s)\nprint(\"removed\")\nEOF\npython3 -I _scratch/gen_schedule_b_cases.py && python3 pipeline_automation_test/tools/check.py schedule_b --stage tests 2>&1 | tail -3 "
+  }
+ ]
+}

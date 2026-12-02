@@ -1,0 +1,16 @@
+{
+  "label": "prescreen_H1_ref",
+  "cases_file": "base/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 67,
+  "invalid_cases": 0,
+  "base_passed": 66,
+  "mutants": {
+    "H1_taxexempt_market_discount": {
+      "detected": true,
+      "killers": [
+        "tc_014"
+      ],
+      "copied": []
+    }
+  }
+}

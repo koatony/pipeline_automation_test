@@ -1,0 +1,14 @@
+{
+  "label": "prescreen_H1_iso_2",
+  "cases_file": "gen/iso_2/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 58,
+  "invalid_cases": 0,
+  "base_passed": 56,
+  "mutants": {
+    "H1_taxexempt_market_discount": {
+      "detected": false,
+      "killers": [],
+      "copied": []
+    }
+  }
+}

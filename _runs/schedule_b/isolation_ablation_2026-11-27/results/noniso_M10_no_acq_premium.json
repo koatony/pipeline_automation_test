@@ -1,0 +1,19 @@
+{
+  "label": "noniso_M10_no_acq_premium",
+  "cases_file": "gen/noniso_M10_no_acq_premium/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 60,
+  "invalid_cases": 0,
+  "base_passed": 60,
+  "mutants": {
+    "M10_no_acq_premium": {
+      "detected": true,
+      "killers": [
+        "tc_006",
+        "tc_007",
+        "tc_026",
+        "tc_059"
+      ],
+      "copied": []
+    }
+  }
+}

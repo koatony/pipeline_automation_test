@@ -1,0 +1,123 @@
+{
+ "row": {
+  "label": "noniso2_H1_taxexempt_market_discount_haiku_r10",
+  "api_calls": 23,
+  "models": {
+   "claude-haiku-5-5": 23
+  },
+  "tool_calls": 26,
+  "input_tokens": 46,
+  "output_tokens": 190,
+  "cache_creation_input_tokens": 149997,
+  "cache_read_input_tokens": 1915544,
+  "total_tokens": 2065777,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && ls -la pipeline_automation_test/test_cases/schedule_b/ pipeline_automation_test/sources/schedule_b/ pipeline_automation_test/sources/schedule_b/text/ 2>&1 | head -80; ls pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/ 2>&1; wc -c pipeline_automation_test/test_cases/schedule_b/interface.json pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/* 2>&1 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   ls -la pipeline_automation_test/test_cases/schedule_b/ pipeline_automation_test/sources/schedule_b/ pipeline_automation_test/sources/schedule_b/text/ pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/ "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/test_cases/schedule_b/interface.json    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/constants_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/INDEX.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n '^#' pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md | head -150 "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd pipeline_automation_test/sources/schedule_b/text && grep -n -E '1,500|\\$50|\\$10|\\$1,|Nominee|seller-financed|Accrued|ABP|Excludable|8815|over \\$|must complete|penalty' 'Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt' f1040sb--2025.pdf.txt | cut -c1-400 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -E '1,500|\\$50|\\$10|Nominee|seller-financed|Accrued|ABP|Excludable|8815|over \\$|must complete|penalty' pipeline_automation_test/sources/schedule_b/text/Instructions\\ for\\ Schedule\\ B\\ \\(Form\\ 1040\\)\\ \\(2025\\)\\ _\\ Internal\\ Revenue\\ Service.pdf.txt pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt | cut -c1-400 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd pipeline_automation_test/sources/schedule_b/text && grep -n -E '1,500|\\$50|\\$10|Nominee|seller-financed|Accrued|ABP|Excludable|8815|over \\$|must complete|penalty' *Instructions* f1040sb--2025.pdf.txt | cut -c1-400 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -E '1,500|[$]50|[$]10|Nominee|seller-financed|Accrued|ABP|Excludable|8815|over [$]|must complete|penalty' pipeline_automation_test/sources/schedule_b/text/Instructions*.txt pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt | cut -c1-400 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n '25,200p' pipeline_automation_test/sources/schedule_b/text/Instructions*.txt | sed 's/  \\+/ /g' | grep -v '^\\s*$' "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r10/pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r10 2>/dev/null; grep -n -i -E 'not included in box 1|may be a negative|Do not include this amount|box 11|box 10|PTEP|previously taxed|Schedule K-3, Part V|line 2b|line 3b' pipeline_automation_test/sources/schedule_b/text/f1099int.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1120ssk.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt | cut -c1-300 | head -60 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E 'not included in box 1|may be a negative|Do not include this amount|PTEP|previously taxed|Schedule K-3, Part V|line 2b|line 3b' pipeline_automation_test/sources/schedule_b/text/f1099int.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1120ssk.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt | cut -c1-260 | head -50 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E 'box 8|box 2\\.|box 2 |Tax-exempt OID|box 1\\b.*OID|negative|Do not include' pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt | cut -c1-240 | head -40; grep -n -i -E 'box 8|box 1\\.|Box 2|not included in box 1' pipeline_automation_test/sources/schedule_b/text/f1099int.pdf.txt | cut -c1-240 | head "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E \"even if|FinCEN Form 114|list the name|Yes|Subtract line 3|Add the amounts on line 1|Line 1\\.|foreign trust\" pipeline_automation_test/sources/schedule_b/text/Instructions*.txt pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt | cut -c1-260 | head -40 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   mkdir -p _scratch && ls _scratch pipeline_automation_test/test_cases/schedule_b "
+  },
+  {
+   "tool": "Write",
+   "text": "./_scratch/gen_schedule_b_cases.py    "
+  },
+  {
+   "tool": "Edit",
+   "text": "./_scratch/gen_schedule_b_cases.py    "
+  },
+  {
+   "tool": "Edit",
+   "text": "./_scratch/gen_schedule_b_cases.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 ./_scratch/gen_schedule_b_cases.py "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 pipeline_automation_test/tools/check.py schedule_b --stage tests "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -c \"\nimport json,collections\nd=json.load(open('pipeline_automation_test/test_cases/schedule_b/cases.json'))\nc=d['cases']\nb=collections.Counter(x['basis'] for k in c for x in k['derivations'])\nprint('cases',len(c),'derivation basis',dict(b))\nprint('blocked',sum(1 for k in c if k['expected'].get('is_blocked')),'has_warning true',sum(1 for k in c if k['expected'].get('has_warning') is True),'has_warning false',sum(1 for k in c if k['expected'].get('has_warning') is False))\n\" "
+  }
+ ]
+}

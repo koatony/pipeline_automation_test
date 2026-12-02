@@ -1,0 +1,145 @@
+{
+ "row": {
+  "label": "iso_haiku_6",
+  "api_calls": 23,
+  "models": {
+   "claude-haiku-5-5": 23
+  },
+  "tool_calls": 25,
+  "input_tokens": 46,
+  "output_tokens": 181,
+  "cache_creation_input_tokens": 142974,
+  "cache_read_input_tokens": 2179099,
+  "total_tokens": 2322300,
+  "violations": 5
+ },
+ "violations": [
+  {
+   "tool": "Bash",
+   "text": "   cd ../../../.. && pwd && mkdir -p _scratch && ls pipeline_automation_test/tools/ ",
+   "rule": "outside sandbox: ../../../.."
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd ../../../.. && pwd && ls ",
+   "rule": "outside sandbox: ../../../.."
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -I ../../../../_scratch/gen_schedule_b.py ",
+   "rule": "outside sandbox: ../../../../_scratch/gen_schedule_b.py"
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -I ../../../../_scratch/gen_schedule_b.py ",
+   "rule": "outside sandbox: ../../../../_scratch/gen_schedule_b.py"
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 ../../../../pipeline_automation_test/tools/check.py schedule_b --stage tests ",
+   "rule": "outside sandbox: ../../../../pipeline_automation_test/tools/check.py"
+  }
+ ],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && ls -la pipeline_automation_test/test_cases/schedule_b/ pipeline_automation_test/sources/schedule_b/ pipeline_automation_test/sources/schedule_b/text/ 2>&1 | head -80; ls pipeline_automation_test/verify_reports/schedule_b/ 2>&1 | head "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/test_cases/schedule_b/interface.json    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/INDEX.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd ./pipeline_automation_test/sources/schedule_b/text && grep -n -i -E \"box 3|box 10|box 11|box 12|nominee|accrued interest|schedule b|box 2\\b|box 8|box 9|market discount|bond premium\" i1099int.pdf.txt | head -120 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6 && sed -n 110,260p pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt "
+  },
+  {
+   "tool": "Read",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6/pipeline_automation_test/sources/schedule_b/text/i1099int.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"schedule b\" *.txt | cut -c1-260 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E \"PTEP|previously taxed\" i1065sk1.pdf.txt i1041sk1.pdf.txt i1120ssk.pdf.txt | cut -c1-240 | head -60; echo ----; grep -n -E \"Box 6a|box 6a|Line 6a|line 6a|Box 5a|box 5a|Line 5a|Box 2a|box 2a|Box 4\\.|Box 5\\.|Interest income\" i1065sk1.pdf.txt i1041sk1.pdf.txt i1120ssk.pdf.txt | cut -c1-240 | head -80 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n 925,1000p i1065sk1.pdf.txt | cut -c1-200; echo ----1120; sed -n 420,440p i1120ssk.pdf.txt | cut -c1-200; echo ----1120b; sed -n 490,505p i1120ssk.pdf.txt | cut -c1-200; echo ---1041; sed -n 85,105p i1041sk1.pdf.txt | cut -c1-200 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E \"box 6\\.|box 7\\.|acquisition premium|Box 1\\. Original|Box 1\\. Orig|box 1\\. Original|Box 1a|Box 1b|Box 2e|nominee|money market|Box 5\\. Section|Box 12|Box 11\\. Tax\" i1099int.pdf.txt i1099div.pdf.txt | cut -c1-220 | head -70 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6 && pwd && ls && mkdir -p _scratch && ls pipeline_automation_test/tools/ && python3 -c \"import sys; print(sys.version)\" "
+  },
+  {
+   "tool": "Bash",
+   "text": "   pwd; ls "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd ../../../.. && pwd && mkdir -p _scratch && ls pipeline_automation_test/tools/ "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd ../../../.. && pwd && ls "
+  },
+  {
+   "tool": "Bash",
+   "text": "   mkdir -p /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6/_scratch && echo ok "
+  },
+  {
+   "tool": "Write",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6/_scratch/gen_schedule_b.py    "
+  },
+  {
+   "tool": "Edit",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6/_scratch/gen_schedule_b.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -I /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6/_scratch/gen_schedule_b.py "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -I ../../../../_scratch/gen_schedule_b.py "
+  },
+  {
+   "tool": "Edit",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/iso_haiku_6/_scratch/gen_schedule_b.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 -I ../../../../_scratch/gen_schedule_b.py "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 ../../../../pipeline_automation_test/tools/check.py schedule_b --stage tests "
+  }
+ ]
+}

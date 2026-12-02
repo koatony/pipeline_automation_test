@@ -1,0 +1,20 @@
+{
+  "label": "noniso2_H1_taxexempt_market_discount_r3",
+  "cases_file": "gen/noniso2_H1_taxexempt_market_discount_r3/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 56,
+  "invalid_cases": 0,
+  "base_passed": 56,
+  "mutants": {
+    "H1_taxexempt_market_discount": {
+      "detected": true,
+      "killers": [
+        "tc_006",
+        "tc_007",
+        "tc_037",
+        "tc_055",
+        "tc_056"
+      ],
+      "copied": []
+    }
+  }
+}

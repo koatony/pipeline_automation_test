@@ -1,0 +1,112 @@
+{
+  "label": "ref_run3_r6_isolated",
+  "cases_file": "base/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 67,
+  "invalid_cases": 0,
+  "base_passed": 66,
+  "mutants": {
+    "M01_threshold_1000": {
+      "detected": false,
+      "killers": [],
+      "copied": []
+    },
+    "M02_threshold_ge": {
+      "detected": false,
+      "killers": [],
+      "copied": []
+    },
+    "M03_no_accrued": {
+      "detected": true,
+      "killers": [
+        "tc_005"
+      ],
+      "copied": []
+    },
+    "M04_no_nominee_interest": {
+      "detected": true,
+      "killers": [
+        "tc_004",
+        "tc_051",
+        "tc_067"
+      ],
+      "copied": []
+    },
+    "M05_no_nominee_dividend": {
+      "detected": true,
+      "killers": [
+        "tc_023",
+        "tc_051",
+        "tc_067"
+      ],
+      "copied": []
+    },
+    "M06_line4_sign": {
+      "detected": true,
+      "killers": [
+        "tc_024",
+        "tc_051"
+      ],
+      "copied": []
+    },
+    "M07_no_seller_financed": {
+      "detected": true,
+      "killers": [
+        "tc_019",
+        "tc_051"
+      ],
+      "copied": []
+    },
+    "M08_no_k1_interest": {
+      "detected": true,
+      "killers": [
+        "tc_052",
+        "tc_054",
+        "tc_056",
+        "tc_060",
+        "tc_061",
+        "tc_067"
+      ],
+      "copied": []
+    },
+    "M09_part3_no_trust": {
+      "detected": false,
+      "killers": [],
+      "copied": []
+    },
+    "M10_no_acq_premium": {
+      "detected": true,
+      "killers": [
+        "tc_011",
+        "tc_051"
+      ],
+      "copied": []
+    },
+    "M11_q2_answered": {
+      "detected": true,
+      "killers": [
+        "tc_034"
+      ],
+      "copied": []
+    },
+    "M12_no_box3": {
+      "detected": true,
+      "killers": [
+        "tc_002",
+        "tc_003",
+        "tc_007",
+        "tc_024",
+        "tc_025",
+        "tc_051"
+      ],
+      "copied": []
+    },
+    "M13_oid_taxexempt_box2": {
+      "detected": true,
+      "killers": [
+        "tc_013",
+        "tc_014"
+      ],
+      "copied": []
+    }
+  }
+}

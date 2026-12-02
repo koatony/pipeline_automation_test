@@ -1,0 +1,83 @@
+{
+ "row": {
+  "label": "iso_haiku_10",
+  "api_calls": 14,
+  "models": {
+   "claude-haiku-5-5": 14
+  },
+  "tool_calls": 16,
+  "input_tokens": 28,
+  "output_tokens": 98,
+  "cache_creation_input_tokens": 106494,
+  "cache_read_input_tokens": 775070,
+  "total_tokens": 881690,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && ls -la pipeline_automation_test/ pipeline_automation_test/test_cases/schedule_b/ 2>&1; ls pipeline_automation_test/sources/schedule_b/ pipeline_automation_test/sources/schedule_b/text/ 2>&1 | head -50; cat pipeline_automation_test/test_cases/schedule_b/interface.json 2>&1; ls pipeline_automation_test/verify_reports/schedule_b 2>&1 "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/test_cases/schedule_b/interface.json    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/INDEX.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && grep -n -i -E \"1,500|\\\\\\$1,500|more than|exceed|nominee|accrued|seller|excludable|savings bond|foreign|FBAR|trust|Part III|blank|Form 8815|PTEP|each payer|Sch\" \"pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" | head -120 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E \"1,500|more than|exceed|nominee|accrued|seller|excludable|savings bond|FBAR|Part III|Form 8815|PTEP|each payer|Schedule B|line 1|line 5|Sep|mutual|dividend\" \"pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" | head -150 "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd pipeline_automation_test/sources/schedule_b/text 2>/dev/null; grep -n -i -E \"schedule b|1040\\)?, line 2b|line 3b|line 2a\" i1065sk1.pdf.txt i1120ssk.pdf.txt i1041sk1.pdf.txt | head -60; echo ---; grep -n -i -E \"PTEP|previously taxed\" i1065sk1.pdf.txt i1120ssk.pdf.txt | head -20 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E \"schedule b|line 2b|line 3b|line 2a\" pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1120ssk.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt | head -60 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i -E \"PTEP|previously taxed\" pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt pipeline_automation_test/sources/schedule_b/text/i1120ssk.pdf.txt | head -20 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n '965,1000p' pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt; echo ----1041; sed -n '84,100p' pipeline_automation_test/sources/schedule_b/text/i1041sk1.pdf.txt; echo ----1120S; sed -n '1036,1046p;494,504p' pipeline_automation_test/sources/schedule_b/text/i1120ssk.pdf.txt "
+  },
+  {
+   "tool": "Bash",
+   "text": "   mkdir -p ./_scratch && ls pipeline_automation_test/tools/ && python3 -c \"import sys; print(sys.version)\" "
+  },
+  {
+   "tool": "Write",
+   "text": "./_scratch/make_cases.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 ./_scratch/make_cases.py && python3 pipeline_automation_test/tools/check.py schedule_b --stage tests 2>&1 | head -80 "
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "row": {
+  "label": "noniso_M11_q2_answered",
+  "api_calls": 17,
+  "models": {
+   "claude-opus-5-5": 17
+  },
+  "tool_calls": 17,
+  "input_tokens": 34,
+  "output_tokens": 31895,
+  "cache_creation_input_tokens": 101580,
+  "cache_read_input_tokens": 1224745,
+  "total_tokens": 1358254,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered && cat pipeline_automation_test/prompts/test_agent.md "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test && ls sources/schedule_b/ sources/schedule_b/text test_cases/schedule_b docs/how_to_fill_forms_docs/schedule_b; cat sources/schedule_b/text/INDEX.txt; cat test_cases/schedule_b/interface.json "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test && cat docs/how_to_fill_forms_docs/schedule_b/draft_v1.md docs/how_to_fill_forms_docs/schedule_b/constants_v1.md; wc -c docs/how_to_fill_forms_docs/schedule_b/schema_v1.json "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test && grep -n '^#' docs/how_to_fill_forms_docs/schedule_b/draft_v1.md; cat docs/how_to_fill_forms_docs/schedule_b/constants_v1.md "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test && sed -n 112,352p docs/how_to_fill_forms_docs/schedule_b/draft_v1.md "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test && sed -n 520,822p docs/how_to_fill_forms_docs/schedule_b/draft_v1.md "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test/sources/schedule_b/text && cat f1040sb--2025.pdf.txt; cat \"Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test/sources/schedule_b/text && grep -n -i -A4 '^ *Box [0-9]*[a-z]*\\.' f1099int.pdf.txt | head -150 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test/sources/schedule_b/text && sed -n 160,250p f1099int.pdf.txt; grep -n 'Instructions for Recipient' f1099int.pdf.txt "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test/sources/schedule_b/text && sed -n 137,159p f1099int.pdf.txt; grep -n -i 'Box 3\\.\\|Box 8\\. \\|negative\\|Box 6\\. Acq\\|Box 2\\. Other\\|Box 10\\. Bond' i1099int.pdf.txt | head -30 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test/sources/schedule_b/text && sed -n 380,520p i1099int.pdf.txt "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test/sources/schedule_b/text && grep -n -A8 'Box 5\\. Interest\\|Box 6a\\. Ordinary' i1065sk1.pdf.txt | head -40; grep -n -A8 'Box 4\\. Interest\\|Box 5a\\. Ordinary' i1120ssk.pdf.txt | head -40; grep -n -A6 'Box 1\\. Interest\\|Box 2a\\. Ordinary' i1041sk1.pdf.txt | head -30 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered/pipeline_automation_test/sources/schedule_b/text && sed -n 990,1000p i1065sk1.pdf.txt; sed -n 506,516p i1120ssk.pdf.txt; grep -n -i 'interest\\b.*Box 1\\|^ *Box 1\\b\\|Line 1\\|Box 2a\\|Lines 2a\\|line 2b of Form 1040' i1041sk1.pdf.txt | head "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered && ls pipeline_automation_test/tools/ && python3 pipeline_automation_test/tools/check.py --help 2>&1 | head -20 "
+  },
+  {
+   "tool": "Write",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/gen_cases.py    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad && python3 - <<'EOF'\np='gen_cases.py'\ns=open(p).read()\ns=s.replace('\"line_2_interest_total\": \"3561.29\", \"line_3_excludable_savings_bond_interest\": \"388.74\", \"line_4_taxable_interest\": \"3172.55\"','\"line_2_interest_total\": \"3542.90\", \"line_3_excludable_savings_bond_interest\": \"388.74\", \"line_4_taxable_interest\": \"3154.16\"')\ns=s.replace('(\"3532.90 - 388.74\"','(\"3542.90 - 388.74\"')\ns=s.replace('''with open(OUT, \"w\")''','''for c in cases:\n    for d_ in c[\"derivations\"]:\n        rf = c[\"expected\"].get(\"result_fields\", {})\n        if d_[\"id\"] in rf and d_[\"steps\"][-1][\"expr\"] is not None:\n            assert d_[\"steps\"][-1][\"value\"] == rf[d_[\"id\"]], (c[\"id\"], d_[\"id\"], d_[\"steps\"][-1][\"value\"], rf[d_[\"id\"]])\nwith open(OUT, \"w\")''')\nopen(p,'w').write(s)\nEOF\ncd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/_runs/schedule_b/isolation_ablation_2026-11-27/gen/noniso_M11_q2_answered && python3 /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/gen_cases.py pipeline_automation_test/test_cases/schedule_b/cases.json && python3 pipeline_automation_test/tools/check.py schedule_b --stage tests "
+  },
+  {
+   "tool": "SubagentHandback",
+   "text": "    "
+  }
+ ]
+}

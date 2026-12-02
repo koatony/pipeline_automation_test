@@ -1,0 +1,21 @@
+{
+  "label": "noniso_M13_oid_taxexempt_box2",
+  "cases_file": "gen/noniso_M13_oid_taxexempt_box2/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 57,
+  "invalid_cases": 0,
+  "base_passed": 57,
+  "mutants": {
+    "M13_oid_taxexempt_box2": {
+      "detected": true,
+      "killers": [
+        "tc_006",
+        "tc_007",
+        "tc_008",
+        "tc_010",
+        "tc_054",
+        "tc_055"
+      ],
+      "copied": []
+    }
+  }
+}

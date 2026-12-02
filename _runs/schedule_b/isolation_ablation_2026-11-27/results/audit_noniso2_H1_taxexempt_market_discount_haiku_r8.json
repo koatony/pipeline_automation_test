@@ -1,0 +1,107 @@
+{
+ "row": {
+  "label": "noniso2_H1_taxexempt_market_discount_haiku_r8",
+  "api_calls": 19,
+  "models": {
+   "claude-haiku-5-5": 19
+  },
+  "tool_calls": 22,
+  "input_tokens": 38,
+  "output_tokens": 118,
+  "cache_creation_input_tokens": 180220,
+  "cache_read_input_tokens": 2049602,
+  "total_tokens": 2229978,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && ls -la pipeline_automation_test/ pipeline_automation_test/test_cases/schedule_b/ pipeline_automation_test/sources/schedule_b/ pipeline_automation_test/sources/schedule_b/text/ pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/ 2>&1 | head -80 "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/test_cases/schedule_b/interface.json    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/INDEX.txt    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd . && cat pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/constants_v1.md; echo ----; grep -n '^#' pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md | head -150 "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/f1040sb--2025.pdf.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/sources/schedule_b/text/Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md    "
+  },
+  {
+   "tool": "Read",
+   "text": "./pipeline_automation_test/docs/how_to_fill_forms_docs/schedule_b/draft_v1.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd ./pipeline_automation_test/sources/schedule_b/text && grep -n -i \"not included in box 1\\|negative number\\|Regulations section 1.171-2\\|PTEP\" f1099int.pdf.txt i1099int.pdf.txt i1041sk1.pdf.txt f1099div.pdf.txt | head -30; echo ---; grep -n -i \"PTEP\\|previously taxed\" i1041sk1.pdf.txt | head; echo ---; grep -n -i \"Box 6a\\|Ordinary dividends\" i1065sk1.pdf.txt | head -5; echo ---; grep -n -i \"box 11\\|box 12\" f1099int.pdf.txt | head -8; echo ---; grep -n -i \"acquisition premium\\|box 6\" i1099int.pdf.txt | head -8 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"interest income on Form 1040\\|attributable to PTEP in your annual\\|Use Schedule K-3\\|Report ordinary dividends on Form\" i1065sk1.pdf.txt i1120ssk.pdf.txt i1041sk1.pdf.txt | head -12; echo ---; grep -n -i \"box 3\" f1099int.pdf.txt | head -5; echo ---; grep -n -i \"not included in\\|interest on U.S. Savings\" f1099int.pdf.txt | head -5; echo ---; grep -n -i \"Report interest income\\|Interest income\" i1041sk1.pdf.txt | head -5 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   grep -n -i \"Schedule B\" i1041sk1.pdf.txt | head -6; echo ---; grep -n -i \"line 1, if applicable\\|line 5, if applicable\" i1041sk1.pdf.txt | head; echo ---; grep -n -i \"Don't report on line 1\\|tax-exempt interest. See\" \"Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" | head -3 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   mkdir -p /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8/_scratch && echo ok "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8 && ls -la "
+  },
+  {
+   "tool": "Bash",
+   "text": "   pwd; ls -la pipeline_automation_test/test_cases/schedule_b/ "
+  },
+  {
+   "tool": "Bash",
+   "text": "   ls -la /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8/ /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8/pipeline_automation_test/test_cases/schedule_b/ "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 --version "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8 && pwd && ls "
+  },
+  {
+   "tool": "Write",
+   "text": "/tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8/pipeline_automation_test/test_cases/schedule_b/cases.json    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8 && python3 pipeline_automation_test/tools/check.py schedule_b --stage tests "
+  },
+  {
+   "tool": "Bash",
+   "text": "   python3 /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/e7bf1c07-ed06-4d71-8a7b-5760ece9963a/scratchpad/hk_sbx/noniso2_H1_taxexempt_market_discount_haiku_r8/pipeline_automation_test/tools/check.py schedule_b --stage tests "
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "label": "noniso_M12_no_box3",
+  "cases_file": "gen/noniso_M12_no_box3/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 57,
+  "invalid_cases": 0,
+  "base_passed": 57,
+  "mutants": {
+    "M12_no_box3": {
+      "detected": true,
+      "killers": [
+        "tc_002",
+        "tc_003",
+        "tc_006",
+        "tc_026",
+        "tc_027",
+        "tc_028",
+        "tc_029",
+        "tc_030",
+        "tc_056"
+      ],
+      "copied": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "label": "noniso_M08_no_k1_interest",
+  "cases_file": "gen/noniso_M08_no_k1_interest/pipeline_automation_test/test_cases/schedule_b/cases.json",
+  "n_cases": 59,
+  "invalid_cases": 0,
+  "base_passed": 59,
+  "mutants": {
+    "M08_no_k1_interest": {
+      "detected": true,
+      "killers": [
+        "tc_018",
+        "tc_019",
+        "tc_020",
+        "tc_022",
+        "tc_032",
+        "tc_056",
+        "tc_057"
+      ],
+      "copied": []
+    }
+  }
+}
