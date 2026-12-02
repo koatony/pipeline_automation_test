@@ -1,0 +1,54 @@
+{
+  "id": "pt_003",
+  "title": "1099-OID＋境外儲蓄帳戶超過 $10,000，納稅人自答須申報 FBAR",
+  "fictional": true,
+  "document_context": "=== Taxpayer profile ===\nName: Lin Mei-Hua Fakename\nSSN: 900-22-3344\nTax year: 2025\n\n=== Uploaded document 1: Form 1099-INT (2025) ===\nPAYER'S name: Harborview Savings Bank\nRECIPIENT'S name: Lin Mei-Hua Fakename\nBox 1 Interest income: $95.12\nBox 3: $0.00\nBox 8 Tax-exempt interest: $0.00\n\n=== Uploaded document 2: Form 1099-OID (2025) ===\nPAYER'S name: Granite Ridge Securities\nRECIPIENT'S name: Lin Mei-Hua Fakename\nBox 1 Original issue discount for 2025: $210.00\nBox 2 Other periodic interest: $50.00\nBox 5 Market discount: $0.00\nBox 6 Acquisition premium: $0.00\nBox 8 Original issue discount on U.S. Treasury obligations: $0.00\nBox 11 Tax-exempt OID: $0.00\nThe OID in box 1 is the full OID; it has not been reduced by acquisition premium.\n\n=== Taxpayer questionnaire — foreign accounts ===\nDuring 2025 I owned a savings account at Formosa Example Bank, Taipei branch, located in Taiwan. I am the account owner (financial interest) and I have signature authority. Highest balance during 2025, converted to U.S. dollars: $12,500.00.\nDo you need to file FinCEN Form 114 (FBAR) for 2025? My answer: Yes.\n\n=== Taxpayer questionnaire — other ===\nForeign trusts: none. Nominee interest/dividends: none. I computed no OID adjustment; report OID as shown on the 1099-OID.\n",
+  "expected_inputs": {
+    "taxpayer_name": "Lin Mei-Hua Fakename",
+    "taxpayer_ssn": "900-22-3344",
+    "tax_year": 2025,
+    "interest_income_entries": [
+      {
+        "payer_name": "Harborview Savings Bank",
+        "amount": "95.12",
+        "market_discount_reported_amount": "0",
+        "nominee_amount": "0",
+        "accrued_interest_paid_at_purchase": "0",
+        "oid_reported_amount": "0",
+        "oid_includible_amount": null,
+        "payer_reported_oid_net_of_acquisition_premium": false,
+        "bond_premium_amortization_amount": "0",
+        "payer_reported_interest_net_of_premium": false
+      },
+      {
+        "payer_name": "Granite Ridge Securities",
+        "amount": "260.00",
+        "market_discount_reported_amount": "0",
+        "nominee_amount": "0",
+        "accrued_interest_paid_at_purchase": "0",
+        "oid_reported_amount": "210.00",
+        "oid_includible_amount": null,
+        "payer_reported_oid_net_of_acquisition_premium": false,
+        "bond_premium_amortization_amount": "0",
+        "payer_reported_interest_net_of_premium": false
+      }
+    ],
+    "seller_financed_mortgage_interest_entries": null,
+    "ordinary_dividend_entries": null,
+    "foreign_account_list": [
+      {
+        "institution_name": "Formosa Example Bank",
+        "account_type": "savings",
+        "location_country": "Taiwan",
+        "is_physically_outside_us": true,
+        "has_financial_interest": true,
+        "has_signature_authority": true,
+        "max_value_during_year": "12500.00"
+      }
+    ],
+    "fbar_filing_required_attested": true,
+    "foreign_trust_activity_entries": [],
+    "market_discount_bond_entries": null,
+    "cpdi_disposition_entries": null
+  }
+}

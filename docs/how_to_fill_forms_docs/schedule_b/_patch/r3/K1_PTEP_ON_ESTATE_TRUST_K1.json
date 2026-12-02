@@ -1,0 +1,15 @@
+{
+  "id": "K1_PTEP_ON_ESTATE_TRUST_K1",
+  "severity": "warning",
+  "condition": "schedule_k1_entries[i].k1_form 去除前後空白後為 \"1041\"，且 ptep_dividend_amount > 0。提示：Schedule K-1 (Form 1041) 的說明沒有 PTEP 排除，請確認。以 schedule_k1_entries[i].ptep_dividend_amount 為 id 報告。",
+  "depends_on": {
+    "raw_inputs": [
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "provenance": "pretrained_knowledge"
+}

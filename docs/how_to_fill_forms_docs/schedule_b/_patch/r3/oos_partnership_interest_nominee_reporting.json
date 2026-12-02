@@ -1,0 +1,6 @@
+{
+  "id": "partnership_interest_nominee_reporting",
+  "description": "以名義人身分持有合夥權益者須向合夥提供實際所有人資料並轉交 K-1 資訊。",
+  "reason": "i1065sk1.pdf Nominee Reporting: \"Any person who holds an interest in a partnership as a nominee for another person must furnish to the partnership ... the name, address, and identifying number of the nominee and such other person\"",
+  "routes_to": "partnership_nominee_statement"
+}

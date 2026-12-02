@@ -1,0 +1,15 @@
+{
+  "id": "INVALID_K1_FORM_TYPE",
+  "severity": "blocking",
+  "condition": "schedule_k1_entries[i].k1_form 去除前後空白後，以區分大小寫的完全比對，不等於 \"1065\"、\"1120-S\"、\"1041\" 任一個（例如 \"1120S\"、\"1120-s\"、\"K-1\" 都觸發）。以 schedule_k1_entries[i].k1_form 為 id 報告。",
+  "depends_on": {
+    "raw_inputs": [
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "provenance": "pretrained_knowledge"
+}

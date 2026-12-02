@@ -1,0 +1,6 @@
+{
+  "id": "k1_ptep_determination",
+  "description": "判定 Schedule K-1 一般股利中有多少屬於 PTEP（以前年度已課稅盈餘）的計算本身；本表只使用 schedule_k1_entries 的 ptep_dividend_amount 結果。",
+  "reason": "i1065sk1.pdf Box 6a: \"Use Schedule K-3, Part V, to determine your share of distributions ... attributable to PTEP\"；i1120ssk.pdf Box 5a: \"You will need to determine the amount ... attributable to PTEP in your annual PTEP accounts.\"",
+  "routes_to": "schedule_k3 / 納稅人的 PTEP 帳戶紀錄"
+}

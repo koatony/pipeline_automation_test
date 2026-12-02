@@ -1,0 +1,2764 @@
+{
+  "schedule": "schedule_b",
+  "kind": "tests",
+  "summary": {
+    "cases": 67,
+    "invalid_cases": 0,
+    "crashed": 0,
+    "passed": 66,
+    "hard_fail": 0,
+    "dispute": 1,
+    "example_mismatch": 0
+  },
+  "invalid_cases": {},
+  "cases": [
+    {
+      "id": "tc_001",
+      "title": "單一 1099-INT box 1 利息，無外部 8815",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "1234.56",
+          "actual": "1234.56",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1234.56",
+          "actual": "1234.56",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_002",
+      "title": "兩份 1099-INT，含 box 3 美國公債利息，相加",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "901.90",
+          "actual": "901.90",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_003",
+      "title": "1099-INT box 1 為 0、只有 box 3 金額仍計入",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "645.21",
+          "actual": "645.21",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_004",
+      "title": "利息名義收款人：扣除 Nominee Distribution",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "1474.25",
+          "actual": "1474.25",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_005",
+      "title": "買債券支付的應計利息：扣除 Accrued Interest",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "909.27",
+          "actual": "909.27",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_006",
+      "title": "1099-INT box 11 債券溢價攤銷：扣除 ABP Adjustment",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "1455.45",
+          "actual": "1455.45",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_007",
+      "title": "1099-INT box 12 美國公債溢價攤銷：自 box 3 利息扣除",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "2092.27",
+          "actual": "2092.27",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_008",
+      "title": "納稅人自行計算並選擇攤銷的應稅債券溢價",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "691.19",
+          "actual": "691.19",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "TAXPAYER_COMPUTED_ADJUSTMENT",
+          "severity": "warning",
+          "id": "interest_income_entries[0]",
+          "message": "只有付款人申報總額時才可在本表減少；付款人已申報抵減後淨額的債券不得再減。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_009",
+      "title": "1099-INT box 10 應計市場折價計入利息",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "459.54",
+          "actual": "459.54",
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_010",
+      "title": "1099-OID box 1 OID 加 box 2 其他定期利息",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "559.83",
+          "actual": "559.83",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_011",
+      "title": "1099-OID box 6 取得溢價：扣除 OID Adjustment",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "243.55",
+          "actual": "243.55",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_012",
+      "title": "納稅人自行計算的 OID 調整",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "461.15",
+          "actual": "461.15",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "TAXPAYER_COMPUTED_ADJUSTMENT",
+          "severity": "warning",
+          "id": "interest_income_entries[0]",
+          "message": "只有付款人申報總額時才可在本表減少；付款人已申報抵減後淨額的債券不得再減。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_013",
+      "title": "免稅債券的 1099-OID box 2 不列入 line 1",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "376.92",
+          "actual": "376.92",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_014",
+      "title": "免稅債券的市場折價（1099-OID box 5）仍為應稅利息",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "37.18",
+          "actual": "37.18",
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_015",
+      "title": "1099-OID box 8 美國公債 OID 加 box 2",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "463.15",
+          "actual": "463.15",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_016",
+      "title": "TIPS 通縮調整：box 8 為負數",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "165.20",
+          "actual": "165.20",
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_017",
+      "title": "1099-OID box 10 應稅債券溢價：扣除 ABP Adjustment",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "577.65",
+          "actual": "577.65",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_018",
+      "title": "無 1099 的私人借款利息與 1099-INT 相加",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "668.75",
+          "actual": "668.75",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_019",
+      "title": "賣方融資房貸利息（買方資料齊全）",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "3612.48",
+          "actual": "3612.48",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "3612.48",
+          "actual": "3612.48",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_020",
+      "title": "賣方融資利息未提供買方 SSN：應提醒",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "SELLER_FINANCED_BUYER_INFO_MISSING",
+          "severity": "warning",
+          "id": "interest_without_form_entries[0]",
+          "message": "未列出買方姓名、地址與 SSN 可能被罰 $50。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_021",
+      "title": "賣方融資利息未提供買方地址：應提醒",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "SELLER_FINANCED_BUYER_INFO_MISSING",
+          "severity": "warning",
+          "id": "interest_without_form_entries[0]",
+          "message": "未列出買方姓名、地址與 SSN 可能被罰 $50。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_022",
+      "title": "兩份 1099-DIV box 1a 相加",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "2052.51",
+          "actual": "2052.51",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_023",
+      "title": "股利名義收款人：扣除 Nominee Distribution",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "1862.59",
+          "actual": "1862.59",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_024",
+      "title": "有提供 Form 8815 line 14：line 3 與 line 4",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "1890.44",
+          "actual": "1890.44",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "expected": "1372.18",
+          "actual": "1372.18",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "518.26",
+          "actual": "518.26",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_025",
+      "title": "有儲蓄債券利息但未提供 Form 8815：line 3 為 0",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "1890.44",
+          "actual": "1890.44",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1890.44",
+          "actual": "1890.44",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_026",
+      "title": "line 4 門檻 $1,500：line 4 = 1499.99，Part III 已完整回答，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1499.99",
+          "actual": "1499.99",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_027",
+      "title": "line 4 門檻 $1,500：line 4 = 1500.00，Part III 已完整回答，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1500.00",
+          "actual": "1500.00",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_028",
+      "title": "line 4 門檻 $1,500：line 4 = 1500.01，Part III 已完整回答，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1500.01",
+          "actual": "1500.01",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_029",
+      "title": "line 6 門檻 $1,500：line 6 = 1499.99，Part III 已完整回答，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "1499.99",
+          "actual": "1499.99",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "83.17",
+          "actual": "83.17",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_030",
+      "title": "line 6 門檻 $1,500：line 6 = 1500.00，Part III 已完整回答，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "1500.00",
+          "actual": "1500.00",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "83.17",
+          "actual": "83.17",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_031",
+      "title": "line 6 門檻 $1,500：line 6 = 1500.01，Part III 已完整回答，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "1500.01",
+          "actual": "1500.01",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "83.17",
+          "actual": "83.17",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_032",
+      "title": "有境外帳戶且需申報 FBAR，列兩國",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [
+            "Canada",
+            "Japan"
+          ],
+          "actual": [
+            "Canada",
+            "Japan"
+          ],
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_033",
+      "title": "有境外帳戶但不需申報 FBAR（例如總額未超過 $10,000）",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "fbar_filing_required",
+          "message": "系統假設你不需要申報 FinCEN Form 114（FBAR），請依 FinCEN Form 114 說明確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_034",
+      "title": "沒有境外帳戶：Q2 不作答、7b 空白",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": null,
+          "actual": null,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_035",
+      "title": "從外國信託收到分配：line 8 為 Yes",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_036",
+      "title": "Part III 全部未回答：用預設 No，並請納稅人確認",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "2048.73",
+          "actual": "2048.73",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_037",
+      "title": "Q1 答 No 卻說需申報 FBAR：自相矛盾",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "FBAR_WITHOUT_FOREIGN_ACCOUNT",
+          "severity": "blocking",
+          "id": "fbar_filing_required",
+          "message": "fbar_filing_required is true but has_foreign_financial_account is not true."
+        },
+        {
+          "code": "FBAR_COUNTRIES_WITHOUT_REQUIREMENT",
+          "severity": "warning",
+          "id": "fbar_foreign_countries",
+          "message": "不需申報 FinCEN Form 114 時，所列國家不會填入表上。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_038",
+      "title": "需申報 FBAR 但未列國家",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "FBAR_COUNTRIES_MISSING",
+          "severity": "blocking",
+          "id": "fbar_foreign_countries",
+          "message": "FinCEN Form 114 is required but no foreign country is listed for line 7b."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "fbar_foreign_countries",
+          "message": "你表示需要申報 FinCEN Form 114，但沒有提供境外帳戶所在國家，請列出國家名稱。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_039",
+      "title": "沒有境外帳戶卻列了國家",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "FBAR_COUNTRIES_WITHOUT_REQUIREMENT",
+          "severity": "warning",
+          "id": "fbar_foreign_countries",
+          "message": "不需申報 FinCEN Form 114 時，所列國家不會填入表上。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_040",
+      "title": "不支援的年度 2024",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "UNSUPPORTED_TAX_YEAR",
+          "severity": "blocking",
+          "id": "tax_year",
+          "message": "Tax year 2024 is not supported."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_041",
+      "title": "缺納稅人姓名",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "MISSING_REQUIRED_INPUT",
+          "severity": "blocking",
+          "id": "taxpayer_name",
+          "message": "taxpayer_name is required."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_042",
+      "title": "缺納稅人 SSN",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "MISSING_REQUIRED_INPUT",
+          "severity": "blocking",
+          "id": "taxpayer_ssn",
+          "message": "taxpayer_ssn is required."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_043",
+      "title": "名義收款金額大於該表利息",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ENTRY_REDUCTIONS_EXCEED_INTEREST",
+          "severity": "blocking",
+          "id": "interest_income_entries[0]",
+          "message": "interest_income_entries[0]: nominee, accrued interest, OID and ABP reductions exceed the interest listed on line 1."
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_044",
+      "title": "應計利息大於該表利息",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ENTRY_REDUCTIONS_EXCEED_INTEREST",
+          "severity": "blocking",
+          "id": "interest_income_entries[0]",
+          "message": "interest_income_entries[0]: nominee, accrued interest, OID and ABP reductions exceed the interest listed on line 1."
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_045",
+      "title": "Form 8815 可排除利息大於 line 2",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "LINE_3_EXCEEDS_LINE_2",
+          "severity": "blocking",
+          "id": "line_3_excludable_savings_bond_interest",
+          "message": "Form 8815 excludable interest (line 3) exceeds line 2."
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_046",
+      "title": "有 Form 8815 排除額但沒有任何 box 3 儲蓄債券利息",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": false,
+          "match": false,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "dispute"
+    },
+    {
+      "id": "tc_047",
+      "title": "股利名義收款金額大於 box 1a",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "DIVIDEND_NOMINEE_EXCEEDS_AMOUNT",
+          "severity": "blocking",
+          "id": "ordinary_dividend_entries[0]",
+          "message": "ordinary_dividend_entries[0]: nominee_amount exceeds box1a_ordinary_dividends."
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_048",
+      "title": "box 11 債券溢價大於 box 1 利息",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "BOND_PREMIUM_EXCEEDS_INTEREST",
+          "severity": "warning",
+          "id": "bond_premium_excess_total",
+          "message": "超過利息的溢價攤銷未在本表扣減，請另依 Regulations section 1.171-2(a)(4) 處理。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_049",
+      "title": "1099-INT box 1 為負數",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "NEGATIVE_AMOUNT",
+          "severity": "blocking",
+          "id": "interest_income_entries[0].int_box1_interest_income",
+          "message": "interest_income_entries[0].int_box1_interest_income cannot be negative."
+        },
+        {
+          "code": "BOND_PREMIUM_EXCEEDS_INTEREST",
+          "severity": "warning",
+          "id": "bond_premium_excess_total",
+          "message": "超過利息的溢價攤銷未在本表扣減，請另依 Regulations section 1.171-2(a)(4) 處理。"
+        },
+        {
+          "code": "TIPS_DEFLATION_EXCEEDS_INTEREST",
+          "severity": "warning",
+          "id": "tips_deflation_excess_total",
+          "message": "1099-OID box 8 的通縮調整超過同一筆利息與 OID 的部分未在本表扣減。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_050",
+      "title": "正常情況：1099-INT、1099-DIV 與完整 Part III，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "807.56",
+          "actual": "807.56",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "391.62",
+          "actual": "391.62",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [
+            "Canada"
+          ],
+          "actual": [
+            "Canada"
+          ],
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_051",
+      "title": "組合：1099-INT 名義收款+ABP、儲蓄債券+8815、1099-OID 取得溢價、賣方融資、股利名義收款、Part III",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "6629.97",
+          "actual": "6629.97",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "expected": "1104.73",
+          "actual": "1104.73",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "5525.24",
+          "actual": "5525.24",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "2728.25",
+          "actual": "2728.25",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [
+            "United Kingdom"
+          ],
+          "actual": [
+            "United Kingdom"
+          ],
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_052",
+      "title": "遺產／信託受益人 K-1 (Form 1041) box 1 利息列入 line 1",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "412.87",
+          "actual": "412.87",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "412.87",
+          "actual": "412.87",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_053",
+      "title": "遺產／信託受益人 K-1 (Form 1041) box 2a 一般股利列入 line 5",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "286.54",
+          "actual": "286.54",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_054",
+      "title": "合夥 K-1 (Form 1065) box 5 利息與 1099-INT 相加",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "511.54",
+          "actual": "511.54",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_055",
+      "title": "合夥 K-1 (Form 1065) box 6a 股利含 PTEP：PTEP 部分不計入",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "712.75",
+          "actual": "712.75",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "K1_PTEP_DIVIDEND_EXCLUDED",
+          "severity": "warning",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "PTEP amount was excluded from the ordinary dividends of schedule_k1_entries[0]; confirm it was determined from Schedule K-3 Part V or your own annual PTEP accounts."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_056",
+      "title": "S 公司股東 K-1 (Form 1120-S) box 4 利息列入 line 1",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "265.19",
+          "actual": "265.19",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_057",
+      "title": "S 公司股東 K-1 (Form 1120-S) box 5a 一般股利列入 line 5（無 PTEP）",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "604.28",
+          "actual": "604.28",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_058",
+      "title": "S 公司股東 K-1 (Form 1120-S) box 5a 含股東自行判定的 PTEP：PTEP 部分不計入",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "472.51",
+          "actual": "472.51",
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "K1_PTEP_DIVIDEND_EXCLUDED",
+          "severity": "warning",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "PTEP amount was excluded from the ordinary dividends of schedule_k1_entries[0]; confirm it was determined from Schedule K-3 Part V or your own annual PTEP accounts."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_059",
+      "title": "K-1 box 5／6a 皆空白：不影響 line 2 與 line 6",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "158.09",
+          "actual": "158.09",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_060",
+      "title": "1099-INT 加 Form 1065 K-1 利息使 line 4 = 1500.00，Part III 完整，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1500.00",
+          "actual": "1500.00",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_061",
+      "title": "1099-INT 加 Form 1065 K-1 利息使 line 4 = 1500.01，Part III 完整，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1500.01",
+          "actual": "1500.01",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_062",
+      "title": "1099-DIV 加 Form 1041 K-1 股利使 line 6 = 1499.99，Part III 完整，不應警告",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "has_warning",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "1499.99",
+          "actual": "1499.99",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_063",
+      "title": "K-1 PTEP 金額大於該 K-1 一般股利",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "K1_PTEP_EXCEEDS_DIVIDENDS",
+          "severity": "blocking",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "schedule_k1_entries[0].ptep_dividend_amount exceeds schedule_k1_entries[0].ordinary_dividends."
+        },
+        {
+          "code": "K1_PTEP_DIVIDEND_EXCLUDED",
+          "severity": "warning",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "PTEP amount was excluded from the ordinary dividends of schedule_k1_entries[0]; confirm it was determined from Schedule K-3 Part V or your own annual PTEP accounts."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_064",
+      "title": "Form 1041 K-1 填了 PTEP 金額（Form 1041 不適用）",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "K1_PTEP_DIVIDEND_EXCLUDED",
+          "severity": "warning",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "PTEP amount was excluded from the ordinary dividends of schedule_k1_entries[0]; confirm it was determined from Schedule K-3 Part V or your own annual PTEP accounts."
+        },
+        {
+          "code": "K1_PTEP_ON_ESTATE_TRUST_K1",
+          "severity": "warning",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "The Schedule K-1 (Form 1041) instructions do not provide a PTEP exclusion; please confirm schedule_k1_entries[0].ptep_dividend_amount."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_065",
+      "title": "K-1 母表填了不支援的 \"1120\"",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "INVALID_K1_FORM_TYPE",
+          "severity": "blocking",
+          "id": "schedule_k1_entries[0].k1_form",
+          "message": "schedule_k1_entries[0].k1_form must be \"1065\", \"1120-S\" or \"1041\" (got '1120')."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_066",
+      "title": "Form 1065 K-1 box 5 利息為負數",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "pretrained_knowledge"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "NEGATIVE_AMOUNT",
+          "severity": "blocking",
+          "id": "schedule_k1_entries[0].interest_income",
+          "message": "schedule_k1_entries[0].interest_income cannot be negative."
+        },
+        {
+          "code": "LINE_3_EXCEEDS_LINE_2",
+          "severity": "blocking",
+          "id": "line_3_excludable_savings_bond_interest",
+          "message": "Form 8815 excludable interest (line 3) exceeds line 2."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "tc_067",
+      "title": "組合：1099-INT 名義收款、1099-DIV 名義收款、三種 K-1（含 1065 PTEP）、私人借款利息、Part III 完整",
+      "fields": [
+        {
+          "id": "has_warning",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": "pretrained_knowledge"
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "1612.38",
+          "actual": "1612.38",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "1612.38",
+          "actual": "1612.38",
+          "match": true,
+          "basis": "cited"
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "2067.04",
+          "actual": "2067.04",
+          "match": true,
+          "basis": "cited"
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "K1_PTEP_DIVIDEND_EXCLUDED",
+          "severity": "warning",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "PTEP amount was excluded from the ordinary dividends of schedule_k1_entries[0]; confirm it was determined from Schedule K-3 Part V or your own annual PTEP accounts."
+        }
+      ],
+      "outcome": "passed"
+    }
+  ]
+}

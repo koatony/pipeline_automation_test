@@ -1,0 +1,6 @@
+[
+  {"finding": "F-011", "action": "changed", "ids": ["tc_060"], "note": "Part III 原本寫成等於 when_missing.value 的 false，依規格第 53 行會觸發確認警告。改寫輸入為明確回答（7a 第 1 題 Yes、FBAR 需申報、國家 Canada、Line 8 Yes，與既有正常題 tc_026–031、tc_050 相同），使本題真正完全正常；has_warning 仍為 false，line 4 預期不變。"},
+  {"finding": "F-012", "action": "changed", "ids": ["tc_061"], "note": "同 F-011：改寫 Part III 輸入為非預設的明確回答，has_warning 維持 false，line 4 預期不變。"},
+  {"finding": "F-013", "action": "changed", "ids": ["tc_062"], "note": "同 F-011：改寫 Part III 輸入為非預設的明確回答，has_warning 維持 false，line 6 預期不變。"},
+  {"finding": "F-014", "action": "changed", "ids": ["tc_067"], "note": "Part III 輸入改寫同 F-011。PTEP 部分不改判：i1065sk1.pdf Box 6a 明定 PTEP 部分可排除、不列入 line 3b，本題 PTEP 214.60 小於該 K-1 一般股利 927.35，是原文支持的正常情況；Schedule K-3 Part V 只是說明如何決定該金額，不構成可疑。已在 has_warning derivation 補上 PTEP 的判斷與引用。has_warning 維持 false，金額預期不變。"}
+]

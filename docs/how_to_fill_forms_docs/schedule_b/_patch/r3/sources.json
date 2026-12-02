@@ -1,0 +1,47 @@
+[
+  {
+    "file": "f1040sb--2025.pdf",
+    "title": "Schedule B (Form 1040) 2025",
+    "tax_year": 2025
+  },
+  {
+    "file": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf",
+    "title": "Instructions for Schedule B (Form 1040) (2025)",
+    "tax_year": 2025
+  },
+  {
+    "file": "f1099int.pdf",
+    "title": "Form 1099-INT (Rev. January 2024)",
+    "tax_year": null
+  },
+  {
+    "file": "i1099int.pdf",
+    "title": "Instructions for Forms 1099-INT and 1099-OID (Rev. 01-2024)",
+    "tax_year": null
+  },
+  {
+    "file": "f1099div.pdf",
+    "title": "Form 1099-DIV (Rev. January 2024)",
+    "tax_year": null
+  },
+  {
+    "file": "i1099div.pdf",
+    "title": "Instructions for Form 1099-DIV (Rev. 01-2024)",
+    "tax_year": null
+  },
+  {
+    "file": "i1065sk1.pdf",
+    "title": "Partner's Instructions for Schedule K-1 (Form 1065) (2025)",
+    "tax_year": 2025
+  },
+  {
+    "file": "i1120ssk.pdf",
+    "title": "Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025)",
+    "tax_year": 2025
+  },
+  {
+    "file": "i1041sk1.pdf",
+    "title": "Instructions for Schedule K-1 (Form 1041) for a Beneficiary (2025)",
+    "tax_year": 2025
+  }
+]

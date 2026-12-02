@@ -1,0 +1,6 @@
+{
+  "id": "foreign_tax_paid",
+  "description": "境外稅額與國家（1099-INT box 6、7；1099-DIV box 7、8）；Schedule K-1 (Form 1065) box 16 與 Schedule K-3、Schedule K-1 (Form 1120-S) 境外交易碼 Foreign taxes paid or accrued 的境外稅額。",
+  "reason": "f1099int.pdf Box 6: \"You may be able to claim this tax as a deduction or a credit on your Form 1040 or 1040-SR.\"；i1120ssk.pdf Code F: \"Foreign taxes paid or accrued.\"（依 Form 1116 申報抵減）",
+  "routes_to": "form_1116"
+}

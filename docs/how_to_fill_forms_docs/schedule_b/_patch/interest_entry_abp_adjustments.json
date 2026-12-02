@@ -1,0 +1,16 @@
+{
+  "id": "interest_entry_abp_adjustments",
+  "type": "array<number>",
+  "description": "interest_income_entries 每一筆的應稅債券溢價攤銷減少額（ABP Adjustment），順序與 interest_income_entries 相同。",
+  "depends_on": {
+    "raw_inputs": [
+      "interest_income_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "對 interest_income_entries 的第 i 筆（屬性為 null 時以 0 計）（form_type 一律去除前後空白後，以區分大小寫的完全比對判斷是否為 \"1099-INT\" 或 \"1099-OID\"；例如 \"1099-int\" 不算 \"1099-INT\"）：form_type 為 \"1099-INT\" 時，第 i 個值 = min(int_box11_bond_premium, int_box1_interest_income) + min(int_box12_treasury_bond_premium, int_box3_savings_bond_treasury_interest) + taxpayer_abp_adjustment。form_type 為 \"1099-OID\" 時，第 i 個值 = （oid_box2_is_tax_exempt 為 true 時 0，否則 min(oid_box10_bond_premium, oid_box2_other_periodic_interest)）+ taxpayer_abp_adjustment。 form_type 不是這兩者時，第 i 個值為 0（taxpayer_abp_adjustment 也不計入）。",
+  "provenance": "pretrained_knowledge"
+}

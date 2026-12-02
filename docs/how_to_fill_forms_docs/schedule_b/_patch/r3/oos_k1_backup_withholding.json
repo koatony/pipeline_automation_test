@@ -1,0 +1,6 @@
+{
+  "id": "k1_backup_withholding",
+  "description": "Schedule K-1 的預扣稅款：Schedule K-1 (Form 1065) code O、Schedule K-1 (Form 1120-S) box 13 code O、Schedule K-1 (Form 1041) box 13 code B。",
+  "reason": "i1065sk1.pdf／i1120ssk.pdf Code O: \"Include this amount in the total you enter on Form 1040 or 1040-SR, line 25c\"；i1041sk1.pdf Box 13 Code B: \"Include this amount on line 25c of your Form 1040 or 1040-SR\"",
+  "routes_to": "form_1040.line_25c"
+}

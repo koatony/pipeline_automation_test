@@ -1,0 +1,92 @@
+{
+  "schedule": "schedule_b",
+  "round": 1,
+  "draft_version": "v1",
+  "draft_revision": 1,
+  "status": "needs_fix",
+  "next_fix_layer": "draft",
+  "counts": { "blocking": 1, "dispute": 1, "convention_gap": 1 },
+  "findings": [
+    {
+      "id": "F-001",
+      "source": "test:tc_046",
+      "rule_ids": ["LINE_3_EXCEEDS_LINE_2", "line_3_excludable_savings_bond_interest"],
+      "verdict": "dispute",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 3: \"If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses ... you may be able to exclude part or all of the interest on those bonds. See Form 8815\"；f1099int.pdf Box 3 只說明 box 3 含 U.S. Savings Bonds 利息。來源沒有規定 Form 8815 排除額必須對應 1099-INT box 3 金額，也沒有要求為此發警告；測試題此值標 pretrained_knowledge。C 的 validation_issues 為空（所有選填輸入都有明確提供，沒有 ASSUMED_DEFAULT）。",
+      "T": true,
+      "D": false,
+      "C": false,
+      "d_derivation": "草稿 validations 中與 Form 8815 相關的只有 LINE_3_EXCEEDS_LINE_2（line 3 > line 2）與 NEGATIVE_FORM_8815_EXCLUSION（form_8815.line_14 < 0）。line_2 = 1688.24（1099-INT box 1）+ 83.17（無表單利息）= 1771.41；line_3 = 305.12，不大於 line_2；form_8815.line_14 不為負。其他 warning：TAXPAYER_COMPUTED_ADJUSTMENT、BOND_PREMIUM/TIPS（皆為 0）、SELLER_FINANCED_BUYER_INFO_MISSING（is_seller_financed_residence 為 false）、FBAR_COUNTRIES_WITHOUT_REQUIREMENT（line_7a_q2 為 Yes）、重複檢查（只有一筆）皆不成立；所有選填輸入都有提供且不等於預設值或條件不成立，不發 ASSUMED_DEFAULT。草稿沒有「有 8815 排除額但沒有 box 3 利息」的檢查，故 has_warning = false。"
+    },
+    {
+      "id": "F-002",
+      "source": "ambiguity:A-001",
+      "rule_ids": ["INVALID_INTEREST_FORM_TYPE", "interest_entry_gross_amounts", "interest_entry_abp_adjustments", "interest_entry_oid_adjustments", "bond_premium_excess_total"],
+      "verdict": "draft_gap",
+      "blocking": true,
+      "assigned_to": "doc-agent",
+      "evidence": "INVALID_INTEREST_FORM_TYPE 條件只寫「form_type 去除前後空白後不是 \"1099-INT\" 也不是 \"1099-OID\"」，沒說比對是否區分大小寫（決定小寫寫法是否被擋）；interest_entry_gross_amounts、interest_entry_abp_adjustments、interest_entry_oid_adjustments 只定義 1099-INT／1099-OID 兩種情況，form_type 不符時該筆的值未定義（只有 bond_premium_excess_total 寫了「其他取 0」）。來源文件沒有相關原文（這是資料完整性檢查，missing_source 也標「無」）。"
+    },
+    {
+      "id": "F-003",
+      "source": "ambiguity:A-005",
+      "rule_ids": ["fbar_foreign_countries", "line_7b_fbar_countries"],
+      "verdict": "convention_gap",
+      "blocking": false,
+      "assigned_to": "user",
+      "evidence": "input_conventions.md C-5 只規定物件清單的元素（null 或非物件 → INVALID_TYPE）；array<string> 的元素為 null、空字串或空白字串時怎麼處理沒有通則。coder 比照 C-5 發 INVALID_TYPE（blocking）。這只影響值怎麼辨認，不改變稅務規則，分類為 format 正確。",
+      "suggested_convention": "C-5 補一條：純量清單（如 array<string>、array<number>）的元素是 null、空字串或只含空白、或型別不符時，一律 INVALID_TYPE（blocking），id 為 `<input_id>[i]`，不可以靜默略過；字串元素去除前後空白後使用。"
+    },
+    {
+      "id": "F-004",
+      "source": "ambiguity:A-002",
+      "rule_ids": ["LINE_3_EXCEEDS_LINE_2", "ENTRY_REDUCTIONS_EXCEED_INTEREST"],
+      "verdict": "no_action",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "照字面比較只會在已被 ENTRY_REDUCTIONS_EXCEED_INTEREST 擋下時多一筆 blocking，不影響結果。"
+    },
+    {
+      "id": "F-005",
+      "source": "ambiguity:A-003",
+      "rule_ids": ["NEGATIVE_AMOUNT", "INVALID_INTEREST_FORM_TYPE", "ENTRY_REDUCTIONS_EXCEED_INTEREST", "LINE_3_EXCEEDS_LINE_2", "FBAR_COUNTRIES_MISSING"],
+      "verdict": "no_action",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "驗證執行時機與被擋下時的輸出形狀，coder 的做法符合 C-8 第 5 點，不影響結果。"
+    },
+    {
+      "id": "F-006",
+      "source": "ambiguity:A-004",
+      "rule_ids": ["ENTRY_REDUCTIONS_EXCEED_INTEREST", "OID_ADJUSTMENT_EXCEEDS_OID", "INTEREST_BOX_FORM_MISMATCH", "TAXPAYER_COMPUTED_ADJUSTMENT", "DIVIDEND_NOMINEE_EXCEEDS_AMOUNT", "SELLER_FINANCED_BUYER_INFO_MISSING", "FBAR_COUNTRIES_MISSING", "BOND_PREMIUM_EXCEEDS_INTEREST", "TIPS_DEFLATION_EXCEEDS_INTEREST"],
+      "verdict": "no_action",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "驗證的 id 與發出次數只影響訊息呈現，不影響 is_blocked、has_warning 或金額。"
+    },
+    {
+      "id": "F-007",
+      "source": "ambiguity:A-006",
+      "rule_ids": ["line_3_excludable_savings_bond_interest"],
+      "verdict": "no_action",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "pending_external_dependencies 的列法只影響輸出形狀，不影響結果。"
+    },
+    {
+      "id": "F-008",
+      "source": "ambiguity:A-007",
+      "rule_ids": ["fbar_filing_required", "fbar_foreign_countries"],
+      "verdict": "no_action",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "以代入預設值後的值判斷 confirm_when，符合 C-8 第 5 點「依計算結果判斷」，實跑空值與明確值結果一致。"
+    }
+  ],
+  "notes": [
+    "抽查程式（calculators、validators、processors）對照草稿全部 derived_objects、result_fields、validations，未發現不符、草稿外的特例或寫死的常數；7 個選填輸入空值與明確值實跑結果一致。",
+    "草稿 missing_source 有 15 筆 pending，其中多筆是 pretrained_knowledge 的驗證，使用者可考慮是否補來源。"
+  ]
+}

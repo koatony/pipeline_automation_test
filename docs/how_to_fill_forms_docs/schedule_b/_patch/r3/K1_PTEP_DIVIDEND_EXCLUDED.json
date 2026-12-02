@@ -1,0 +1,16 @@
+{
+  "id": "K1_PTEP_DIVIDEND_EXCLUDED",
+  "severity": "warning",
+  "condition": "任一 schedule_k1_entries[i].ptep_dividend_amount > 0。提示：已從該 K-1 的一般股利排除 PTEP 金額，請確認金額依 Schedule K-3 Part V 或自己的 PTEP 帳戶判定。以 schedule_k1_entries[i].ptep_dividend_amount 為 id 報告。",
+  "depends_on": {
+    "raw_inputs": [
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "provenance": "cited",
+  "citation": "i1065sk1.pdf Box 6a: \"Use Schedule K-3, Part V, to determine your share of distributions by foreign corporations to the partnership that are attributable to PTEP in your annual PTEP accounts\"；i1120ssk.pdf Box 5a: \"You will need to determine the amount of the ordinary dividends that are attributable to PTEP in your annual PTEP accounts.\""
+}

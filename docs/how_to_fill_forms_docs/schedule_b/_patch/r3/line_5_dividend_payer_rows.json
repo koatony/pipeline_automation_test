@@ -1,0 +1,21 @@
+{
+  "id": "line_5_dividend_payer_rows",
+  "type": "array<object{row_type: string, label: string, amount: number}>",
+  "depends_on": {
+    "raw_inputs": [
+      "ordinary_dividend_entries",
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [
+      "dividend_subtotal",
+      "dividend_nominee_total",
+      "k1_dividend_listed_amounts"
+    ],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "formula": "依下列順序輸出各列，amount 依 C-6 輸出：(1) ordinary_dividend_entries 的每一筆，依輸入順序：row_type=\"payer\"，label=payer_name，amount=box1a_ordinary_dividends（null 以 0 計）。(2) schedule_k1_entries 的每一筆中，k1_dividend_listed_amounts 對應值 > 0 者，依輸入順序：row_type=\"payer\"，label=entity_name，amount=k1_dividend_listed_amounts 的對應值。(3) dividend_nominee_total > 0 時，輸出 row_type=\"subtotal\"，label=\"Subtotal\"，amount=dividend_subtotal；再輸出 row_type=\"adjustment\"，label=\"Nominee Distribution\"，amount=dividend_nominee_total 的負數。dividend_nominee_total 為 0 時不輸出這兩列。沒有任何列時輸出 []。",
+  "provenance": "cited",
+  "citation": "f1040sb--2025.pdf Line 5: \"List name of payer\"; Note: \"If you received a Form 1099-DIV or substitute statement from a brokerage firm, list the firm's name as the payer and enter the ordinary dividends shown on that form.\"; Instructions for Schedule B Part II Nominees: \"Under your last entry on line 5, put a subtotal of all ordinary dividends listed on line 5. Below this subtotal, enter 'Nominee Distribution'\"；i1065sk1.pdf Box 6a: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. ... Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.\"；i1120ssk.pdf Box 5a: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. The amount in box 5a may be attributable to previously taxed earnings and profits (PTEP) ... You will need to determine the amount of the ordinary dividends that are attributable to PTEP\"；i1041sk1.pdf Box 2a: \"This amount is reported on line 3b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part II, line 5, if applicable.\""
+}

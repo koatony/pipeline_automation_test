@@ -1,0 +1,6 @@
+{
+  "id": "k1_dividends_received_deduction_statement",
+  "description": "Schedule K-1 (Form 1065) 附表列出的 section 243／245／245A 股利收入扣除資格與混合股利資訊。",
+  "reason": "這些是公司股東才可主張的股利收入扣除資訊（判斷依據：IRC §243、§245、§245A 只適用於公司）；個人合夥人照列 box 6a 一般股利，不另作扣除。i1065sk1.pdf Box 6b: \"The partnership attached a statement ... identifying the dividends included in box 6a or 6b that are: Eligible for the deduction for dividends received under section 243(a), (b), or (c) ...\"",
+  "routes_to": "none"
+}

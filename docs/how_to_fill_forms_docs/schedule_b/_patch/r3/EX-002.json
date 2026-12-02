@@ -1,0 +1,138 @@
+{
+  "id": "EX-002",
+  "title": "債券溢價超過利息、TIPS 通縮超過利息、外國信託",
+  "inputs": {
+    "taxpayer_name": "Jordan Lee",
+    "taxpayer_ssn": "111-22-3333",
+    "tax_year": 2025,
+    "interest_income_entries": [
+      {
+        "payer_name": "Bond Broker",
+        "form_type": "1099-INT",
+        "account_number": "A-1",
+        "int_box1_interest_income": "10.00",
+        "int_box3_savings_bond_treasury_interest": null,
+        "int_box10_market_discount": null,
+        "int_box11_bond_premium": "15.00",
+        "int_box12_treasury_bond_premium": null,
+        "oid_box1_original_issue_discount": null,
+        "oid_box2_other_periodic_interest": null,
+        "oid_box2_is_tax_exempt": null,
+        "oid_box5_market_discount": null,
+        "oid_box6_acquisition_premium": null,
+        "oid_box8_treasury_oid": null,
+        "oid_box10_bond_premium": null,
+        "nominee_amount": null,
+        "accrued_interest_paid": null,
+        "taxpayer_abp_adjustment": null,
+        "taxpayer_oid_adjustment": null
+      },
+      {
+        "payer_name": "Treasury Direct Broker",
+        "form_type": "1099-OID",
+        "account_number": "T-9",
+        "int_box1_interest_income": null,
+        "int_box3_savings_bond_treasury_interest": null,
+        "int_box10_market_discount": null,
+        "int_box11_bond_premium": null,
+        "int_box12_treasury_bond_premium": null,
+        "oid_box1_original_issue_discount": null,
+        "oid_box2_other_periodic_interest": "25.00",
+        "oid_box2_is_tax_exempt": false,
+        "oid_box5_market_discount": null,
+        "oid_box6_acquisition_premium": null,
+        "oid_box8_treasury_oid": "-40.00",
+        "oid_box10_bond_premium": null,
+        "nominee_amount": null,
+        "accrued_interest_paid": null,
+        "taxpayer_abp_adjustment": null,
+        "taxpayer_oid_adjustment": null
+      }
+    ],
+    "interest_without_form_entries": [],
+    "ordinary_dividend_entries": [],
+    "has_foreign_financial_account": false,
+    "fbar_filing_required": false,
+    "fbar_foreign_countries": [],
+    "foreign_trust_distribution_or_grantor_or_transferor": true,
+    "schedule_k1_entries": []
+  },
+  "external_results": null,
+  "expected": {
+    "derived_objects": {
+      "interest_entry_gross_amounts": [
+        "10.00",
+        "-15.00"
+      ],
+      "interest_entry_listed_amounts": [
+        "10.00",
+        "0.00"
+      ],
+      "tips_deflation_excess_total": "15.00",
+      "interest_entry_abp_adjustments": [
+        "10.00",
+        "0.00"
+      ],
+      "bond_premium_excess_total": "5.00",
+      "interest_entry_oid_adjustments": [
+        "0.00",
+        "0.00"
+      ],
+      "seller_financed_interest_total": "0.00",
+      "other_interest_without_form_total": "0.00",
+      "line_1_subtotal": "10.00",
+      "interest_nominee_total": "0.00",
+      "accrued_interest_total": "0.00",
+      "oid_adjustment_total": "0.00",
+      "abp_adjustment_total": "10.00",
+      "dividend_subtotal": "0.00",
+      "dividend_nominee_total": "0.00",
+      "part_iii_required": true,
+      "schedule_b_required": true,
+      "k1_interest_total": "0.00",
+      "k1_dividend_listed_amounts": [],
+      "k1_dividend_total": "0.00"
+    },
+    "result_fields": {
+      "line_1_interest_payer_rows": [
+        {
+          "row_type": "payer",
+          "label": "Bond Broker",
+          "amount": "10.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "payer",
+          "label": "Treasury Direct Broker",
+          "amount": "0.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "subtotal",
+          "label": "Subtotal",
+          "amount": "10.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "adjustment",
+          "label": "ABP Adjustment",
+          "amount": "-10.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        }
+      ],
+      "line_2_interest_total": "0.00",
+      "line_3_excludable_savings_bond_interest": "0.00",
+      "line_4_taxable_interest": "0.00",
+      "line_5_dividend_payer_rows": [],
+      "line_6_ordinary_dividends": "0.00",
+      "line_7a_q1_foreign_account": "No",
+      "line_7a_q2_fbar_required": null,
+      "line_7b_fbar_countries": [],
+      "line_8_foreign_trust": "Yes"
+    }
+  }
+}

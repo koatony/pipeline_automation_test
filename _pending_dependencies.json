@@ -1,0 +1,16 @@
+{
+  "form_8815": [
+    {
+      "dependent": "schedule_b",
+      "id": "line_3_excludable_savings_bond_interest",
+      "expected_schema": {
+        "form_8815.line_14": {
+          "type": "number",
+          "description": "Form 8815 line 14 Excludable savings bond interest，非負金額"
+        }
+      },
+      "placeholder_default": 0,
+      "status": "placeholder"
+    }
+  ]
+}

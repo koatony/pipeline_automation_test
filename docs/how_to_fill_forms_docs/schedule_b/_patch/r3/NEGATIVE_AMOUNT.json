@@ -1,0 +1,18 @@
+{
+  "id": "NEGATIVE_AMOUNT",
+  "severity": "blocking",
+  "condition": "下列任一金額 < 0（null 不觸發）：interest_income_entries[i] 的 int_box1_interest_income、int_box3_savings_bond_treasury_interest、int_box10_market_discount、int_box11_bond_premium、int_box12_treasury_bond_premium、oid_box1_original_issue_discount、oid_box2_other_periodic_interest、oid_box5_market_discount、oid_box6_acquisition_premium、oid_box10_bond_premium、nominee_amount、accrued_interest_paid、taxpayer_abp_adjustment、taxpayer_oid_adjustment（oid_box8_treasury_oid 可為負，不檢查）；interest_without_form_entries[i].amount；ordinary_dividend_entries[i] 的 box1a_ordinary_dividends、nominee_amount；schedule_k1_entries[i] 的 interest_income、ordinary_dividends、ptep_dividend_amount。每個違規屬性以路徑 id 各報一次。",
+  "depends_on": {
+    "raw_inputs": [
+      "interest_income_entries",
+      "interest_without_form_entries",
+      "ordinary_dividend_entries",
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "provenance": "pretrained_knowledge"
+}

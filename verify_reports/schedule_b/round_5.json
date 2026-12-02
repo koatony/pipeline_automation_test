@@ -1,0 +1,47 @@
+{
+  "schedule": "schedule_b",
+  "round": 5,
+  "draft_version": "v1",
+  "draft_revision": 3,
+  "status": "needs_fix",
+  "next_fix_layer": "draft",
+  "counts": {
+    "blocking": 1,
+    "dispute": 1,
+    "convention_gap": 0
+  },
+  "findings": [
+    {
+      "id": "F-022",
+      "source": "change_review",
+      "rule_ids": [
+        "K1_PTEP_DIVIDEND_EXCLUDED"
+      ],
+      "verdict": "draft_bug",
+      "blocking": true,
+      "assigned_to": "doc-agent",
+      "evidence": "decisions/schedule_b.md 開頭規定 doc-agent「必須照做，並在範圍聲明裡列出採用了哪些」；新增的 D-003（K-1 股利排除 PTEP 時保留 K1_PTEP_DIVIDEND_EXCLUDED 確認警告）未列入 schema 的 scope_statement，目前只列 D-001、D-002（schema revision 3 修改時間早於 D-003）。規則本身已是 warning，內容符合 D-003，只缺聲明。"
+    },
+    {
+      "id": "F-023",
+      "source": "test:tc_046",
+      "rule_ids": [
+        "LINE_3_EXCEEDS_LINE_2",
+        "line_3_excludable_savings_bond_interest"
+      ],
+      "verdict": "dispute",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "（延續 F-020，本輪草稿與 tc_046 皆未改）Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 3: \"If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 ... you may be able to exclude part or all of the interest on those bonds. See Form 8815\"；來源沒有要求 Form 8815 排除額對應 1099-INT box 3 或為此發警告；測試題此值標 pretrained_knowledge。",
+      "T": true,
+      "D": false,
+      "C": false,
+      "d_derivation": "line_1 小計 = 1688.24 + 83.17 = 1771.41，無扣減，line_2 = 1771.41；line_3 = 305.12 不大於 line_2，LINE_3_EXCEEDS_LINE_2 不成立；form_8815.line_14 不為負。Part III 輸入皆為明確非預設值、interest_without_form_entries 非空，不發 ASSUMED_DEFAULT。草稿沒有「有 8815 排除額但無 box 3 利息」的檢查，has_warning = false。"
+    }
+  ],
+  "notes": [
+    "改動 #23（tc_067 has_warning 改為 true）依使用者裁決 D-003，只改這一個預期值，不是偷渡；tc_067 本輪通過。",
+    "改動 #24（移除 A-005）已實跑驗證：fbar_foreign_countries 元素為 null、空字串、空白、非字串時都發 INVALID_TYPE blocking，id 為 fbar_foreign_countries[0]，有效元素去除前後空白，符合新 C-5。",
+    "程式與 schema 的修改時間都早於 round_3 報告，先前的程式抽查與 required:false 雙跑結論仍適用；A-002/A-003/A-004/A-006/A-007/A-008 內容未變，不再重列。"
+  ]
+}

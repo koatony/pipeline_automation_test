@@ -1,0 +1,143 @@
+{
+  "schedule": "schedule_b",
+  "round": 3,
+  "draft_version": "v1",
+  "draft_revision": 3,
+  "status": "needs_fix",
+  "next_fix_layer": "tests",
+  "counts": {
+    "blocking": 4,
+    "dispute": 1,
+    "convention_gap": 1
+  },
+  "findings": [
+    {
+      "id": "F-011",
+      "source": "test:tc_060",
+      "rule_ids": [
+        "has_foreign_financial_account",
+        "foreign_trust_distribution_or_grantor_or_transferor"
+      ],
+      "verdict": "test_bug",
+      "blocking": true,
+      "assigned_to": "test-agent",
+      "evidence": "prompts/input_conventions.md C-8 第 3 點：「這個輸入是空值，或等於 `value`（例如明確的 `[]`、`false`），而且 `confirm_when` 成立時，發出內建 warning `ASSUMED_DEFAULT`……系統不分辨『沒提到』和『明確說沒有』，兩者都提示」；prompts/test_agent.md 第 53 行：「非必填的輸入省略、寫 null、或寫成它的 `when_missing.value`，三者結果相同……`confirm_when` 不是 \"never\" 且成立時，會發出請納稅人確認的警告（has_warning: true）」。草稿這兩個輸入 when_missing.value=false、confirm_when=\"always\"（境外帳戶、外國信託無第三方表單，符合 C-8 第 2 點）。測試題 has_warning 標 cited，但所附原文（K-1 box 說明、Schedule B Line 1/Line 2/Line 4）只規定金額怎麼列，與是否提示無關，不支持「不應警告」。爭議是系統確認提示機制而非稅務規則，依所有 agent 共用、且優先於草稿的通則裁決，支持草稿。C 的 validation_issues 只有這兩筆 ASSUMED_DEFAULT。",
+      "T": false,
+      "D": true,
+      "C": true,
+      "d_derivation": "草稿 inputs：has_foreign_financial_account 與 foreign_trust_distribution_or_grantor_or_transferor 的 when_missing 為 value=false、confirm_when=\"always\"。本題兩者都明確給 false，等於 value，依 C-8 第 3 點各發一次 ASSUMED_DEFAULT（warning）。interest_without_form_entries 有一筆非空，不等於 []，不發。schedule_k1_entries confirm_when=\"never\"，不發。其餘 warning（TAXPAYER_COMPUTED_ADJUSTMENT、BOND_PREMIUM/TIPS 超額、SELLER_FINANCED_BUYER_INFO_MISSING、FBAR 類、兩條重複警告、K1_PTEP_ON_ESTATE_TRUST_K1）條件皆不成立；blocking 規則皆不成立。故 is_blocked=false、has_warning=true。"
+    },
+    {
+      "id": "F-012",
+      "source": "test:tc_061",
+      "rule_ids": [
+        "has_foreign_financial_account",
+        "foreign_trust_distribution_or_grantor_or_transferor"
+      ],
+      "verdict": "test_bug",
+      "blocking": true,
+      "assigned_to": "test-agent",
+      "evidence": "prompts/input_conventions.md C-8 第 3 點：「這個輸入是空值，或等於 `value`（例如明確的 `[]`、`false`），而且 `confirm_when` 成立時，發出內建 warning `ASSUMED_DEFAULT`……系統不分辨『沒提到』和『明確說沒有』，兩者都提示」；prompts/test_agent.md 第 53 行：「非必填的輸入省略、寫 null、或寫成它的 `when_missing.value`，三者結果相同……`confirm_when` 不是 \"never\" 且成立時，會發出請納稅人確認的警告（has_warning: true）」。草稿這兩個輸入 when_missing.value=false、confirm_when=\"always\"（境外帳戶、外國信託無第三方表單，符合 C-8 第 2 點）。測試題 has_warning 標 cited，但所附原文（K-1 box 說明、Schedule B Line 1/Line 2/Line 4）只規定金額怎麼列，與是否提示無關，不支持「不應警告」。爭議是系統確認提示機制而非稅務規則，依所有 agent 共用、且優先於草稿的通則裁決，支持草稿。C 的 validation_issues 只有這兩筆 ASSUMED_DEFAULT。",
+      "T": false,
+      "D": true,
+      "C": true,
+      "d_derivation": "草稿 inputs：has_foreign_financial_account 與 foreign_trust_distribution_or_grantor_or_transferor 的 when_missing 為 value=false、confirm_when=\"always\"。本題兩者都明確給 false，等於 value，依 C-8 第 3 點各發一次 ASSUMED_DEFAULT（warning）。interest_without_form_entries 有一筆非空，不等於 []，不發。schedule_k1_entries confirm_when=\"never\"，不發。其餘 warning（TAXPAYER_COMPUTED_ADJUSTMENT、BOND_PREMIUM/TIPS 超額、SELLER_FINANCED_BUYER_INFO_MISSING、FBAR 類、兩條重複警告、K1_PTEP_ON_ESTATE_TRUST_K1）條件皆不成立；blocking 規則皆不成立。故 is_blocked=false、has_warning=true。"
+    },
+    {
+      "id": "F-013",
+      "source": "test:tc_062",
+      "rule_ids": [
+        "has_foreign_financial_account",
+        "foreign_trust_distribution_or_grantor_or_transferor"
+      ],
+      "verdict": "test_bug",
+      "blocking": true,
+      "assigned_to": "test-agent",
+      "evidence": "prompts/input_conventions.md C-8 第 3 點：「這個輸入是空值，或等於 `value`（例如明確的 `[]`、`false`），而且 `confirm_when` 成立時，發出內建 warning `ASSUMED_DEFAULT`……系統不分辨『沒提到』和『明確說沒有』，兩者都提示」；prompts/test_agent.md 第 53 行：「非必填的輸入省略、寫 null、或寫成它的 `when_missing.value`，三者結果相同……`confirm_when` 不是 \"never\" 且成立時，會發出請納稅人確認的警告（has_warning: true）」。草稿這兩個輸入 when_missing.value=false、confirm_when=\"always\"（境外帳戶、外國信託無第三方表單，符合 C-8 第 2 點）。測試題 has_warning 標 cited，但所附原文（K-1 box 說明、Schedule B Line 1/Line 2/Line 4）只規定金額怎麼列，與是否提示無關，不支持「不應警告」。爭議是系統確認提示機制而非稅務規則，依所有 agent 共用、且優先於草稿的通則裁決，支持草稿。C 的 validation_issues 只有這兩筆 ASSUMED_DEFAULT。",
+      "T": false,
+      "D": true,
+      "C": true,
+      "d_derivation": "草稿 inputs：has_foreign_financial_account 與 foreign_trust_distribution_or_grantor_or_transferor 的 when_missing 為 value=false、confirm_when=\"always\"。本題兩者都明確給 false，等於 value，依 C-8 第 3 點各發一次 ASSUMED_DEFAULT（warning）。interest_without_form_entries 有一筆非空，不等於 []，不發。schedule_k1_entries confirm_when=\"never\"，不發。其餘 warning（TAXPAYER_COMPUTED_ADJUSTMENT、BOND_PREMIUM/TIPS 超額、SELLER_FINANCED_BUYER_INFO_MISSING、FBAR 類、兩條重複警告、K1_PTEP_ON_ESTATE_TRUST_K1）條件皆不成立；blocking 規則皆不成立。故 is_blocked=false、has_warning=true。"
+    },
+    {
+      "id": "F-014",
+      "source": "test:tc_067",
+      "rule_ids": [
+        "has_foreign_financial_account",
+        "foreign_trust_distribution_or_grantor_or_transferor",
+        "K1_PTEP_DIVIDEND_EXCLUDED"
+      ],
+      "verdict": "test_bug",
+      "blocking": true,
+      "assigned_to": "test-agent",
+      "evidence": "prompts/input_conventions.md C-8 第 3 點：「這個輸入是空值，或等於 `value`（例如明確的 `[]`、`false`），而且 `confirm_when` 成立時，發出內建 warning `ASSUMED_DEFAULT`……系統不分辨『沒提到』和『明確說沒有』，兩者都提示」；prompts/test_agent.md 第 53 行：「非必填的輸入省略、寫 null、或寫成它的 `when_missing.value`，三者結果相同……`confirm_when` 不是 \"never\" 且成立時，會發出請納稅人確認的警告（has_warning: true）」。草稿這兩個輸入 when_missing.value=false、confirm_when=\"always\"（境外帳戶、外國信託無第三方表單，符合 C-8 第 2 點）。測試題 has_warning 標 cited，但所附原文（K-1 box 說明、Schedule B Line 1/Line 2/Line 4）只規定金額怎麼列，與是否提示無關，不支持「不應警告」。爭議是系統確認提示機制而非稅務規則，依所有 agent 共用、且優先於草稿的通則裁決，支持草稿。另外本題含 Form 1065 K-1 的 PTEP 排除額，C 也發了 K1_PTEP_DIVIDEND_EXCLUDED（warning）；草稿此條為 cited，i1065sk1.pdf Box 6a：「Use Schedule K-3, Part V, to determine your share of distributions by foreign corporations to the partnership that are attributable to PTEP in your annual PTEP accounts」，測試題的引用未處理 PTEP 排除是否應提示，同樣不支持「完全正常」。",
+      "T": false,
+      "D": true,
+      "C": true,
+      "d_derivation": "草稿 inputs：has_foreign_financial_account 與 foreign_trust_distribution_or_grantor_or_transferor 的 when_missing 為 value=false、confirm_when=\"always\"。本題兩者都明確給 false，等於 value，依 C-8 第 3 點各發一次 ASSUMED_DEFAULT（warning）。interest_without_form_entries 有一筆非空，不等於 []，不發。schedule_k1_entries confirm_when=\"never\"，不發。K1_PTEP_DIVIDEND_EXCLUDED：schedule_k1_entries[0].ptep_dividend_amount=214.6 > 0，成立，發一次 warning；K1_PTEP_EXCEEDS_DIVIDENDS：214.6 不大於 927.35，不成立。其餘 warning（TAXPAYER_COMPUTED_ADJUSTMENT、BOND_PREMIUM/TIPS 超額、SELLER_FINANCED_BUYER_INFO_MISSING、FBAR 類、兩條重複警告、K1_PTEP_ON_ESTATE_TRUST_K1）條件皆不成立；blocking 規則皆不成立。故 is_blocked=false、has_warning=true。"
+    },
+    {
+      "id": "F-015",
+      "source": "test:tc_046",
+      "rule_ids": [
+        "LINE_3_EXCEEDS_LINE_2",
+        "line_3_excludable_savings_bond_interest"
+      ],
+      "verdict": "dispute",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "（延續 F-009）Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 3: \"If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses ... you may be able to exclude part or all of the interest on those bonds. See Form 8815\"；來源沒有規定 Form 8815 排除額必須對應 1099-INT box 3 金額，也沒有要求為此發警告；測試題此值標 pretrained_knowledge。r3 改動只新增 K-1，本題未提供 K-1，裁決不變。",
+      "T": true,
+      "D": false,
+      "C": false,
+      "d_derivation": "與 Form 8815 相關的驗證只有 LINE_3_EXCEEDS_LINE_2（line 3 > line 2）與 NEGATIVE_FORM_8815_EXCLUSION。line_1_subtotal = 1688.24 + 83.17 + k1_interest_total 0 = 1771.41，無扣減，line_2 = 1771.41；line_3 = 305.12 不大於 line_2，form_8815.line_14 不為負。其他 warning 皆不成立；選填輸入都明確給非預設值（Part III 兩題為 true、interest_without_form_entries 非空），schedule_k1_entries confirm_when never，不發 ASSUMED_DEFAULT。草稿沒有「有 8815 排除額但沒有 box 3 利息」的檢查，has_warning = false。"
+    },
+    {
+      "id": "F-016",
+      "source": "ambiguity:A-005",
+      "rule_ids": [
+        "fbar_foreign_countries",
+        "line_7b_fbar_countries"
+      ],
+      "verdict": "convention_gap",
+      "blocking": false,
+      "assigned_to": "user",
+      "evidence": "（延續 F-010，input_conventions.md 仍未補充）C-5 只規定物件清單的元素；array<string> 元素為 null、空字串或空白字串時沒有通則。coder 比照 C-5 發 INVALID_TYPE（blocking）。只影響值怎麼辨認，分類為 format 正確。",
+      "suggested_convention": "C-5 補一條：純量清單（如 array<string>、array<number>）的元素是 null、空字串或只含空白、或型別不符時，一律 INVALID_TYPE（blocking），id 為 `<input_id>[i]`，不可以靜默略過；字串元素去除前後空白後使用。"
+    },
+    {
+      "id": "F-017",
+      "source": "ambiguity:A-008",
+      "rule_ids": [
+        "K1_PTEP_EXCEEDS_DIVIDENDS",
+        "K1_PTEP_DIVIDEND_EXCLUDED",
+        "K1_PTEP_ON_ESTATE_TRUST_K1"
+      ],
+      "verdict": "no_action",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "三條 PTEP 驗證各自照字面發出、不互相抑制，只影響警告清單內容，不影響 is_blocked 與任何金額。"
+    },
+    {
+      "id": "F-018",
+      "source": "ambiguity:A-003",
+      "rule_ids": [
+        "INVALID_K1_FORM_TYPE",
+        "K1_PTEP_EXCEEDS_DIVIDENDS",
+        "K1_PTEP_DIVIDEND_EXCLUDED",
+        "K1_PTEP_ON_ESTATE_TRUST_K1"
+      ],
+      "verdict": "no_action",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "A-003 只把 4 條 K-1 驗證納入既有的「計算後一次執行全部草稿驗證、擋下時結果全為 None」做法，做法本身未變，不影響結果。"
+    }
+  ],
+  "notes": [
+    "F-011–F-014 的爭議是系統確認提示機制而非稅務規則，sources 原文不涉及；裁決依據是所有 agent 共用、優先於草稿的 input_conventions.md C-8 與 test_agent.md 自身說明，使用者若認為應改判 unresolved 可覆核。",
+    "版本一致（ambiguities 與 schema 皆 v1 r3）；r3 的草稿、程式、測試改動都是通用規則，未見個案特例或寫死數值；實跑 K-1 省略／null／明確 []、null 元素、缺 k1_form 或 entity_name、非法與帶空白的 k1_form、字串金額、PTEP 等於與大於股利、1041 帶 PTEP，結果皆符合草稿與通則，Line 1／Line 5 列的順序也與草稿一致。",
+    "schedule_k1_entries 的 when_missing 以 K-1 為第三方表單合理，但 Form 1120-S 的 ptep_dividend_amount 依 i1120ssk.pdf Box 5a 由股東自行判定、K-1 不提供；屬性空值時以 0 計（不排除、偏保守），未開 finding，使用者可考慮是否需要提示。",
+    "missing_source 新增 INVALID_K1_FORM_TYPE、K1_PTEP_EXCEEDS_DIVIDENDS、K1_PTEP_ON_ESTATE_TRUST_K1 三筆 pending，加上既有多筆，使用者可考慮補來源。",
+    "A-002、A-004、A-006、A-007 內容未變，上一輪已列 no_action，不再重列。"
+  ]
+}

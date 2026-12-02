@@ -1,0 +1,17 @@
+{
+  "id": "k1_interest_total",
+  "type": "number",
+  "description": "所有 Schedule K-1 的應稅利息合計（列在 Line 1）。",
+  "depends_on": {
+    "raw_inputs": [
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "加總 schedule_k1_entries 每一筆的 interest_income（null 以 0 計）。",
+  "provenance": "cited",
+  "citation": "i1065sk1.pdf Box 5: \"Report interest income on Form 1040 or 1040-SR, line 2b.\"；i1120ssk.pdf Box 4: \"Report interest income on Form 1040 or 1040-SR, line 2b.\"；i1041sk1.pdf Box 1: \"This amount is reported on line 2b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part I, line 1, if applicable.\""
+}

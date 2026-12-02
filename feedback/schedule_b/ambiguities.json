@@ -1,0 +1,93 @@
+{
+  "schedule": "schedule_b",
+  "draft_version": "v1",
+  "draft_revision": 4,
+  "ambiguities": [
+    {
+      "id": "A-002",
+      "rule_ids": [
+        "LINE_3_EXCEEDS_LINE_2",
+        "ENTRY_REDUCTIONS_EXCEED_INTEREST"
+      ],
+      "kind": "unclear_rule",
+      "category": "tax",
+      "question": "扣減超過利息使 line_2_interest_total 為負時，即使 Form 8815 未接上（line 3 = 0），LINE_3_EXCEEDS_LINE_2 也會依字面成立，形成連帶的重複擋下。",
+      "interpretation_taken": "照字面比較，line 3 > line 2 即發出 LINE_3_EXCEEDS_LINE_2，不論 line 3 是不是 placeholder。",
+      "affects_result": false
+    },
+    {
+      "id": "A-003",
+      "rule_ids": [
+        "NEGATIVE_AMOUNT",
+        "INVALID_INTEREST_FORM_TYPE",
+        "ENTRY_REDUCTIONS_EXCEED_INTEREST",
+        "LINE_3_EXCEEDS_LINE_2",
+        "FBAR_COUNTRIES_MISSING",
+        "INVALID_K1_FORM_TYPE",
+        "K1_PTEP_EXCEEDS_DIVIDENDS",
+        "K1_PTEP_DIVIDEND_EXCLUDED",
+        "K1_PTEP_ON_ESTATE_TRUST_K1"
+      ],
+      "kind": "output_shape",
+      "category": "tax",
+      "question": "草稿驗證有的依賴原始輸入、有的依賴計算結果，沒規定哪些在計算前執行；也沒規定被擋下時 result_fields／derived_objects 輸出什麼。",
+      "interpretation_taken": "只有內建三項（含外部值型別）在計算前擋；沒被內建檢查擋下就完整計算，再一次執行草稿全部驗證（一次回報所有問題）。任何 blocking 時 is_blocked=true，result_fields 與 derived_objects 的每個 id 都輸出 None；內建檢查擋下時草稿驗證一律不執行。",
+      "affects_result": false
+    },
+    {
+      "id": "A-004",
+      "rule_ids": [
+        "ENTRY_REDUCTIONS_EXCEED_INTEREST",
+        "OID_ADJUSTMENT_EXCEEDS_OID",
+        "INTEREST_BOX_FORM_MISMATCH",
+        "TAXPAYER_COMPUTED_ADJUSTMENT",
+        "DIVIDEND_NOMINEE_EXCEEDS_AMOUNT",
+        "SELLER_FINANCED_BUYER_INFO_MISSING",
+        "FBAR_COUNTRIES_MISSING",
+        "BOND_PREMIUM_EXCEEDS_INTEREST",
+        "TIPS_DEFLATION_EXCEEDS_INTEREST"
+      ],
+      "kind": "output_shape",
+      "category": "tax",
+      "question": "除 NEGATIVE_AMOUNT 與兩個重複警告外，草稿沒規定各驗證的 id 與發出次數（例如 TAXPAYER_COMPUTED_ADJUSTMENT 寫「任一」，是整張表一次還是每筆一次）。",
+      "interpretation_taken": "逐筆檢查的驗證每筆違規各發一次，id 用清單元素路徑（如 interest_income_entries[2]）；INVALID_INTEREST_FORM_TYPE 用 [i].form_type；FBAR 類用 fbar_filing_required／fbar_foreign_countries；BOND_PREMIUM／TIPS 用對應 derived id；LINE_3 用 line_3_excludable_savings_bond_interest；NEGATIVE_FORM_8815_EXCLUSION 用 form_8815.line_14。TAXPAYER_COMPUTED_ADJUSTMENT 每筆一次。",
+      "affects_result": false
+    },
+    {
+      "id": "A-006",
+      "rule_ids": [
+        "line_3_excludable_savings_bond_interest"
+      ],
+      "kind": "output_shape",
+      "category": "format",
+      "question": "pending_external_dependencies 在外部值有提供時是否也要列出，以及 id 用結果欄位 id 還是外部 key。",
+      "interpretation_taken": "一律列一筆，id=\"line_3_excludable_savings_bond_interest\"，depends_on_module=\"form_8815\"，未提供時 using_placeholder=true、有提供時 false；內建檢查擋下（未計算）時輸出 []。",
+      "affects_result": false
+    },
+    {
+      "id": "A-007",
+      "rule_ids": [
+        "fbar_filing_required",
+        "fbar_foreign_countries"
+      ],
+      "kind": "unclear_rule",
+      "category": "tax",
+      "question": "confirm_when 條件（例如「has_foreign_financial_account 為 true」）是以使用者原始輸入還是套用預設值後的值判斷，草稿沒明說。",
+      "interpretation_taken": "以空值代入 when_missing.value 後的值判斷；條件語法只解析「<輸入 id> 為 true|false」，無法解析時視為成立（發提示）。",
+      "affects_result": false
+    },
+    {
+      "id": "A-008",
+      "rule_ids": [
+        "K1_PTEP_EXCEEDS_DIVIDENDS",
+        "K1_PTEP_DIVIDEND_EXCLUDED",
+        "K1_PTEP_ON_ESTATE_TRUST_K1"
+      ],
+      "kind": "unclear_rule",
+      "category": "tax",
+      "question": "同一筆 K-1 的 ptep_dividend_amount 可能同時觸發 K1_PTEP_EXCEEDS_DIVIDENDS（blocking）與 K1_PTEP_DIVIDEND_EXCLUDED（warning），Form 1041 時再加 K1_PTEP_ON_ESTATE_TRUST_K1，草稿沒說彼此是否互斥。",
+      "interpretation_taken": "三條各自照字面判斷、各發一次（id 都是 schedule_k1_entries[i].ptep_dividend_amount），不互相抑制。",
+      "affects_result": false
+    }
+  ]
+}

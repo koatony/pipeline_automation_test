@@ -1,0 +1,17 @@
+{
+  "id": "k1_dividend_listed_amounts",
+  "type": "array<number>",
+  "description": "schedule_k1_entries 每一筆實際列在 Line 5 的一般股利（扣除 PTEP 後），順序與 schedule_k1_entries 相同。",
+  "depends_on": {
+    "raw_inputs": [
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "對 schedule_k1_entries 的第 i 筆：值 = ordinary_dividends（null 以 0 計）− ptep_dividend_amount（null 以 0 計）。ptep_dividend_amount 大於 ordinary_dividends 時由 K1_PTEP_EXCEEDS_DIVIDENDS 擋下，不計算。",
+  "provenance": "cited",
+  "citation": "i1065sk1.pdf Box 6a: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. ... Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.\"；i1120ssk.pdf Box 5a: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. The amount in box 5a may be attributable to previously taxed earnings and profits (PTEP) ... You will need to determine the amount of the ordinary dividends that are attributable to PTEP\"；i1041sk1.pdf Box 2a: \"This amount is reported on line 3b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part II, line 5, if applicable.\""
+}

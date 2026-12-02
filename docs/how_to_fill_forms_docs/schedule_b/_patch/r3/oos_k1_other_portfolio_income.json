@@ -1,0 +1,6 @@
+{
+  "id": "k1_other_portfolio_income",
+  "description": "Schedule K-1 (Form 1065) box 11 code A、Schedule K-1 (Form 1120-S) box 10 code A 的其他投資組合收入，以及 Schedule K-1 (Form 1041) box 5 的其他投資組合與非營業收入（不含利息與一般股利）。",
+  "reason": "i1065sk1.pdf Box 11 Code A: \"The partnership will report portfolio income other than interest, ordinary dividend, royalty, and capital gain (loss) income\"；i1041sk1.pdf Box 5: \"royalties, annuities, and other income ... which isn't included in box 1, 2a, ...\"",
+  "routes_to": "schedule_e / schedule_1（依實體附表）"
+}

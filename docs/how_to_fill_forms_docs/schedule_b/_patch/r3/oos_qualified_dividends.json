@@ -1,0 +1,6 @@
+{
+  "id": "qualified_dividends",
+  "description": "合格股利（1099-DIV box 1b；Schedule K-1 (Form 1065) box 6b、Schedule K-1 (Form 1120-S) box 5b、Schedule K-1 (Form 1041) box 2b）。",
+  "reason": "f1099div.pdf Box 1b: \"See the Instructions for Form 1040 for how to determine this amount and where to report.\"；i1065sk1.pdf Box 6b、i1120ssk.pdf Box 5b: \"Report any qualified dividends on Form 1040 or 1040-SR, line 3a.\"；i1041sk1.pdf Box 2b: \"This amount is reported on line 3a of Form 1040 or 1040-SR.\"",
+  "routes_to": "form_1040.line_3a"
+}

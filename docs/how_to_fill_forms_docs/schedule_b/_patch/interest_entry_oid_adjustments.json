@@ -1,0 +1,17 @@
+{
+  "id": "interest_entry_oid_adjustments",
+  "type": "array<number>",
+  "description": "interest_income_entries 每一筆的 OID 減少額（OID Adjustment），順序與 interest_income_entries 相同。",
+  "depends_on": {
+    "raw_inputs": [
+      "interest_income_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "對 interest_income_entries 的第 i 筆（屬性為 null 時以 0 計）（form_type 一律去除前後空白後，以區分大小寫的完全比對判斷是否為 \"1099-INT\" 或 \"1099-OID\"；例如 \"1099-int\" 不算 \"1099-INT\"）：form_type 為 \"1099-OID\" 時，第 i 個值 = oid_box6_acquisition_premium + taxpayer_oid_adjustment；form_type 為 \"1099-INT\" 或不是這兩者時為 0（taxpayer_oid_adjustment 也不計入）。",
+  "provenance": "cited",
+  "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Original issue discount (OID): \"If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees ... But identify the amount to be subtracted as 'OID Adjustment.'\"; i1099int.pdf Box 6. Acquisition Premium: \"enter the amount of premium amortization ... If you reported a net amount of OID in box 1, 8, or 11, as applicable, leave this box blank.\""
+}

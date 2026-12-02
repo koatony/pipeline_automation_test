@@ -1,0 +1,20 @@
+{
+  "id": "line_1_subtotal",
+  "type": "number",
+  "description": "Line 1 所有付款人列的小計（扣減前）。",
+  "depends_on": {
+    "raw_inputs": [],
+    "derived_objects": [
+      "seller_financed_interest_total",
+      "interest_entry_listed_amounts",
+      "other_interest_without_form_total",
+      "k1_interest_total"
+    ],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "line_1_subtotal = seller_financed_interest_total + interest_entry_listed_amounts 所有值的合計 + k1_interest_total + other_interest_without_form_total。",
+  "provenance": "cited",
+  "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Nominees: \"Under your last entry on line 1, put a subtotal of all interest listed on line 1.\""
+}

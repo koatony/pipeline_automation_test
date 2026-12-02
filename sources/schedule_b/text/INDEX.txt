@@ -1,0 +1,10 @@
+text file | pages | characters
+Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt | 6 | 24,917
+f1040sb--2025.pdf.txt | 1 | 4,604
+f1099div.pdf.txt | 6 | 26,060
+f1099int.pdf.txt | 7 | 31,619
+i1041sk1.pdf.txt | 5 | 35,120
+i1065sk1.pdf.txt | 36 | 238,331
+i1099div.pdf.txt | 5 | 35,090
+i1099int.pdf.txt | 8 | 63,628
+i1120ssk.pdf.txt | 21 | 147,121

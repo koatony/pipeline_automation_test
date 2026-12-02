@@ -1,0 +1,228 @@
+{
+  "id": "EX-001",
+  "title": "賣方融資、1099-INT 與 1099-OID 各種扣減、Form 8815 排除、股利名義收款、需申報 FBAR",
+  "inputs": {
+    "taxpayer_name": "Alex Chen",
+    "taxpayer_ssn": "123-45-6789",
+    "tax_year": 2025,
+    "interest_income_entries": [
+      {
+        "payer_name": "First Bank",
+        "form_type": "1099-INT",
+        "account_number": "1001",
+        "int_box1_interest_income": "800.00",
+        "int_box3_savings_bond_treasury_interest": "300.00",
+        "int_box10_market_discount": "50.00",
+        "int_box11_bond_premium": "20.00",
+        "int_box12_treasury_bond_premium": null,
+        "oid_box1_original_issue_discount": null,
+        "oid_box2_other_periodic_interest": null,
+        "oid_box2_is_tax_exempt": null,
+        "oid_box5_market_discount": null,
+        "oid_box6_acquisition_premium": null,
+        "oid_box8_treasury_oid": null,
+        "oid_box10_bond_premium": null,
+        "nominee_amount": "100.00",
+        "accrued_interest_paid": null,
+        "taxpayer_abp_adjustment": null,
+        "taxpayer_oid_adjustment": null
+      },
+      {
+        "payer_name": "Big Brokerage",
+        "form_type": "1099-OID",
+        "account_number": "2002",
+        "int_box1_interest_income": null,
+        "int_box3_savings_bond_treasury_interest": null,
+        "int_box10_market_discount": null,
+        "int_box11_bond_premium": null,
+        "int_box12_treasury_bond_premium": null,
+        "oid_box1_original_issue_discount": "400.00",
+        "oid_box2_other_periodic_interest": "200.00",
+        "oid_box2_is_tax_exempt": false,
+        "oid_box5_market_discount": null,
+        "oid_box6_acquisition_premium": "30.00",
+        "oid_box8_treasury_oid": null,
+        "oid_box10_bond_premium": "10.00",
+        "nominee_amount": null,
+        "accrued_interest_paid": "25.00",
+        "taxpayer_abp_adjustment": null,
+        "taxpayer_oid_adjustment": null
+      }
+    ],
+    "interest_without_form_entries": [
+      {
+        "payer_name": "Pat Buyer",
+        "amount": "1200.00",
+        "is_seller_financed_residence": true,
+        "buyer_ssn": "987-65-4321",
+        "buyer_address": "10 Elm St, Springfield, IL 62701"
+      },
+      {
+        "payer_name": "John Doe (private loan)",
+        "amount": "60.00",
+        "is_seller_financed_residence": false,
+        "buyer_ssn": null,
+        "buyer_address": null
+      }
+    ],
+    "ordinary_dividend_entries": [
+      {
+        "payer_name": "Big Brokerage",
+        "account_number": "2002",
+        "box1a_ordinary_dividends": "2000.00",
+        "nominee_amount": "300.00"
+      },
+      {
+        "payer_name": "Index Fund Co",
+        "account_number": "3003",
+        "box1a_ordinary_dividends": "500.00",
+        "nominee_amount": null
+      }
+    ],
+    "has_foreign_financial_account": true,
+    "fbar_filing_required": true,
+    "fbar_foreign_countries": [
+      "Japan"
+    ],
+    "foreign_trust_distribution_or_grantor_or_transferor": false,
+    "schedule_k1_entries": []
+  },
+  "external_results": {
+    "form_8815.line_14": "150.00"
+  },
+  "expected": {
+    "derived_objects": {
+      "interest_entry_gross_amounts": [
+        "1150.00",
+        "600.00"
+      ],
+      "interest_entry_listed_amounts": [
+        "1150.00",
+        "600.00"
+      ],
+      "tips_deflation_excess_total": "0.00",
+      "interest_entry_abp_adjustments": [
+        "20.00",
+        "10.00"
+      ],
+      "bond_premium_excess_total": "0.00",
+      "interest_entry_oid_adjustments": [
+        "0.00",
+        "30.00"
+      ],
+      "seller_financed_interest_total": "1200.00",
+      "other_interest_without_form_total": "60.00",
+      "line_1_subtotal": "3010.00",
+      "interest_nominee_total": "100.00",
+      "accrued_interest_total": "25.00",
+      "oid_adjustment_total": "30.00",
+      "abp_adjustment_total": "30.00",
+      "dividend_subtotal": "2500.00",
+      "dividend_nominee_total": "300.00",
+      "part_iii_required": true,
+      "schedule_b_required": true,
+      "k1_interest_total": "0.00",
+      "k1_dividend_listed_amounts": [],
+      "k1_dividend_total": "0.00"
+    },
+    "result_fields": {
+      "line_1_interest_payer_rows": [
+        {
+          "row_type": "seller_financed_mortgage",
+          "label": "Pat Buyer",
+          "amount": "1200.00",
+          "buyer_ssn": "987-65-4321",
+          "buyer_address": "10 Elm St, Springfield, IL 62701"
+        },
+        {
+          "row_type": "payer",
+          "label": "First Bank",
+          "amount": "1150.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "payer",
+          "label": "Big Brokerage",
+          "amount": "600.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "payer",
+          "label": "John Doe (private loan)",
+          "amount": "60.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "subtotal",
+          "label": "Subtotal",
+          "amount": "3010.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "adjustment",
+          "label": "Nominee Distribution",
+          "amount": "-100.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "adjustment",
+          "label": "Accrued Interest",
+          "amount": "-25.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "adjustment",
+          "label": "OID Adjustment",
+          "amount": "-30.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "adjustment",
+          "label": "ABP Adjustment",
+          "amount": "-30.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        }
+      ],
+      "line_2_interest_total": "2825.00",
+      "line_3_excludable_savings_bond_interest": "150.00",
+      "line_4_taxable_interest": "2675.00",
+      "line_5_dividend_payer_rows": [
+        {
+          "row_type": "payer",
+          "label": "Big Brokerage",
+          "amount": "2000.00"
+        },
+        {
+          "row_type": "payer",
+          "label": "Index Fund Co",
+          "amount": "500.00"
+        },
+        {
+          "row_type": "subtotal",
+          "label": "Subtotal",
+          "amount": "2500.00"
+        },
+        {
+          "row_type": "adjustment",
+          "label": "Nominee Distribution",
+          "amount": "-300.00"
+        }
+      ],
+      "line_6_ordinary_dividends": "2200.00",
+      "line_7a_q1_foreign_account": "Yes",
+      "line_7a_q2_fbar_required": "Yes",
+      "line_7b_fbar_countries": [
+        "Japan"
+      ],
+      "line_8_foreign_trust": "No"
+    }
+  }
+}

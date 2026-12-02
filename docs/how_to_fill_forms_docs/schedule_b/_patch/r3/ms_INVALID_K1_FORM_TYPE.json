@@ -1,0 +1,6 @@
+{
+  "id": "INVALID_K1_FORM_TYPE",
+  "drafted_basis": "Schedule K-1 只有 Form 1065、1120-S、1041 三種母表會流到本表；其他寫法視為擷取錯誤，無法判斷適用哪一份說明。",
+  "needed_document": "無（資料完整性檢查）",
+  "status": "pending"
+}

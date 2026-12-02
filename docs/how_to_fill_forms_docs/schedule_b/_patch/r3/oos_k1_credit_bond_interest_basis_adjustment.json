@@ -1,0 +1,6 @@
+{
+  "id": "k1_credit_bond_interest_basis_adjustment",
+  "description": "Schedule K-1 (Form 1065) box 5 含清潔再生能源債券抵減利息時，合夥人須相應減少合夥權益基礎；利息本身仍照列 Line 1。",
+  "reason": "i1065sk1.pdf Box 5: \"Because the basis of your interest in the partnership has been increased by your share of the interest income from these credits, you must reduce your basis by the same amount. See the line 4d instructions for the Worksheet for Adjusting the Basis of a Partner's Interest in the Partnership.\"",
+  "routes_to": "partner_basis_worksheet"
+}

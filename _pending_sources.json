@@ -1,0 +1,112 @@
+{
+  "schedule_b": [
+    {
+      "id": "interest_entry_listed_amounts",
+      "drafted_basis": "TIPS 等通膨連動債的通縮調整（1099-OID box 8 負數）先抵減同一債券當年的利息與 OID，超過部分不得使 Line 1 的該列為負（Treas. Reg. §1.1275-7(f)(1)）。",
+      "needed_document": "Pub. 550 / Pub. 1212（通膨連動債通縮調整）、Treas. Reg. §1.1275-7(f)",
+      "status": "pending"
+    },
+    {
+      "id": "tips_deflation_excess_total",
+      "drafted_basis": "通縮調整超過當年利息與 OID 的部分，依 Treas. Reg. §1.1275-7(f)(1)(ii)–(iii) 在先前已計入的範圍內作為一般損失，其餘遞延；不在 Schedule B 處理。",
+      "needed_document": "Pub. 550 / Pub. 1212、Treas. Reg. §1.1275-7(f)",
+      "status": "pending"
+    },
+    {
+      "id": "interest_entry_abp_adjustments",
+      "drafted_basis": "1099-INT box 11／12 與 1099-OID box 10 列出金額表示付款人申報總額、納稅人未通知不攤銷，視為已選擇 §171 攤銷；當年可抵減的溢價以該債券當年利息為上限（Treas. Reg. §1.171-2(a)(4)），以 box 1 對 box 11、box 3 對 box 12、box 2 對 box 10 作為上限近似。",
+      "needed_document": "Pub. 550（Bond Premium Amortization）、Treas. Reg. §1.171-2(a)(4)",
+      "status": "pending"
+    },
+    {
+      "id": "bond_premium_excess_total",
+      "drafted_basis": "溢價攤銷超過當年利息的部分，依 Treas. Reg. §1.171-2(a)(4)(i) 在先前已計入利息的範圍內可扣除（個人在 Schedule A 其他扣除），其餘遞延；不在 Schedule B 扣減。",
+      "needed_document": "Pub. 550、Treas. Reg. §1.171-2(a)(4)",
+      "status": "pending"
+    },
+    {
+      "id": "NEGATIVE_AMOUNT",
+      "drafted_basis": "1099 各金額欄依定義為非負；說明書只明示 1099-OID box 8 可為負數，其餘負值視為擷取錯誤。",
+      "needed_document": "General Instructions for Certain Information Returns（金額欄格式）",
+      "status": "pending"
+    },
+    {
+      "id": "INVALID_INTEREST_FORM_TYPE",
+      "drafted_basis": "form_type 決定使用哪些 box 計算，非 1099-INT／1099-OID 的值無法計算。",
+      "needed_document": "無（資料完整性檢查）",
+      "status": "pending"
+    },
+    {
+      "id": "INTEREST_BOX_FORM_MISMATCH",
+      "drafted_basis": "1099-INT 與 1099-OID 的 box 號意義不同，同一筆混填會造成漏算或錯算。",
+      "needed_document": "無（資料完整性檢查）",
+      "status": "pending"
+    },
+    {
+      "id": "ENTRY_REDUCTIONS_EXCEED_INTEREST",
+      "drafted_basis": "Nominee、Accrued Interest、OID、ABP 扣減都是從同一張 1099 已列入的金額中減除，不可超過該筆列入的金額。",
+      "needed_document": "Pub. 550（Nominee distributions、Accrued interest on bonds）",
+      "status": "pending"
+    },
+    {
+      "id": "OID_ADJUSTMENT_EXCEEDS_OID",
+      "drafted_basis": "acquisition premium 攤銷只能把 OID 減到 0（Treas. Reg. §1.1272-2(b)(4)），OID Adjustment 不可超過 box 1 + box 8。",
+      "needed_document": "Pub. 1212、Treas. Reg. §1.1272-2(b)(4)",
+      "status": "pending"
+    },
+    {
+      "id": "TIPS_DEFLATION_EXCEEDS_INTEREST",
+      "drafted_basis": "見 tips_deflation_excess_total。",
+      "needed_document": "Pub. 550 / Pub. 1212、Treas. Reg. §1.1275-7(f)",
+      "status": "pending"
+    },
+    {
+      "id": "LINE_3_EXCEEDS_LINE_2",
+      "drafted_basis": "Form 8815 排除額以已計入的合格儲蓄債券利息為上限，不會超過 Line 2，否則 Line 4 為負。",
+      "needed_document": "Form 8815 及其說明",
+      "status": "pending"
+    },
+    {
+      "id": "NEGATIVE_FORM_8815_EXCLUSION",
+      "drafted_basis": "排除額不可能為負數。",
+      "needed_document": "Form 8815 及其說明",
+      "status": "pending"
+    },
+    {
+      "id": "DIVIDEND_NOMINEE_EXCEEDS_AMOUNT",
+      "drafted_basis": "名義收款人扣減額只能是該 1099-DIV box 1a 中屬於他人的部分，不可超過 box 1a。",
+      "needed_document": "Pub. 550（Nominees）",
+      "status": "pending"
+    },
+    {
+      "id": "POSSIBLE_DUPLICATE_INTEREST_ENTRY",
+      "drafted_basis": "使用者決定 D-002：同一帳號的同一筆金額出現在多份文件只列一次，系統以付款人、帳號、金額都相同提示可能重複。",
+      "needed_document": "無（使用者決定 D-002 的落實檢查）",
+      "status": "pending"
+    },
+    {
+      "id": "POSSIBLE_DUPLICATE_DIVIDEND_ENTRY",
+      "drafted_basis": "同 POSSIBLE_DUPLICATE_INTEREST_ENTRY（使用者決定 D-002）。",
+      "needed_document": "無（使用者決定 D-002 的落實檢查）",
+      "status": "pending"
+    },
+    {
+      "id": "INVALID_K1_FORM_TYPE",
+      "drafted_basis": "Schedule K-1 只有 Form 1065、1120-S、1041 三種母表會流到本表；其他寫法視為擷取錯誤，無法判斷適用哪一份說明。",
+      "needed_document": "無（資料完整性檢查）",
+      "status": "pending"
+    },
+    {
+      "id": "K1_PTEP_EXCEEDS_DIVIDENDS",
+      "drafted_basis": "可排除的 PTEP 金額只能是該 K-1 一般股利中的一部分，不可超過一般股利本身。",
+      "needed_document": "Partner's Instructions for Schedule K-3 (Form 1065) Part V / Pub. 550",
+      "status": "pending"
+    },
+    {
+      "id": "K1_PTEP_ON_ESTATE_TRUST_K1",
+      "drafted_basis": "i1041sk1.pdf 的 Box 2a 說明只寫一般股利照列 Schedule B Line 5，沒有提到 PTEP 排除；遺產或信託 K-1 出現 PTEP 排除額時視為可能填錯欄位而提示。",
+      "needed_document": "Instructions for Form 1041（分配可排除 PTEP 的處理）",
+      "status": "pending"
+    }
+  ]
+}

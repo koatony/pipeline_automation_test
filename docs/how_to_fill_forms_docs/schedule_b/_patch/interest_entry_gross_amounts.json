@@ -1,0 +1,17 @@
+{
+  "id": "interest_entry_gross_amounts",
+  "type": "array<number>",
+  "description": "interest_income_entries 每一筆依表單應計入 Line 1 的應稅利息總額（尚未扣減），順序與 interest_income_entries 相同。",
+  "depends_on": {
+    "raw_inputs": [
+      "interest_income_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "對 interest_income_entries 的第 i 筆（以下屬性為 null 時一律以 0 計）（form_type 一律去除前後空白後，以區分大小寫的完全比對判斷是否為 \"1099-INT\" 或 \"1099-OID\"；例如 \"1099-int\" 不算 \"1099-INT\"）：form_type 為 \"1099-INT\" 時，第 i 個值 = int_box1_interest_income + int_box3_savings_bond_treasury_interest + int_box10_market_discount。form_type 為 \"1099-OID\" 時，第 i 個值 = oid_box1_original_issue_discount + oid_box5_market_discount + oid_box8_treasury_oid + （oid_box2_is_tax_exempt 為 true 時 0，否則 oid_box2_other_periodic_interest）。oid_box8_treasury_oid 為負數時照負數相加，結果可能為負。 form_type 不是這兩者時，第 i 個值為 0。",
+  "provenance": "cited",
+  "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 1: \"Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income\"; Tax-exempt interest: \"tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID\"; f1099int.pdf Box 3: \"This interest is not included in box 1\"; i1099int.pdf Box 8 (1099-OID): \"Do not include this amount in box 1 ... The amount in box 8 may be a negative number\"."
+}

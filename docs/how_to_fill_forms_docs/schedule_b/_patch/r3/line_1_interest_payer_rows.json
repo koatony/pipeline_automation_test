@@ -1,0 +1,25 @@
+{
+  "id": "line_1_interest_payer_rows",
+  "type": "array<object{row_type: string, label: string, amount: number, buyer_ssn: string|null, buyer_address: string|null}>",
+  "depends_on": {
+    "raw_inputs": [
+      "interest_income_entries",
+      "interest_without_form_entries",
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [
+      "interest_entry_listed_amounts",
+      "line_1_subtotal",
+      "interest_nominee_total",
+      "accrued_interest_total",
+      "oid_adjustment_total",
+      "abp_adjustment_total"
+    ],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "formula": "依下列順序輸出各列，amount 依 C-6 輸出：(1) interest_without_form_entries 中 is_seller_financed_residence 為 true 的每一筆，依輸入順序：row_type=\"seller_financed_mortgage\"，label=payer_name，amount=amount，buyer_ssn=buyer_ssn，buyer_address=buyer_address。(2) interest_income_entries 的每一筆，依輸入順序：row_type=\"payer\"，label=payer_name，amount=interest_entry_listed_amounts 的對應值，buyer_ssn=null，buyer_address=null。(3) schedule_k1_entries 中 interest_income（null 以 0 計）> 0 的每一筆，依輸入順序：row_type=\"payer\"，label=entity_name，amount=interest_income，buyer_ssn=null，buyer_address=null。(4) interest_without_form_entries 中 is_seller_financed_residence 不為 true 的每一筆，依輸入順序：row_type=\"payer\"，label=payer_name，amount=amount，buyer_ssn=null，buyer_address=null。(5) interest_nominee_total、accrued_interest_total、oid_adjustment_total、abp_adjustment_total 至少一個 > 0 時，輸出 row_type=\"subtotal\"，label=\"Subtotal\"，amount=line_1_subtotal，買方欄 null；接著依序對 interest_nominee_total（label \"Nominee Distribution\"）、accrued_interest_total（label \"Accrued Interest\"）、oid_adjustment_total（label \"OID Adjustment\"）、abp_adjustment_total（label \"ABP Adjustment\"）中 > 0 者各輸出一列 row_type=\"adjustment\"，amount=該值的負數，買方欄 null。四個都為 0 時不輸出 subtotal 與 adjustment 列。沒有任何列時輸出 []。",
+  "provenance": "cited",
+  "citation": "f1040sb--2025.pdf Line 1: \"List name of payer. If any interest is from a seller-financed mortgage and the buyer used the property as a personal residence, see the instructions and list this interest first. Also, show that buyer's social security number and address\"; Instructions for Schedule B, Nominees: \"Under your last entry on line 1, put a subtotal of all interest listed on line 1. Below this subtotal, enter 'Nominee Distribution' and show the total interest you received as a nominee.\"；i1041sk1.pdf Box 1: \"This amount is reported on ... Schedule B (Form 1040), Part I, line 1, if applicable.\""
+}

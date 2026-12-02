@@ -1,0 +1,38 @@
+{
+  "id": "pt_001",
+  "title": "最單純：一張銀行 1099-INT、一張 1099-DIV，沒有境外帳戶",
+  "fictional": true,
+  "document_context": "=== Taxpayer profile ===\nName: Avery Q. Testpayer\nSSN: 900-11-2233\nTax year: 2025\nFiling status: Single\n\n=== Uploaded document 1: Form 1099-INT (2025) ===\nPAYER'S name: Maplewood Community Bank, 100 Fictional Ave, Springfield, ST 00000\nPAYER'S TIN: 00-0000001\nRECIPIENT'S name: Avery Q. Testpayer\nRECIPIENT'S TIN: XXX-XX-2233\nBox 1 Interest income: $1,234.56\nBox 2 Early withdrawal penalty: $0.00\nBox 3 Interest on U.S. Savings Bonds and Treasury obligations: $0.00\nBox 4 Federal income tax withheld: $0.00\nBox 8 Tax-exempt interest: $0.00\n\n=== Uploaded document 2: Form 1099-DIV (2025) ===\nPAYER'S name: Northstar Index Funds\nRECIPIENT'S name: Avery Q. Testpayer\nBox 1a Total ordinary dividends: $2,345.67\nBox 1b Qualified dividends: $2,100.00\nBox 2a Total capital gain distr.: $0.00\n\n=== Taxpayer questionnaire ===\nQ: At any time during 2025, did you have a financial interest in or signature authority over a financial account located in a foreign country? A: No.\nQ: During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust? A: No.\nQ: Did you receive any interest or dividends as a nominee for someone else? A: No.\n",
+  "expected_inputs": {
+    "taxpayer_name": "Avery Q. Testpayer",
+    "taxpayer_ssn": "900-11-2233",
+    "tax_year": 2025,
+    "interest_income_entries": [
+      {
+        "payer_name": "Maplewood Community Bank",
+        "amount": "1234.56",
+        "market_discount_reported_amount": "0",
+        "nominee_amount": "0",
+        "accrued_interest_paid_at_purchase": "0",
+        "oid_reported_amount": "0",
+        "oid_includible_amount": null,
+        "payer_reported_oid_net_of_acquisition_premium": false,
+        "bond_premium_amortization_amount": "0",
+        "payer_reported_interest_net_of_premium": false
+      }
+    ],
+    "seller_financed_mortgage_interest_entries": null,
+    "ordinary_dividend_entries": [
+      {
+        "payer_name": "Northstar Index Funds",
+        "amount": "2345.67",
+        "nominee_amount": "0"
+      }
+    ],
+    "foreign_account_list": [],
+    "fbar_filing_required_attested": null,
+    "foreign_trust_activity_entries": [],
+    "market_discount_bond_entries": null,
+    "cpdi_disposition_entries": null
+  }
+}

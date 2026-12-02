@@ -1,0 +1,193 @@
+{
+  "schedule": "schedule_b",
+  "supported_tax_years": [
+    2025
+  ],
+  "inputs": [
+    {
+      "id": "taxpayer_name",
+      "type": "string",
+      "required": true,
+      "source_kind": "document",
+      "description": "申報書上的納稅人姓名（Schedule B 表頭 Name(s) shown on return），取自 Form 1040 或 1099 的 RECIPIENT'S name。"
+    },
+    {
+      "id": "taxpayer_ssn",
+      "type": "string",
+      "required": true,
+      "source_kind": "document",
+      "description": "納稅人社會安全號碼（Schedule B 表頭 Your social security number），取自 Form 1040。1099 上的 RECIPIENT'S TIN 可能只顯示末四碼，不可作為唯一來源。"
+    },
+    {
+      "id": "tax_year",
+      "type": "integer",
+      "required": true,
+      "source_kind": "document",
+      "description": "申報年度，取自 1099 的 For calendar year 欄或 Form 1040 年度。"
+    },
+    {
+      "id": "interest_income_entries",
+      "type": "array<object{payer_name: string, form_type: string, account_number: string|null, int_box1_interest_income: number|null, int_box3_savings_bond_treasury_interest: number|null, int_box10_market_discount: number|null, int_box11_bond_premium: number|null, int_box12_treasury_bond_premium: number|null, oid_box1_original_issue_discount: number|null, oid_box2_other_periodic_interest: number|null, oid_box2_is_tax_exempt: boolean|null, oid_box5_market_discount: number|null, oid_box6_acquisition_premium: number|null, oid_box8_treasury_oid: number|null, oid_box10_bond_premium: number|null, nominee_amount: number|null, accrued_interest_paid: number|null, taxpayer_abp_adjustment: number|null, taxpayer_oid_adjustment: number|null}>",
+      "required": false,
+      "source_kind": "document",
+      "description": "每一份 Form 1099-INT 或 Form 1099-OID（含券商的替代報表）一筆。取自所有 1099，包括標題為 Consolidated Form 1099、1099 Consolidated Tax Statement、Tax Reporting Statement 的合併 1099 裡的 1099-INT／1099-OID 段落；合併 1099 夾有 Supplemental Information 段落仍算正式稅表。1099-INT box 1 為 0 但 box 3 有金額仍要列。同一帳號的同一筆金額出現在多份文件（例如 1099 與券商明細）只列一次；帳號不同就分別列。信用合作社、儲貸機構所稱的「股利」其實是利息，列在這裡（1099-INT box 1）；貨幣市場基金的股利列在 ordinary_dividend_entries（1099-DIV box 1a）。屬性：payer_name＝PAYER'S name（券商報表寫券商名稱）；form_type＝\"1099-INT\" 或 \"1099-OID\"（替代報表依它取代的表單填）；account_number＝Account number 欄，沒有則 null；int_box1_interest_income＝1099-INT box 1 Interest income；int_box3_savings_bond_treasury_interest＝1099-INT box 3 Interest on U.S. Savings Bonds and Treasury obligations；int_box10_market_discount＝1099-INT box 10 Market discount；int_box11_bond_premium＝1099-INT box 11 Bond premium；int_box12_treasury_bond_premium＝1099-INT box 12 Bond premium on Treasury obligations；oid_box1_original_issue_discount＝1099-OID box 1 Original issue discount；oid_box2_other_periodic_interest＝1099-OID box 2 Other periodic interest；oid_box2_is_tax_exempt＝這張 1099-OID 的債券是免稅債券（box 11 Tax-exempt OID 有金額，或 box 7 描述為市政債等免稅債），此時 box 2 是免稅利息，填 true，否則 false 或 null；oid_box5_market_discount＝1099-OID box 5 Market discount；oid_box6_acquisition_premium＝1099-OID box 6 Acquisition premium；oid_box8_treasury_oid＝1099-OID box 8 Original issue discount on U.S. Treasury obligations（可為負數，例如 TIPS 通縮調整）；oid_box10_bond_premium＝1099-OID box 10 Bond premium；nominee_amount＝這張表的應稅利息中實際屬於他人、納稅人只是名義收款人的金額（納稅人提供）；accrued_interest_paid＝納稅人在兩次付息日之間買進債券時付給賣方、而被計入這張 1099 的應計利息（納稅人提供，見成交單）；taxpayer_abp_adjustment＝付款人申報總額且未在 box 11／12（1099-OID box 10）列出、而由納稅人自行計算並選擇攤銷的應稅債券溢價（納稅人提供）；taxpayer_oid_adjustment＝付款人未在 box 6 列出、由納稅人自行計算而應少報的 OID 金額（只適用 1099-OID，納稅人提供）。沒有出現在表上的欄填 null。不要填 box 2 Early withdrawal penalty、box 4、box 6–9、box 13–17（1099-INT）或 box 3、4、7、9、11–14（1099-OID）；那些由別的表處理。",
+      "when_missing": {
+        "value": [],
+        "third_party_form": "Form 1099-INT / Form 1099-OID",
+        "confirm_when": "never"
+      }
+    },
+    {
+      "id": "interest_without_form_entries",
+      "type": "array<object{payer_name: string, amount: number, is_seller_financed_residence: boolean|null, buyer_ssn: string|null, buyer_address: string|null}>",
+      "required": false,
+      "source_kind": "taxpayer_attested",
+      "description": "沒有 Form 1099-INT／1099-OID 的應稅利息，每個付款人一筆，由納稅人提供。屬性：payer_name＝付款人姓名（賣方融資時是買方姓名）；amount＝該付款人今年支付的應稅利息；is_seller_financed_residence＝這筆是納稅人出售住宅或其他房產、由買方作為個人住所使用、買方以房貸或其他賣方融資方式支付的利息時填 true，否則 false 或 null；buyer_ssn、buyer_address＝賣方融資時買方的 SSN（或其他 TIN）與地址，不是賣方融資時填 null。",
+      "when_missing": {
+        "value": [],
+        "third_party_form": null,
+        "confirm_when": "always",
+        "question": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+      }
+    },
+    {
+      "id": "ordinary_dividend_entries",
+      "type": "array<object{payer_name: string, account_number: string|null, box1a_ordinary_dividends: number|null, nominee_amount: number|null}>",
+      "required": false,
+      "source_kind": "document",
+      "description": "每一份 Form 1099-DIV（含券商替代報表）一筆。取自所有 1099，包括標題為 Consolidated Form 1099、1099 Consolidated Tax Statement、Tax Reporting Statement 的合併 1099 裡的 1099-DIV 段落；合併 1099 夾有 Supplemental Information 段落仍算正式稅表。同一帳號的同一筆股利出現在多份文件（例如 1099-DIV 與券商股利明細）只列一次；帳號不同就分別列。屬性：payer_name＝PAYER'S name（券商報表寫券商名稱）；account_number＝Account number 欄，沒有則 null；box1a_ordinary_dividends＝1099-DIV box 1a Total ordinary dividends（已包含 box 1b、box 5、box 6、box 2e）；nominee_amount＝box 1a 中實際屬於他人、納稅人只是名義收款人的金額（納稅人提供）。不要填 box 1b、2a–2f、3、4、5、7–16；那些由別的表處理。",
+      "when_missing": {
+        "value": [],
+        "third_party_form": "Form 1099-DIV",
+        "confirm_when": "never"
+      }
+    },
+    {
+      "id": "schedule_k1_entries",
+      "type": "array<object{entity_name: string, k1_form: string, entity_ein: string|null, interest_income: number|null, ordinary_dividends: number|null, ptep_dividend_amount: number|null}>",
+      "required": false,
+      "source_kind": "document",
+      "description": "每一份 Schedule K-1 一筆：合夥人收到的 Schedule K-1 (Form 1065)、S 公司股東收到的 Schedule K-1 (Form 1120-S)、遺產或信託受益人收到的 Schedule K-1 (Form 1041)。屬性：entity_name＝發出 K-1 的合夥、S 公司、遺產或信託名稱（K-1 Part I 的名稱欄）；k1_form＝K-1 所屬母表，只能寫 \"1065\"、\"1120-S\"、\"1041\" 之一；entity_ein＝該實體的 EIN，沒有則 null；interest_income＝應稅利息：Form 1065 K-1 box 5 Interest income、Form 1120-S K-1 box 4 Interest income、Form 1041 K-1 box 1 Interest income，空白填 null；ordinary_dividends＝一般股利：Form 1065 K-1 box 6a Ordinary dividends、Form 1120-S K-1 box 5a Ordinary dividends、Form 1041 K-1 box 2a Ordinary dividends，空白填 null；ptep_dividend_amount＝ordinary_dividends 中屬於以前年度已課稅盈餘（PTEP）而可排除的金額（Form 1065 依 Schedule K-3 Part V；Form 1120-S 由股東依自己的 PTEP 帳戶判定；Form 1041 不適用），沒有則 null。不要填 Form 1065 box 6b／Form 1120-S box 5b／Form 1041 box 2b 合格股利、Form 1065 box 6c 股利等值、免稅利息（Form 1065 box 18 code A、Form 1120-S box 16 code A）、扣繳稅款、投資收入資訊碼，那些由別的表處理。",
+      "when_missing": {
+        "value": [],
+        "third_party_form": "Schedule K-1 (Form 1065) / Schedule K-1 (Form 1120-S) / Schedule K-1 (Form 1041)",
+        "confirm_when": "never"
+      }
+    },
+    {
+      "id": "has_foreign_financial_account",
+      "type": "boolean",
+      "required": false,
+      "source_kind": "taxpayer_attested",
+      "description": "Line 7a 第 1 題：2025 年任何時候，納稅人是否對位於外國的金融帳戶（銀行、證券、券商、存款、商品期貨或選擇權帳戶、有現金價值的保險或年金、共同基金份額等）擁有財務權益或簽名權。美國銀行的海外分行帳戶算境外帳戶；外國銀行在美國境內分行的帳戶不算。即使不需要申報 FinCEN Form 114 也要回答是。回答簽名權時不考慮 FinCEN Form 114 說明中的簽名權例外。",
+      "when_missing": {
+        "value": false,
+        "third_party_form": null,
+        "confirm_when": "always",
+        "question": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+      }
+    },
+    {
+      "id": "fbar_filing_required",
+      "type": "boolean",
+      "required": false,
+      "source_kind": "taxpayer_attested",
+      "description": "Line 7a 第 2 題（使用者決定 D-001，由納稅人直接回答）：納稅人是否需要申報 FinCEN Form 114（FBAR）來報告上述境外帳戶的財務權益或簽名權。依 FinCEN Form 114 及其說明的申報要件與例外判斷，系統不推算。",
+      "when_missing": {
+        "value": false,
+        "third_party_form": null,
+        "confirm_when": "has_foreign_financial_account 為 true",
+        "question": "系統假設你不需要申報 FinCEN Form 114（FBAR），請依 FinCEN Form 114 說明確認。"
+      }
+    },
+    {
+      "id": "fbar_foreign_countries",
+      "type": "array<string>",
+      "required": false,
+      "source_kind": "taxpayer_attested",
+      "description": "Line 7b：需要申報 FinCEN Form 114 時，境外金融帳戶所在的國家名稱，每個國家一個字串。",
+      "when_missing": {
+        "value": [],
+        "third_party_form": null,
+        "confirm_when": "fbar_filing_required 為 true",
+        "question": "你表示需要申報 FinCEN Form 114，但沒有提供境外帳戶所在國家，請列出國家名稱。"
+      }
+    },
+    {
+      "id": "foreign_trust_distribution_or_grantor_or_transferor",
+      "type": "boolean",
+      "required": false,
+      "source_kind": "taxpayer_attested",
+      "description": "Line 8：2025 年納稅人是否從外國信託收到分配（現金或有價證券的借款一般也視為分配），或是外國信託的設立人（grantor）或移轉人（transferor）。",
+      "when_missing": {
+        "value": false,
+        "third_party_form": null,
+        "confirm_when": "always",
+        "question": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+      }
+    }
+  ],
+  "result_fields": [
+    {
+      "id": "line_1_interest_payer_rows",
+      "type": "array<object{row_type: string, label: string, amount: number, buyer_ssn: string|null, buyer_address: string|null}>"
+    },
+    {
+      "id": "line_2_interest_total",
+      "type": "number"
+    },
+    {
+      "id": "line_3_excludable_savings_bond_interest",
+      "type": "number"
+    },
+    {
+      "id": "line_4_taxable_interest",
+      "type": "number"
+    },
+    {
+      "id": "line_5_dividend_payer_rows",
+      "type": "array<object{row_type: string, label: string, amount: number}>"
+    },
+    {
+      "id": "line_6_ordinary_dividends",
+      "type": "number"
+    },
+    {
+      "id": "line_7a_q1_foreign_account",
+      "type": "string"
+    },
+    {
+      "id": "line_7a_q2_fbar_required",
+      "type": "string|null"
+    },
+    {
+      "id": "line_7b_fbar_countries",
+      "type": "array<string>"
+    },
+    {
+      "id": "line_8_foreign_trust",
+      "type": "string"
+    }
+  ],
+  "external_results": [
+    {
+      "name": "form_8815.line_14",
+      "feeds": "line_3_excludable_savings_bond_interest",
+      "expected_schema": {
+        "form_8815.line_14": {
+          "type": "number",
+          "description": "Form 8815 line 14 Excludable savings bond interest，非負金額"
+        }
+      },
+      "value_used_when_not_supplied": 0
+    }
+  ],
+  "output_conventions": [
+    "Money is a string with two decimals, e.g. \"150.00\".",
+    "Booleans, strings and lists of strings are returned as is. A field can be null only if its type includes null.",
+    "When is_blocked is true only is_blocked is checked; result_fields are not compared.",
+    "Besides blocking, the system can return warnings: the result is still calculated but the user is told to check something. A test can assert has_warning true/false; which warning it is is not checked. A test that asserts has_warning true without is_blocked passes whether the system warns or blocks; a test that omits is_blocked otherwise expects not blocked.",
+    "Lists of strings are compared ignoring order.",
+    "An optional input left out, null, or equal to its when_missing.value all give the same result: the system calculates with when_missing.value. If confirm_when is not 'never' and holds ('always', or the condition is true), the system also adds a warning asking the taxpayer to confirm (has_warning)."
+  ]
+}

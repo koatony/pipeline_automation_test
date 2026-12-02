@@ -1,0 +1,36 @@
+{
+  "schedule": "schedule_b",
+  "round": 6,
+  "draft_version": "v1",
+  "draft_revision": 4,
+  "status": "passed",
+  "next_fix_layer": null,
+  "counts": {
+    "blocking": 0,
+    "dispute": 1,
+    "convention_gap": 0
+  },
+  "findings": [
+    {
+      "id": "F-024",
+      "source": "test:tc_046",
+      "rule_ids": [
+        "LINE_3_EXCEEDS_LINE_2",
+        "line_3_excludable_savings_bond_interest"
+      ],
+      "verdict": "dispute",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "（延續 F-020／F-023，本輪草稿相關規則與 tc_046 皆未改）Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 3: \"If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 ... you may be able to exclude part or all of the interest on those bonds. See Form 8815\"；來源沒有要求 Form 8815 排除額對應 1099-INT box 3 或為此發警告；測試題此值標 pretrained_knowledge。",
+      "T": true,
+      "D": false,
+      "C": false,
+      "d_derivation": "line_1 小計 = 1688.24 + 83.17 = 1771.41，無扣減，line_2 = 1771.41；line_3 = 305.12 不大於 line_2，LINE_3_EXCEEDS_LINE_2 不成立；form_8815.line_14 不為負。Part III 輸入皆為明確非預設值、interest_without_form_entries 非空，不發 ASSUMED_DEFAULT。草稿沒有「有 8815 排除額但無 box 3 利息」的檢查，has_warning = false。"
+    }
+  ],
+  "notes": [
+    "改動 #25（scope_statement 補列 D-003）已對照 revision 3 的範圍聲明：只在結尾新增 D-003 一句，K1_PTEP_DIVIDEND_EXCLUDED 與其他規則、範例、來源清單皆未變，不是偷渡；F-022 結案。",
+    "改動 #26 只把 ambiguities.json 的 draft_revision 更新為 4，程式檔案在 round_5 報告後未修改，先前的程式抽查與 required:false 雙跑結論仍適用；A-002～A-008 內容未變，不再重列。",
+    "check.py 最後印出 SOME CHECKS FAILED，各項皆為 [ok]，唯一未通過的是 tc_046 的 dispute（不擋流程）。"
+  ]
+}

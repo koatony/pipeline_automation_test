@@ -1,0 +1,6 @@
+{
+  "id": "tax_exempt_interest",
+  "description": "免稅利息：1099-INT box 8、免稅 OID 債券的 1099-OID box 2 與 box 11、1099-DIV box 12 免稅利息股利。另含 Schedule K-1 (Form 1065) box 18 code A、Schedule K-1 (Form 1120-S) box 16 code A 的免稅利息。",
+  "reason": "Instructions for Schedule B: \"Don't report on line 1 any tax-exempt interest.\" \"Enter the total on line 2a of your Form 1040 or 1040-SR.\" \"Also include on line 2a ... any exempt-interest dividends ... box 12 of Form 1099-DIV.\"；i1065sk1.pdf Box 18 Code A: \"Individual partners include this amount on Form 1040 or 1040-SR, line 2a.\"；i1120ssk.pdf Box 16 Code A: \"Individual shareholders include this amount on Form 1040 or 1040-SR, line 2a.\"",
+  "routes_to": "form_1040.line_2a"
+}

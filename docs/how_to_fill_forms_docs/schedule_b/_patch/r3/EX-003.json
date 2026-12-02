@@ -1,0 +1,114 @@
+{
+  "id": "EX-003",
+  "title": "合夥、S 公司、信託 Schedule K-1 的利息與股利（含 PTEP 排除）",
+  "inputs": {
+    "taxpayer_name": "Morgan Diaz",
+    "taxpayer_ssn": "222-33-4444",
+    "tax_year": 2025,
+    "interest_income_entries": [],
+    "interest_without_form_entries": [],
+    "ordinary_dividend_entries": [],
+    "schedule_k1_entries": [
+      {
+        "entity_name": "Maple Partners LP",
+        "k1_form": "1065",
+        "entity_ein": "12-3456789",
+        "interest_income": "400.00",
+        "ordinary_dividends": "1000.00",
+        "ptep_dividend_amount": "200.00"
+      },
+      {
+        "entity_name": "Oak Holdings Inc",
+        "k1_form": "1120-S",
+        "entity_ein": "23-4567890",
+        "interest_income": null,
+        "ordinary_dividends": "300.00",
+        "ptep_dividend_amount": null
+      },
+      {
+        "entity_name": "Smith Family Trust",
+        "k1_form": "1041",
+        "entity_ein": "34-5678901",
+        "interest_income": "250.00",
+        "ordinary_dividends": "150.00",
+        "ptep_dividend_amount": null
+      }
+    ],
+    "has_foreign_financial_account": false,
+    "fbar_filing_required": false,
+    "fbar_foreign_countries": [],
+    "foreign_trust_distribution_or_grantor_or_transferor": false
+  },
+  "external_results": null,
+  "expected": {
+    "derived_objects": {
+      "interest_entry_gross_amounts": [],
+      "interest_entry_listed_amounts": [],
+      "tips_deflation_excess_total": "0.00",
+      "interest_entry_abp_adjustments": [],
+      "bond_premium_excess_total": "0.00",
+      "interest_entry_oid_adjustments": [],
+      "seller_financed_interest_total": "0.00",
+      "other_interest_without_form_total": "0.00",
+      "line_1_subtotal": "650.00",
+      "interest_nominee_total": "0.00",
+      "accrued_interest_total": "0.00",
+      "oid_adjustment_total": "0.00",
+      "abp_adjustment_total": "0.00",
+      "dividend_subtotal": "1250.00",
+      "dividend_nominee_total": "0.00",
+      "part_iii_required": false,
+      "schedule_b_required": false,
+      "k1_interest_total": "650.00",
+      "k1_dividend_listed_amounts": [
+        "800.00",
+        "300.00",
+        "150.00"
+      ],
+      "k1_dividend_total": "1250.00"
+    },
+    "result_fields": {
+      "line_1_interest_payer_rows": [
+        {
+          "row_type": "payer",
+          "label": "Maple Partners LP",
+          "amount": "400.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        },
+        {
+          "row_type": "payer",
+          "label": "Smith Family Trust",
+          "amount": "250.00",
+          "buyer_ssn": null,
+          "buyer_address": null
+        }
+      ],
+      "line_2_interest_total": "650.00",
+      "line_3_excludable_savings_bond_interest": "0.00",
+      "line_4_taxable_interest": "650.00",
+      "line_5_dividend_payer_rows": [
+        {
+          "row_type": "payer",
+          "label": "Maple Partners LP",
+          "amount": "800.00"
+        },
+        {
+          "row_type": "payer",
+          "label": "Oak Holdings Inc",
+          "amount": "300.00"
+        },
+        {
+          "row_type": "payer",
+          "label": "Smith Family Trust",
+          "amount": "150.00"
+        }
+      ],
+      "line_6_ordinary_dividends": "1250.00",
+      "line_7a_q1_foreign_account": "No",
+      "line_7a_q2_fbar_required": null,
+      "line_7b_fbar_countries": [],
+      "line_8_foreign_trust": "No"
+    }
+  }
+}

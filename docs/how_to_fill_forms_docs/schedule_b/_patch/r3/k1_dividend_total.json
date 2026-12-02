@@ -1,0 +1,17 @@
+{
+  "id": "k1_dividend_total",
+  "type": "number",
+  "description": "所有 Schedule K-1 列在 Line 5 的一般股利合計。",
+  "depends_on": {
+    "raw_inputs": [],
+    "derived_objects": [
+      "k1_dividend_listed_amounts"
+    ],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "k1_dividend_total = k1_dividend_listed_amounts 所有值的合計（清單為空時為 0）。",
+  "provenance": "cited",
+  "citation": "i1065sk1.pdf Box 6a: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. ... Don't include the amount attributable to PTEP in your annual PTEP accounts on Form 1040 or 1040-SR, line 3b.\"；i1120ssk.pdf Box 5a: \"Report ordinary dividends on Form 1040 or 1040-SR, line 3b. The amount in box 5a may be attributable to previously taxed earnings and profits (PTEP) ... You will need to determine the amount of the ordinary dividends that are attributable to PTEP\"；i1041sk1.pdf Box 2a: \"This amount is reported on line 3b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part II, line 5, if applicable.\""
+}

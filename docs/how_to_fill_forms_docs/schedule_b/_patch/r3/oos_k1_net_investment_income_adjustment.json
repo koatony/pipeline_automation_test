@@ -1,0 +1,6 @@
+{
+  "id": "k1_net_investment_income_adjustment",
+  "description": "Schedule K-1 (Form 1041) box 14 code H、Schedule K-1 (Form 1120-S) box 17 code U 的淨投資收入稅調整資訊。",
+  "reason": "i1041sk1.pdf Code H: \"Enter this amount on line 7 of Form 8960, as applicable.\"",
+  "routes_to": "form_8960"
+}

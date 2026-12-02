@@ -1,0 +1,1101 @@
+{
+  "schedule": "schedule_b",
+  "kind": "examples",
+  "summary": {
+    "cases": 3,
+    "invalid_cases": 0,
+    "crashed": 0,
+    "passed": 3,
+    "hard_fail": 0,
+    "dispute": 0,
+    "example_mismatch": 0
+  },
+  "invalid_cases": {},
+  "cases": [
+    {
+      "id": "EX-001",
+      "title": "賣方融資、1099-INT 與 1099-OID 各種扣減、Form 8815 排除、股利名義收款、需申報 FBAR",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_1_interest_payer_rows",
+          "expected": [
+            {
+              "row_type": "seller_financed_mortgage",
+              "label": "Pat Buyer",
+              "amount": "1200.00",
+              "buyer_ssn": "987-65-4321",
+              "buyer_address": "10 Elm St, Springfield, IL 62701"
+            },
+            {
+              "row_type": "payer",
+              "label": "First Bank",
+              "amount": "1150.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "Big Brokerage",
+              "amount": "600.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "John Doe (private loan)",
+              "amount": "60.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "subtotal",
+              "label": "Subtotal",
+              "amount": "3010.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "Nominee Distribution",
+              "amount": "-100.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "Accrued Interest",
+              "amount": "-25.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "OID Adjustment",
+              "amount": "-30.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "ABP Adjustment",
+              "amount": "-30.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            }
+          ],
+          "actual": [
+            {
+              "row_type": "seller_financed_mortgage",
+              "label": "Pat Buyer",
+              "amount": "1200.00",
+              "buyer_ssn": "987-65-4321",
+              "buyer_address": "10 Elm St, Springfield, IL 62701"
+            },
+            {
+              "row_type": "payer",
+              "label": "First Bank",
+              "amount": "1150.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "Big Brokerage",
+              "amount": "600.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "John Doe (private loan)",
+              "amount": "60.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "subtotal",
+              "label": "Subtotal",
+              "amount": "3010.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "Nominee Distribution",
+              "amount": "-100.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "Accrued Interest",
+              "amount": "-25.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "OID Adjustment",
+              "amount": "-30.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "ABP Adjustment",
+              "amount": "-30.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            }
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "2825.00",
+          "actual": "2825.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "expected": "150.00",
+          "actual": "150.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "2675.00",
+          "actual": "2675.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_5_dividend_payer_rows",
+          "expected": [
+            {
+              "row_type": "payer",
+              "label": "Big Brokerage",
+              "amount": "2000.00"
+            },
+            {
+              "row_type": "payer",
+              "label": "Index Fund Co",
+              "amount": "500.00"
+            },
+            {
+              "row_type": "subtotal",
+              "label": "Subtotal",
+              "amount": "2500.00"
+            },
+            {
+              "row_type": "adjustment",
+              "label": "Nominee Distribution",
+              "amount": "-300.00"
+            }
+          ],
+          "actual": [
+            {
+              "row_type": "payer",
+              "label": "Big Brokerage",
+              "amount": "2000.00"
+            },
+            {
+              "row_type": "payer",
+              "label": "Index Fund Co",
+              "amount": "500.00"
+            },
+            {
+              "row_type": "subtotal",
+              "label": "Subtotal",
+              "amount": "2500.00"
+            },
+            {
+              "row_type": "adjustment",
+              "label": "Nominee Distribution",
+              "amount": "-300.00"
+            }
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "2200.00",
+          "actual": "2200.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [
+            "Japan"
+          ],
+          "actual": [
+            "Japan"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_gross_amounts",
+          "expected": [
+            "1150.00",
+            "600.00"
+          ],
+          "actual": [
+            "1150.00",
+            "600.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_listed_amounts",
+          "expected": [
+            "1150.00",
+            "600.00"
+          ],
+          "actual": [
+            "1150.00",
+            "600.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "tips_deflation_excess_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_abp_adjustments",
+          "expected": [
+            "20.00",
+            "10.00"
+          ],
+          "actual": [
+            "20.00",
+            "10.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "bond_premium_excess_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_oid_adjustments",
+          "expected": [
+            "0.00",
+            "30.00"
+          ],
+          "actual": [
+            "0.00",
+            "30.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "seller_financed_interest_total",
+          "expected": "1200.00",
+          "actual": "1200.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "other_interest_without_form_total",
+          "expected": "60.00",
+          "actual": "60.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_1_subtotal",
+          "expected": "3010.00",
+          "actual": "3010.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_nominee_total",
+          "expected": "100.00",
+          "actual": "100.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "accrued_interest_total",
+          "expected": "25.00",
+          "actual": "25.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "oid_adjustment_total",
+          "expected": "30.00",
+          "actual": "30.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "abp_adjustment_total",
+          "expected": "30.00",
+          "actual": "30.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "dividend_subtotal",
+          "expected": "2500.00",
+          "actual": "2500.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "dividend_nominee_total",
+          "expected": "300.00",
+          "actual": "300.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "part_iii_required",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "schedule_b_required",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_dividend_listed_amounts",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_dividend_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "EX-002",
+      "title": "債券溢價超過利息、TIPS 通縮超過利息、外國信託",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_1_interest_payer_rows",
+          "expected": [
+            {
+              "row_type": "payer",
+              "label": "Bond Broker",
+              "amount": "10.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "Treasury Direct Broker",
+              "amount": "0.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "subtotal",
+              "label": "Subtotal",
+              "amount": "10.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "ABP Adjustment",
+              "amount": "-10.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            }
+          ],
+          "actual": [
+            {
+              "row_type": "payer",
+              "label": "Bond Broker",
+              "amount": "10.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "Treasury Direct Broker",
+              "amount": "0.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "subtotal",
+              "label": "Subtotal",
+              "amount": "10.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "adjustment",
+              "label": "ABP Adjustment",
+              "amount": "-10.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            }
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_5_dividend_payer_rows",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": null,
+          "actual": null,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "Yes",
+          "actual": "Yes",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_gross_amounts",
+          "expected": [
+            "10.00",
+            "-15.00"
+          ],
+          "actual": [
+            "10.00",
+            "-15.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_listed_amounts",
+          "expected": [
+            "10.00",
+            "0.00"
+          ],
+          "actual": [
+            "10.00",
+            "0.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "tips_deflation_excess_total",
+          "expected": "15.00",
+          "actual": "15.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_abp_adjustments",
+          "expected": [
+            "10.00",
+            "0.00"
+          ],
+          "actual": [
+            "10.00",
+            "0.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "bond_premium_excess_total",
+          "expected": "5.00",
+          "actual": "5.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_oid_adjustments",
+          "expected": [
+            "0.00",
+            "0.00"
+          ],
+          "actual": [
+            "0.00",
+            "0.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "seller_financed_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "other_interest_without_form_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_1_subtotal",
+          "expected": "10.00",
+          "actual": "10.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_nominee_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "accrued_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "oid_adjustment_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "abp_adjustment_total",
+          "expected": "10.00",
+          "actual": "10.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "dividend_subtotal",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "dividend_nominee_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "part_iii_required",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "schedule_b_required",
+          "expected": true,
+          "actual": true,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_dividend_listed_amounts",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_dividend_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "BOND_PREMIUM_EXCEEDS_INTEREST",
+          "severity": "warning",
+          "id": "bond_premium_excess_total",
+          "message": "超過利息的溢價攤銷未在本表扣減，請另依 Regulations section 1.171-2(a)(4) 處理。"
+        },
+        {
+          "code": "TIPS_DEFLATION_EXCEEDS_INTEREST",
+          "severity": "warning",
+          "id": "tips_deflation_excess_total",
+          "message": "1099-OID box 8 的通縮調整超過同一筆利息與 OID 的部分未在本表扣減。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "EX-003",
+      "title": "合夥、S 公司、信託 Schedule K-1 的利息與股利（含 PTEP 排除）",
+      "fields": [
+        {
+          "id": "is_blocked",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_1_interest_payer_rows",
+          "expected": [
+            {
+              "row_type": "payer",
+              "label": "Maple Partners LP",
+              "amount": "400.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "Smith Family Trust",
+              "amount": "250.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            }
+          ],
+          "actual": [
+            {
+              "row_type": "payer",
+              "label": "Maple Partners LP",
+              "amount": "400.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            },
+            {
+              "row_type": "payer",
+              "label": "Smith Family Trust",
+              "amount": "250.00",
+              "buyer_ssn": null,
+              "buyer_address": null
+            }
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_2_interest_total",
+          "expected": "650.00",
+          "actual": "650.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_3_excludable_savings_bond_interest",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_4_taxable_interest",
+          "expected": "650.00",
+          "actual": "650.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_5_dividend_payer_rows",
+          "expected": [
+            {
+              "row_type": "payer",
+              "label": "Maple Partners LP",
+              "amount": "800.00"
+            },
+            {
+              "row_type": "payer",
+              "label": "Oak Holdings Inc",
+              "amount": "300.00"
+            },
+            {
+              "row_type": "payer",
+              "label": "Smith Family Trust",
+              "amount": "150.00"
+            }
+          ],
+          "actual": [
+            {
+              "row_type": "payer",
+              "label": "Maple Partners LP",
+              "amount": "800.00"
+            },
+            {
+              "row_type": "payer",
+              "label": "Oak Holdings Inc",
+              "amount": "300.00"
+            },
+            {
+              "row_type": "payer",
+              "label": "Smith Family Trust",
+              "amount": "150.00"
+            }
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_6_ordinary_dividends",
+          "expected": "1250.00",
+          "actual": "1250.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q1_foreign_account",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7a_q2_fbar_required",
+          "expected": null,
+          "actual": null,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_7b_fbar_countries",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_8_foreign_trust",
+          "expected": "No",
+          "actual": "No",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_gross_amounts",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_listed_amounts",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "tips_deflation_excess_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_abp_adjustments",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "bond_premium_excess_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_entry_oid_adjustments",
+          "expected": [],
+          "actual": [],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "seller_financed_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "other_interest_without_form_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "line_1_subtotal",
+          "expected": "650.00",
+          "actual": "650.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "interest_nominee_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "accrued_interest_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "oid_adjustment_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "abp_adjustment_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "dividend_subtotal",
+          "expected": "1250.00",
+          "actual": "1250.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "dividend_nominee_total",
+          "expected": "0.00",
+          "actual": "0.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "part_iii_required",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "schedule_b_required",
+          "expected": false,
+          "actual": false,
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_interest_total",
+          "expected": "650.00",
+          "actual": "650.00",
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_dividend_listed_amounts",
+          "expected": [
+            "800.00",
+            "300.00",
+            "150.00"
+          ],
+          "actual": [
+            "800.00",
+            "300.00",
+            "150.00"
+          ],
+          "match": true,
+          "basis": null
+        },
+        {
+          "id": "k1_dividend_total",
+          "expected": "1250.00",
+          "actual": "1250.00",
+          "match": true,
+          "basis": null
+        }
+      ],
+      "error": null,
+      "validation_issues": [
+        {
+          "code": "K1_PTEP_DIVIDEND_EXCLUDED",
+          "severity": "warning",
+          "id": "schedule_k1_entries[0].ptep_dividend_amount",
+          "message": "PTEP amount was excluded from the ordinary dividends of schedule_k1_entries[0]; confirm it was determined from Schedule K-3 Part V or your own annual PTEP accounts."
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "interest_without_form_entries",
+          "message": "系統假設你沒有 1099 以外的應稅利息（例如你出售房產並由買方分期付款的賣方融資利息、私人借款利息），請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "has_foreign_financial_account",
+          "message": "系統假設你在 2025 年任何時候都沒有位於美國境外的金融帳戶（含銀行、證券、券商帳戶，或有現金價值的保險／年金）的財務權益或簽名權，請確認。"
+        },
+        {
+          "code": "ASSUMED_DEFAULT",
+          "severity": "warning",
+          "id": "foreign_trust_distribution_or_grantor_or_transferor",
+          "message": "系統假設你在 2025 年沒有從外國信託收到分配（含現金或有價證券的借款），也不是外國信託的設立人或移轉人，請確認。"
+        }
+      ],
+      "outcome": "passed"
+    }
+  ]
+}

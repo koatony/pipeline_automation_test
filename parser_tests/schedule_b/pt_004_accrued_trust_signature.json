@@ -1,0 +1,53 @@
+{
+  "id": "pt_004",
+  "title": "買債券付應計利息＋只有簽署權的境外帳戶（答不須 FBAR）＋收到外國信託分配",
+  "fictional": true,
+  "document_context": "=== Taxpayer profile ===\nName: Sam P. Placeholder\nSSN: 900-55-6677\nTax year: 2025\n\n=== Uploaded document 1: Form 1099-INT (2025) ===\nPAYER'S name: Cedar Point Investments\nRECIPIENT'S name: Sam P. Placeholder\nBox 1 Interest income: $980.00\nBox 3: $0.00\nBox 8 Tax-exempt interest: $0.00\nBox 11 Bond premium: $0.00\n\n=== Uploaded document 2: Trade confirmation (2025-03-14), Cedar Point Investments ===\nBUY 10 Example Corp 5% notes due 2031. Principal: $10,000.00. Accrued interest paid to seller: $120.00. Total: $10,120.00.\nThe accrued interest of $120.00 is included in the interest reported on your 2025 Form 1099-INT box 1.\n\n=== Uploaded document 3: Form 1099-DIV (2025) ===\nPAYER'S name: Bluefin Growth Fund\nBox 1a Total ordinary dividends: $310.75\n\n=== Taxpayer questionnaire ===\nForeign accounts: I have signature authority (but no ownership or financial interest) over my employer's operating checking account at Northern Example Bank in Canada. Highest balance in 2025: $8,000.00 (USD).\nDo you need to file FinCEN Form 114 (FBAR) for 2025? My answer: No.\nForeign trusts: In 2025 I received a distribution from the Lindqvist Family Trust, a foreign trust established in Sweden.\nNominee interest/dividends: none.\n",
+  "expected_inputs": {
+    "taxpayer_name": "Sam P. Placeholder",
+    "taxpayer_ssn": "900-55-6677",
+    "tax_year": 2025,
+    "interest_income_entries": [
+      {
+        "payer_name": "Cedar Point Investments",
+        "amount": "980.00",
+        "market_discount_reported_amount": "0",
+        "nominee_amount": "0",
+        "accrued_interest_paid_at_purchase": "120.00",
+        "oid_reported_amount": "0",
+        "oid_includible_amount": null,
+        "payer_reported_oid_net_of_acquisition_premium": false,
+        "bond_premium_amortization_amount": "0",
+        "payer_reported_interest_net_of_premium": false
+      }
+    ],
+    "seller_financed_mortgage_interest_entries": null,
+    "ordinary_dividend_entries": [
+      {
+        "payer_name": "Bluefin Growth Fund",
+        "amount": "310.75",
+        "nominee_amount": "0"
+      }
+    ],
+    "foreign_account_list": [
+      {
+        "institution_name": "Northern Example Bank",
+        "account_type": "checking",
+        "location_country": "Canada",
+        "is_physically_outside_us": true,
+        "has_financial_interest": false,
+        "has_signature_authority": true,
+        "max_value_during_year": "8000.00"
+      }
+    ],
+    "fbar_filing_required_attested": false,
+    "foreign_trust_activity_entries": [
+      {
+        "trust_name": "Lindqvist Family Trust",
+        "activity_type": "distribution"
+      }
+    ],
+    "market_discount_bond_entries": null,
+    "cpdi_disposition_entries": null
+  }
+}

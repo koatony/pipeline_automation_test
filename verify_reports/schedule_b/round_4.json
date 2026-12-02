@@ -1,0 +1,64 @@
+{
+  "schedule": "schedule_b",
+  "round": 4,
+  "draft_version": "v1",
+  "draft_revision": 3,
+  "status": "needs_user",
+  "next_fix_layer": null,
+  "counts": {
+    "blocking": 1,
+    "dispute": 1,
+    "convention_gap": 1
+  },
+  "findings": [
+    {
+      "id": "F-019",
+      "source": "test:tc_067",
+      "rule_ids": [
+        "K1_PTEP_DIVIDEND_EXCLUDED"
+      ],
+      "verdict": "unresolved",
+      "blocking": true,
+      "assigned_to": "user",
+      "evidence": "（延續 F-014 中 test-agent 不改判的 PTEP 部分）草稿 K1_PTEP_DIVIDEND_EXCLUDED 為 warning：任一 ptep_dividend_amount > 0 即提示請確認金額，引 i1065sk1.pdf Box 6a「Use Schedule K-3, Part V, to determine your share of distributions by foreign corporations to the partnership that are attributable to PTEP in your annual PTEP accounts」與 i1120ssk.pdf Box 5a「You will need to determine the amount of the ordinary dividends that are attributable to PTEP」。測試題引 i1065sk1.pdf Box 6a「...therefore excludable from your gross income. Don't include the amount attributable to PTEP ... on Form 1040 or 1040-SR, line 3b」，主張這是可排除的正常情況、不應提示。兩段原文都只規定 PTEP 金額可排除及由誰判定，沒有任何一段說系統應不應為此提示確認；test-agent 的理由（金額合法所以不屬可疑）回答的是金額，不是提示機制，不足以推翻草稿，但草稿的引用同樣推不出必須提示。測試題此值標 cited，依規格改派使用者裁決：PTEP 排除時是否要發確認警告。",
+      "T": false,
+      "D": true,
+      "C": true,
+      "d_derivation": "Part III 三個選填輸入已改為明確的非預設值（true／true／[Canada]／true），不等於 when_missing.value，不發 ASSUMED_DEFAULT；interest_without_form_entries 非空，不發；schedule_k1_entries confirm_when never。K1_PTEP_DIVIDEND_EXCLUDED：schedule_k1_entries[0].ptep_dividend_amount = 214.6 > 0，成立，發一次 warning。K1_PTEP_EXCEEDS_DIVIDENDS：214.6 不大於 927.35，不成立；K1_PTEP_ON_ESTATE_TRUST_K1：PTEP 在 1065 不在 1041，不成立。其餘 warning 與 blocking 規則條件皆不成立。故 is_blocked=false、has_warning=true。金額欄位三題皆已通過。"
+    },
+    {
+      "id": "F-020",
+      "source": "test:tc_046",
+      "rule_ids": [
+        "LINE_3_EXCEEDS_LINE_2",
+        "line_3_excludable_savings_bond_interest"
+      ],
+      "verdict": "dispute",
+      "blocking": false,
+      "assigned_to": "none",
+      "evidence": "（延續 F-015，本輪草稿與本題皆未改）Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 3: \"If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 ... you may be able to exclude part or all of the interest on those bonds. See Form 8815\"；來源沒有要求 Form 8815 排除額對應 1099-INT box 3 或為此發警告；測試題此值標 pretrained_knowledge。",
+      "T": true,
+      "D": false,
+      "C": false,
+      "d_derivation": "line_1 小計 = 1688.24 + 83.17 = 1771.41，無扣減，line_2 = 1771.41；line_3 = 305.12 不大於 line_2，LINE_3_EXCEEDS_LINE_2 不成立；form_8815.line_14 不為負。Part III 輸入皆為明確非預設值、interest_without_form_entries 非空，不發 ASSUMED_DEFAULT。草稿沒有「有 8815 排除額但無 box 3 利息」的檢查，has_warning = false。"
+    },
+    {
+      "id": "F-021",
+      "source": "ambiguity:A-005",
+      "rule_ids": [
+        "fbar_foreign_countries",
+        "line_7b_fbar_countries"
+      ],
+      "verdict": "convention_gap",
+      "blocking": false,
+      "assigned_to": "user",
+      "evidence": "（延續 F-016，input_conventions.md 仍未補充）C-5 只規定物件清單的元素；array<string> 元素為 null、空字串或空白字串時沒有通則。coder 比照 C-5 發 INVALID_TYPE（blocking）。只影響值怎麼辨認，分類為 format 正確。",
+      "suggested_convention": "array<string> 的元素若為 null、空字串、只含空白的字串或不是字串，視同清單元素格式錯誤，發 INVALID_TYPE（blocking），id 為「<輸入 id>[i]」；有效字串元素去除前後空白後使用。"
+    }
+  ],
+  "notes": [
+    "本輪只有測試題改動（#17–#20），只改 Part III 輸入為明確回答、未改任何預期值，有 input_conventions.md C-8 依據，不是把答案改成跟程式一樣；tc_060–062 已通過。",
+    "草稿、程式、input_conventions.md 與 ambiguities.json 的修改時間都早於 round_3 報告，上一輪的程式抽查結論仍適用；A-002/A-003/A-004/A-006/A-007/A-008 內容未變，不再重列。",
+    "F-019 若使用者決定 PTEP 排除不需提示，應由 doc-agent 移除或改寫 K1_PTEP_DIVIDEND_EXCLUDED；若決定要提示，則由 test-agent 把 tc_067 的 has_warning 改為 true。"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "K1_PTEP_EXCEEDS_DIVIDENDS",
+  "severity": "blocking",
+  "condition": "schedule_k1_entries[i].ptep_dividend_amount > schedule_k1_entries[i].ordinary_dividends（ordinary_dividends 為 null 時以 0 計；ptep_dividend_amount 為 null 不觸發）。以 schedule_k1_entries[i].ptep_dividend_amount 為 id 報告。",
+  "depends_on": {
+    "raw_inputs": [
+      "schedule_k1_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "provenance": "pretrained_knowledge"
+}

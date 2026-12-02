@@ -1,0 +1,6 @@
+{
+  "id": "k1_investment_income_information",
+  "description": "Schedule K-1 (Form 1065) box 20 code A／B、Schedule K-1 (Form 1120-S) box 17 code A 的投資收入與投資費用（用於投資利息費用扣除限額）。",
+  "reason": "i1065sk1.pdf Box 20 Code A: \"Investment income. Report this amount on Form 4952, Part II, line 4a.\"；Code B: \"Report this amount on Form 4952, Part II, line 5.\"",
+  "routes_to": "form_4952"
+}

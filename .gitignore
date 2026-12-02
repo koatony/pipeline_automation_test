@@ -1,0 +1,7 @@
+# experiment runs and archives (large, kept locally)
+_runs/
+_archive/
+
+# python
+__pycache__/
+*.pyc

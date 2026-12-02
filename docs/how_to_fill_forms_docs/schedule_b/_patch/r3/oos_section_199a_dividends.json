@@ -1,0 +1,6 @@
+{
+  "id": "section_199a_dividends",
+  "description": "Section 199A 股利（1099-DIV box 5；Schedule K-1 (Form 1041) box 14 附表的 Section 199A dividends）的 QBI 扣除。",
+  "reason": "f1099div.pdf Box 5: \"See the instructions for Form 8995 and Form 8995-A.\"；i1041sk1.pdf Box 14: \"Section 199A dividends. ... See the instructions for Form 8995 or Form 8995-A, as applicable.\"",
+  "routes_to": "form_8995"
+}

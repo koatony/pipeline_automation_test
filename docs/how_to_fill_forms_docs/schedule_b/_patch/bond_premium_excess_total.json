@@ -1,0 +1,16 @@
+{
+  "id": "bond_premium_excess_total",
+  "type": "number",
+  "description": "表上列出的債券溢價攤銷超過對應利息的部分合計；這部分不在本表扣除，另由 out_of_scope 的 excess_bond_premium_deduction 處理。",
+  "depends_on": {
+    "raw_inputs": [
+      "interest_income_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "對 interest_income_entries 每一筆（屬性為 null 時以 0 計）（form_type 一律去除前後空白後，以區分大小寫的完全比對判斷是否為 \"1099-INT\" 或 \"1099-OID\"；例如 \"1099-int\" 不算 \"1099-INT\"）：form_type 為 \"1099-INT\" 時取 max(0, int_box11_bond_premium − int_box1_interest_income) + max(0, int_box12_treasury_bond_premium − int_box3_savings_bond_treasury_interest)；form_type 為 \"1099-OID\" 且 oid_box2_is_tax_exempt 不為 true 時取 max(0, oid_box10_bond_premium − oid_box2_other_periodic_interest)；其他情況（含 form_type 不是這兩者）取 0。把每一筆的值加總。",
+  "provenance": "pretrained_knowledge"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dividend_subtotal",
+  "type": "number",
+  "description": "Line 5 所有付款人列（1099-DIV 與 Schedule K-1）的小計（扣減前）。",
+  "depends_on": {
+    "raw_inputs": [
+      "ordinary_dividend_entries"
+    ],
+    "derived_objects": [
+      "k1_dividend_total"
+    ],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "rule": "dividend_subtotal = ordinary_dividend_entries 每一筆 box1a_ordinary_dividends 的合計（null 以 0 計）+ k1_dividend_total。",
+  "provenance": "cited",
+  "citation": "Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf, Line 5: \"Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements.\"；i1041sk1.pdf Box 2a: \"This amount is reported on line 3b of Form 1040 or 1040-SR and Schedule B (Form 1040), Part II, line 5, if applicable.\""
+}

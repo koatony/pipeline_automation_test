@@ -1,0 +1,6 @@
+{
+  "id": "k1_self_charged_interest",
+  "description": "合夥或 S 公司的自付利息（self-charged interest）收入或費用在被動活動規則下的重新分類。",
+  "reason": "i1065sk1.pdf: \"Self-charged interest. The partnership will report any self-charged interest income or expense that resulted from loans ... The self-charged interest rules ...\"（依 Form 8582 被動活動規則處理）",
+  "routes_to": "form_8582"
+}

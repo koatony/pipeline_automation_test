@@ -1,0 +1,15 @@
+{
+  "id": "INVALID_INTEREST_FORM_TYPE",
+  "severity": "blocking",
+  "condition": "interest_income_entries[i].form_type 去除前後空白後，以區分大小寫的完全比對，既不等於 \"1099-INT\" 也不等於 \"1099-OID\"（例如 \"1099-int\"、\"1099 INT\"、\"INT\" 都觸發）。",
+  "depends_on": {
+    "raw_inputs": [
+      "interest_income_entries"
+    ],
+    "derived_objects": [],
+    "result_fields": [],
+    "irs_constants": [],
+    "external_dependencies": []
+  },
+  "provenance": "pretrained_knowledge"
+}

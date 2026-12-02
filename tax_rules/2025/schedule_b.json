@@ -1,0 +1,7 @@
+{
+  "tax_year": 2025,
+  "schedule": "schedule_b",
+  "constants": {
+    "SCHEDULE_B_INCOME_THRESHOLD": "1500"
+  }
+}
