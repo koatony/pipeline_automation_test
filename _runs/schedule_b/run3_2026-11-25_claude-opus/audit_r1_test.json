@@ -1,0 +1,63 @@
+{
+ "row": {
+  "session": "r1_test",
+  "role": "test",
+  "started": "2026-11-25T09:15:06.160Z",
+  "ended": "2026-11-25T09:18:32.989Z",
+  "api_calls": 9,
+  "models": {
+   "claude-opus-5-5": 9
+  },
+  "tool_calls": 9,
+  "tools": {
+   "Read": 1,
+   "Bash": 7,
+   "SubagentHandback": 1
+  },
+  "input_tokens": 18,
+  "output_tokens": 25039,
+  "cache_creation_input_tokens": 74313,
+  "cache_read_input_tokens": 463270,
+  "total_tokens": 562640,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "/home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test && ls sources/schedule_b/ sources/schedule_b/text test_cases/schedule_b; cat sources/schedule_b/text/INDEX.txt; cat test_cases/schedule_b/interface.json; ls prompts "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/sources/schedule_b/text && cat \"Instructions for Schedule B (Form 1040) (2025) _ Internal Revenue Service.pdf.txt\" "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/sources/schedule_b/text && cat f1040sb--2025.pdf.txt; grep -n -i -E \"box 1[012]\\b|bond premium|market discount|acquisition premium|net amount|box 3\\b|box 8\\b\" i1099int.pdf.txt | head -80 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/sources/schedule_b/text && grep -n \"=== \" f1099int.pdf.txt; grep -n -i \"Instructions for Recipient\" -A60 f1099int.pdf.txt | head -150 "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/sources/schedule_b/text && grep -n \"=== \" i1099int.pdf.txt; sed -n 195,260p i1099int.pdf.txt "
+  },
+  {
+   "tool": "Bash",
+   "text": "   cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/sources/schedule_b/text && sed -n 375,550p i1099int.pdf.txt "
+  },
+  {
+   "tool": "Bash",
+   "text": "   mkdir -p /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/243137e7-805a-449b-b8a8-3a6f3815c5a6/scratchpad && cat > /tmp/claude-1000/-home-wmlab-metaya-api-metaya-taxbot-taxbot-api-TaxRAG/243137e7-805a-449b-b8a8-3a6f3815c5a6/scratchpad/gen.py <<'PY'\nimport json\nOUT=\"/home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/test_cases/schedule_b/cases."
+  },
+  {
+   "tool": "SubagentHandback",
+   "text": "    "
+  }
+ ]
+}

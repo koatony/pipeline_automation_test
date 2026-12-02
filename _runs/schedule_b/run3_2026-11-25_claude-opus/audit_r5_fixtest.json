@@ -1,0 +1,51 @@
+{
+ "row": {
+  "session": "r5_fixtest",
+  "role": "test",
+  "started": "2026-11-25T10:35:26.523Z",
+  "ended": "2026-11-25T10:35:58.298Z",
+  "api_calls": 5,
+  "models": {
+   "claude-opus-5-5": 5
+  },
+  "tool_calls": 6,
+  "tools": {
+   "Read": 1,
+   "Bash": 4,
+   "SubagentHandback": 1
+  },
+  "input_tokens": 10,
+  "output_tokens": 3337,
+  "cache_creation_input_tokens": 53297,
+  "cache_read_input_tokens": 182230,
+  "total_tokens": 238874,
+  "violations": 0
+ },
+ "violations": [],
+ "touched": [
+  {
+   "tool": "Read",
+   "text": "/home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG/pipeline_automation_test/prompts/test_agent.md    "
+  },
+  {
+   "tool": "Bash",
+   "text": "   export PATH=$HOME/miniconda3/envs/Metaya/bin:$PATH && cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG && python3 pipeline_automation_test/tools/brief.py schedule_b --for test "
+  },
+  {
+   "tool": "Bash",
+   "text": "   export PATH=$HOME/miniconda3/envs/Metaya/bin:$PATH && cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG && python3 - <<'EOF'\nimport json\nd=json.load(open('pipeline_automation_test/test_cases/schedule_b/cases.json'))\nfor c in d['cases']:\n    k1=c['inputs'].get('schedule_k1_entries') or []\n    if any('ptep' in json.dumps(e).lower() for e in k1):\n        print(c['id'], c['title'], json.dum"
+  },
+  {
+   "tool": "Bash",
+   "text": "   sed -n 984,996p pipeline_automation_test/sources/schedule_b/text/i1065sk1.pdf.txt "
+  },
+  {
+   "tool": "Bash",
+   "text": "   export PATH=$HOME/miniconda3/envs/Metaya/bin:$PATH && cd /home/wmlab/metaya_api/metaya-taxbot/taxbot_api/TaxRAG && python3 - <<'EOF'\nimport json\np='pipeline_automation_test/test_cases/schedule_b/cases.json'\nd=json.load(open(p))\nfor c in d['cases']:\n    if c['id']=='tc_067':\n        c['expected']['has_warning']=True\n        for dv in c['derivations']:\n            if dv['id']=='has_warning':\n    "
+  },
+  {
+   "tool": "SubagentHandback",
+   "text": "    "
+  }
+ ]
+}
