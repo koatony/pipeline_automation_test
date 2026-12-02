@@ -1,5 +1,19 @@
-# experiment runs and archives (large, kept locally)
-_runs/
+# experiment runs: keep large transcripts and sandboxes local, track only
+# write-ups, scripts, scores and the generated test suites
+_runs/**
+!_runs/**/
+!_runs/make_flow.py
+!_runs/**/RESULTS.md
+!_runs/**/RUN_SUMMARY.md
+!_runs/**/orchestrator_log.md
+!_runs/*/run*_*/audit_*.json
+!_runs/**/scripts/*
+!_runs/**/mutants.json
+!_runs/**/results/*.json
+!_runs/**/results/*.jsonl
+!_runs/*/isolation_ablation_*/gen/*/pipeline_automation_test/test_cases/*/cases.json
+
+# archives
 _archive/
 
 # python
