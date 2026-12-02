@@ -1,0 +1,16 @@
+{
+  "M01_threshold_1000": "Part III 門檻 $1,500 誤寫成 $1,000",
+  "M02_threshold_ge": "「超過 $1,500」誤寫成「大於或等於」",
+  "M03_no_accrued": "Line 2 漏減應計利息（accrued interest）",
+  "M04_no_nominee_interest": "Line 2 漏減利息的名義收款（nominee）",
+  "M05_no_nominee_dividend": "Line 6 漏減股利的名義收款",
+  "M06_line4_sign": "Line 4 誤把 Line 3 加回去",
+  "M07_no_seller_financed": "Line 1 小計漏掉賣方融資房貸利息",
+  "M08_no_k1_interest": "Line 1 小計漏掉 K-1 利息",
+  "M09_part3_no_trust": "Part III 必填條件漏掉外國信託",
+  "M10_no_acq_premium": "1099-OID 的 OID 減少額漏掉 box 6 收購溢價",
+  "M11_q2_answered": "7a 第一題答 No 時，第二題誤答 No（應不作答）",
+  "M12_no_box3": "1099-INT 漏計 box 3（美國儲蓄債券與國庫債利息）",
+  "M13_oid_taxexempt_box2": "1099-OID box 2 為免稅時仍計入利息",
+  "H1_taxexempt_market_discount": "免稅 OID 債券的 box 5 市場折價誤當成免稅、不列入（原文：免稅債券的市場折價是應稅利息）"
+}
